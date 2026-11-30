@@ -8,7 +8,7 @@
 <meta name="application-name" content="Lernen">
 <meta name="theme-color" content="#ec3d35">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="3">
+<meta name="app-version" content="4">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -660,6 +660,16 @@ nav.tabbar button b,html.ios nav.tabbar button b{font-size:0!important;line-heig
 nav.tabbar button svg{width:24px;height:24px}
 nav.tabbar button[aria-selected=true]{color:var(--cu);background:color-mix(in srgb,var(--cu) 16%,transparent)}
 @media(min-width:700px){nav.tabbar button,html.ios nav.tabbar button{min-height:58px!important;font-size:14px!important}nav.tabbar button svg{width:26px;height:26px}}
+
+/* ---- Feinschliff: Kopfzeile tiefer, Menü-Pille flacher ---- */
+header,body[data-tab=start] header{padding-top:calc(34px + env(safe-area-inset-top,0px))!important}
+@media(min-width:700px){header,body[data-tab=start] header{padding-top:calc(30px + env(safe-area-inset-top,0px))!important}}
+nav.tabbar,html.ios nav.tabbar{--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px))!important}
+nav.tabbar::before{top:-5px;bottom:max(5px,calc(env(safe-area-inset-bottom,0px) - 11px))}
+nav.tabbar button,html.ios nav.tabbar button{min-height:44px!important;padding:2px 0;gap:1px;font-size:11px!important}
+nav.tabbar button svg{width:21px;height:21px}
+nav.tabbar button[aria-selected=true]{font-weight:700;background:color-mix(in srgb,var(--cu) 22%,transparent)}
+@media(min-width:700px){nav.tabbar,html.ios nav.tabbar{--px:max(calc(50% - 240px),22px)}nav.tabbar button,html.ios nav.tabbar button{min-height:48px!important;font-size:12.5px!important}nav.tabbar button svg{width:23px;height:23px}}
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=(o.s==='wiso'?'WiSo':'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
@@ -1600,7 +1610,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='3',busy=false;
+(function(){var V='4',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
