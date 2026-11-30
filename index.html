@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="23">
+<meta name="app-version" content="24">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -709,6 +709,7 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 <div class="sr"><span>Schriftgröße</span><div class="seg" id="sfont"><button type="button" data-d="-1" aria-label="Schrift kleiner">A−</button><button type="button" data-d="0" id="sfval" aria-label="Normale Größe">100 %</button><button type="button" data-d="1" aria-label="Schrift größer">A+</button></div></div>
 <div class="sr"><span>Ton bei richtig/falsch</span><button type="button" class="sw" id="ssnd" aria-label="Ton an oder aus"></button></div>
 <div class="sr"><span>Testtag<small>für Lernplan und Countdown</small></span><input type="date" id="sdate"></div>
+<button type="button" class="act blue" id="sgcal">Testtag in Google Kalender eintragen<span>›</span></button>
 <button type="button" class="act blue" id="splan">↻ Lernplan neu verteilen<span>›</span></button>
 <p class="small" style="margin:0 2px 6px">Was an vergangenen Tagen nicht abgehakt ist, kommt auf die nächsten Tage bis zum Test.</p>
 <button type="button" class="act dz" id="sstat">Statistik löschen<span>›</span></button>
@@ -1642,7 +1643,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='23',busy=false;
+(function(){var V='24',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
@@ -1659,4 +1660,5 @@ document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.clo
 })();</script>
 <script>/* Untertitel in der Kopfzeile beim Scrollen ausblenden */
 (function(){function f(){document.body.classList.toggle('hdr-mini',(window.scrollY||0)>20)}addEventListener('scroll',f,{passive:true});f()})();</script>
+<script>(function(){var b=document.getElementById('sgcal');if(!b)return;b.onclick=function(){var d=(document.getElementById('sdate').value||(typeof TESTDAY!=='undefined'?TESTDAY:''));if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;var a=d.replace(/-/g,''),t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);var e=t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');var f=(typeof SUB!=='undefined'&&SUB==='wiso')?'WiSo':'AOrg';var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Test '+f)+'&dates='+a+'/'+e+'&details='+encodeURIComponent('Eingetragen aus der Lern-App: https://mario-slnm.github.io/Knopf-/lernen/');var l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()}})();</script>
 </body></html>
