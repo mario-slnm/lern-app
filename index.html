@@ -6,9 +6,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lernen">
 <meta name="application-name" content="Lernen">
-<meta name="theme-color" content="#ec3d35">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="5">
+<meta name="app-version" content="6">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -642,7 +643,6 @@ nav.tabbar{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-are
 
 /* ---- Leisten im App-Stil: ruhige Kopfzeile, runde Knöpfe, schwebende Menü-Pille ---- */
 header,body:not(.s-wiso) header,body.s-wiso header{background:var(--bg)!important;color:var(--ink)!important}
-header::before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:light-dark(#14171b,var(--bg));pointer-events:none}
 header,body[data-tab=start] header{padding-top:calc(14px + env(safe-area-inset-top,0px))!important;padding-bottom:8px!important}
 @media(min-width:700px){header,body[data-tab=start] header{padding-top:calc(18px + env(safe-area-inset-top,0px))!important}}
 header p,body[data-tab=start] header p{color:var(--mute);opacity:1}
@@ -1619,7 +1619,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='5',busy=false;
+(function(){var V='6',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
