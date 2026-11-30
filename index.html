@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="22">
+<meta name="app-version" content="23">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -695,6 +695,9 @@ header p{transition:opacity .2s,max-height .2s,margin .2s;max-height:40px;overfl
 nav.tabbar::before{background:linear-gradient(180deg,light-dark(rgba(255,255,255,.28),rgba(255,255,255,.07)) 0%,light-dark(rgba(255,255,255,.08),rgba(255,255,255,.015)) 55%,light-dark(rgba(255,255,255,.18),rgba(255,255,255,.05)) 100%)!important;-webkit-backdrop-filter:blur(7px) saturate(210%) brightness(1.08) contrast(1.05)!important;backdrop-filter:blur(7px) saturate(210%) brightness(1.08) contrast(1.05)!important;border:1px solid light-dark(rgba(255,255,255,.75),rgba(255,255,255,.22))!important;box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.35)),inset 0 -1px 0 light-dark(rgba(255,255,255,.5),rgba(255,255,255,.12)),inset 0 0 14px light-dark(rgba(255,255,255,.35),rgba(255,255,255,.06)),inset 8px 0 12px -10px light-dark(rgba(255,255,255,.8),rgba(255,255,255,.2)),inset -8px 0 12px -10px light-dark(rgba(255,255,255,.8),rgba(255,255,255,.2)),0 8px 24px rgba(0,0,0,.18)!important}
 nav.tabbar button[aria-selected=true]{background:light-dark(rgba(255,255,255,.4),rgba(255,255,255,.1))!important;box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.3)),inset 0 -1px 0 light-dark(rgba(255,255,255,.4),rgba(255,255,255,.08)),0 2px 8px rgba(0,0,0,.12)!important}
 nav.tabbar button span,nav.tabbar button svg{text-shadow:0 1px 2px light-dark(rgba(255,255,255,.6),rgba(0,0,0,.5));filter:drop-shadow(0 1px 1px light-dark(rgba(255,255,255,.5),rgba(0,0,0,.4)))}
+nav.tabbar::before{background:light-dark(rgba(255,255,255,.22),rgba(12,14,18,.22))!important;-webkit-backdrop-filter:blur(4px) saturate(180%)!important;backdrop-filter:blur(4px) saturate(180%)!important}
+nav.tabbar button span,nav.tabbar button svg{text-shadow:0 1px 3px light-dark(rgba(255,255,255,.9),rgba(0,0,0,.8));filter:drop-shadow(0 1px 2px light-dark(rgba(255,255,255,.8),rgba(0,0,0,.7)))}
+nav.tabbar::before{box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.3)),inset 0 -1px 0 light-dark(rgba(255,255,255,.4),rgba(255,255,255,.1)),0 6px 18px rgba(0,0,0,.14)!important}
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=(o.s==='wiso'?'WiSo':'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
@@ -1639,7 +1642,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='22',busy=false;
+(function(){var V='23',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
