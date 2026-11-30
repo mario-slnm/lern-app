@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="13">
+<meta name="app-version" content="14">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -681,18 +681,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img{-webkit-user-drag:none;-webkit-touch-callout:none}
 nav.tabbar button[aria-selected=true]{color:var(--cu)!important}
-
-/* ---- Feste Fläche hinter der Statusleiste: iOS nimmt deren Farbe statt der Unschärfe ---- */
-.sbcap{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 24px);background:linear-gradient(var(--bg) calc(100% - 8px),transparent);z-index:45;pointer-events:none}
-header,body[data-tab=start] header{padding-top:calc(26px + env(safe-area-inset-top,0px))!important}
-</style></head><body data-tab="start"><style>
-/* ---- Kopfzeile wie bei Instagram: beim Runterscrollen weg, beim Hochscrollen wieder da ---- */
-header{position:sticky!important;top:0!important;z-index:44;transition:transform .25s ease;will-change:transform}
-body.hdr-hide header{transform:translateY(-100%)}
-</style><script>/* Start wie beim Fachwechsel: kurz eine feste Vollfläche über allem, dann ausblenden. iOS übernimmt danach oben die Farbe statt zu verwischen. */
-(function(){function cover(){if(document.getElementById('stcov'))return;var d=document.createElement('div');d.id='stcov';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;inset:0;z-index:999;background:var(--bg);pointer-events:none;opacity:1;transition:opacity .25s ease';document.documentElement.appendChild(d);
-requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove()},300)},120)})})}
-cover();addEventListener('pageshow',function(e){if(e.persisted)cover()});})();</script><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=(o.s==='wiso'?'WiSo':'AOrg');document.body.appendChild(d);
+</style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=(o.s==='wiso'?'WiSo':'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
 if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,30)})}catch(e){}})();</script>
@@ -1636,7 +1625,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='13',busy=false;
+(function(){var V='14',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
@@ -1651,9 +1640,4 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(fix,50)});
 document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
 })();</script>
-<script>/* Kopfzeile ein-/ausblenden je nach Scrollrichtung */
-(function(){var last=window.scrollY||0,acc=0;function menusOpen(){var m=document.getElementById('subjmenu'),p=document.getElementById('setp');return (m&&!m.hidden)||(p&&!p.hidden)}
-addEventListener('scroll',function(){var y=window.scrollY||0,d=y-last;last=y;if(y<60||menusOpen()){document.body.classList.remove('hdr-hide');acc=0;return}
-acc=(d>0)===(acc>0)?acc+d:d;if(acc>12)document.body.classList.add('hdr-hide');else if(acc<-12)document.body.classList.remove('hdr-hide')},{passive:true});
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('nav.tabbar'))document.body.classList.remove('hdr-hide')},true);})();</script>
 </body></html>
