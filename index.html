@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="25">
+<meta name="app-version" content="26">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -713,6 +713,12 @@ body[data-tab=start] header{padding-left:max(36px,env(safe-area-inset-left,0px))
 body[data-tab=start] .gear{right:max(36px,env(safe-area-inset-right,0px))!important}
 body[data-tab=start] main{max-width:none!important;padding-left:max(36px,env(safe-area-inset-left,0px))!important;padding-right:max(36px,env(safe-area-inset-right,0px))!important}
 body[data-tab=start] #start.on{max-width:none!important;gap:20px}
+}
+/* iPad quer: alle Bereiche über die ganze Breite wie die Startseite */
+@media(min-width:1000px) and (max-height:900px){
+header,body[data-tab] header{padding-left:max(36px,env(safe-area-inset-left,0px))!important;padding-right:max(36px,env(safe-area-inset-right,0px))!important}
+.gear{right:max(36px,env(safe-area-inset-right,0px))!important}
+main{max-width:none!important;padding-left:max(36px,env(safe-area-inset-left,0px))!important;padding-right:max(36px,env(safe-area-inset-right,0px))!important}
 }
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=(o.s==='wiso'?'WiSo':'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
@@ -1659,7 +1665,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='25',busy=false;
+(function(){var V='26',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
