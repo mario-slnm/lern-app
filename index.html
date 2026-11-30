@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="26">
+<meta name="app-version" content="27">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -720,13 +720,22 @@ header,body[data-tab] header{padding-left:max(36px,env(safe-area-inset-left,0px)
 .gear{right:max(36px,env(safe-area-inset-right,0px))!important}
 main{max-width:none!important;padding-left:max(36px,env(safe-area-inset-left,0px))!important;padding-right:max(36px,env(safe-area-inset-right,0px))!important}
 }
-</style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=(o.s==='wiso'?'WiSo':'AOrg');document.body.appendChild(d);
+/* Fach Mathe */
+:root{--swM:#22a05a}
+body.s-mathe{--cu:light-dark(#1d7a45,#6fd39a);--cuS:light-dark(#e3f5ea,#16301f)}
+body.s-mathe .subj i,body.s-mathe:not(.s-wiso) .subj i{background:var(--swM)!important;color:#fff!important}
+.swp.mathe{background:var(--swM)}
+.subjmenu button[data-s=mathe] b{color:light-dark(#1d7a45,#6fd39a)}.subjmenu button[data-s=mathe].on{background:light-dark(#e3f5ea,#16301f)}
+.msoon{display:none}body.s-mathe .msoon{display:block}
+body.s-mathe #start>:not(.msoon){display:none!important}
+body.s-mathe .msoon h2,body.s-mathe .msoon2 h2{color:var(--cu)!important}
+</style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=({wiso:'WiSo',mathe:'Mathe'}[o.s]||'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
 if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,30)})}catch(e){}})();</script>
-<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="aorg"><b>AOrg</b><small>Abläufe im Betrieb</small><em>✓</em></button><button type="button" data-s="wiso"><b>WiSo</b><small>Wirtschaft und Soziales</small><em>✓</em></button></div>
+<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="aorg"><b>AOrg</b><small>Abläufe im Betrieb</small><em>✓</em></button><button type="button" data-s="wiso"><b>WiSo</b><small>Wirtschaft und Soziales</small><em>✓</em></button><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button></div>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><div class="setp" id="setp" hidden><h4>⚙️ Einstellungen<button type="button" id="setx" aria-label="Schließen">✕</button></h4>
-<div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="aorg">AOrg</button><button type="button" data-v="wiso">WiSo</button></div></div>
+<div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="aorg">AOrg</button><button type="button" data-v="wiso">WiSo</button><button type="button" data-v="mathe">Mathe</button></div></div>
 <div class="sr"><span>Aussehen</span><div class="seg" id="sthem"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Hell</button><button type="button" data-v="dark">Dunkel</button></div></div>
 <div class="sr"><span>Schriftgröße</span><div class="seg" id="sfont"><button type="button" data-d="-1" aria-label="Schrift kleiner">A−</button><button type="button" data-d="0" id="sfval" aria-label="Normale Größe">100 %</button><button type="button" data-d="1" aria-label="Schrift größer">A+</button></div></div>
 <div class="sr"><span>Ton bei richtig/falsch</span><button type="button" class="sw" id="ssnd" aria-label="Ton an oder aus"></button></div>
@@ -740,7 +749,7 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </header>
 <main>
 
-<section id="start" class="on">
+<section id="start" class="on"><div class="card msoon"><h2 style="margin-top:0">Mathe</h2><p>Hier kommen bald die Mathe-Inhalte: Regeln, Training und Probetest.</p></div>
 <div class="pc"><div class="ring"><i id="ring" style="--p:0"><b id="ringp">0%</b></i><div><b style="font-size:19px">Dein Stand</b><br><span class="small" id="ringt">Noch keine Aufgaben gemacht</span></div></div><div class="mini" id="mini"></div></div>
 <button class="bb" id="goon" style="background:#1f4e79;min-height:68px;margin-bottom:12px;width:100%"><span>▶</span><div>Weiter lernen<small id="goont">Training starten</small></div></button>
 <div class="g2"><button class="sq" data-go="quiz" style="background:#2b6cb0"><span>✏️</span><div>Training<small><br>mit Extra-Aufgaben</small></div></button><button class="sq" data-go="gespraech" style="background:#2f855a"><span>💬</span><div id="gtile">Gespräch<small><br>5 Fälle</small></div></button><button class="sq" data-go="test" style="background:#6b46c1"><span>📝</span><div>Probetest<small><br>mit Note</small></div></button><button class="sq" data-go="schnell" style="background:#c05621"><span>⚡</span><div>Schnell<small><br>kurz + Spickzettel</small></div></button></div>
@@ -1003,6 +1012,7 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 <tr><th>Geld wert</th><td>Kosten (Bauteil + Dienstleistung) gegen Nutzen (Beratung, Gerät, Montage, Material, Gewährleistung)</td></tr>
 <tr><th>Fall 3</th><td>ehrlich, entschuldigen, Grund zeigen, realistische Zeit, Kosten offen sagen</td></tr></table></div>
 </section>
+<template id="mregeln"><div id="sabot"></div><div id="jump" class="home"><div class="card msoon2"><h2 style="margin-top:0">Mathe</h2><p>Die Regeln für Mathe kommen bald.</p></div><div class="tiles"></div></div></template>
 <template id="wspick"><table class="qs">
 <tr><th>Dual</th><td>zwei Lernorte: Ausbildungsbetrieb (Praxis) + Berufsschule (Theorie)</td></tr>
 <tr><th>Ausbildungs&shy;ordnung</th><td>ganz Deutschland · Berufsbezeichnung · Dauer · Prüfungsanforderungen · + Ausbildungsrahmenplan</td></tr>
@@ -1028,7 +1038,7 @@ var ok=true;try{var t='__t';localStorage.setItem(t,'1');localStorage.removeItem(
 if(!ok){try{var M={},mem={getItem:function(k){return k in M?M[k]:null},setItem:function(k,v){M[k]=String(v)},removeItem:function(k){delete M[k]},clear:function(){M={}},key:function(i){return Object.keys(M)[i]||null},get length(){return Object.keys(M).length}};Object.defineProperty(window,'localStorage',{value:mem,configurable:true})}catch(e){}}
 function rawS(k,v){try{(ok?Storage.prototype.__oS:localStorage.__ms).call(localStorage,k,v)}catch(e){}}function rawR(k){try{(ok?Storage.prototype.__oR:localStorage.__mr).call(localStorage,k)}catch(e){}}
 var SKIP={aorg_swipe:1,aorg_after:1,aorg_tab:1};
-function snap(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(aorg|wiso)_/.test(k)&&!SKIP[k])o[k]=localStorage.getItem(k)}}catch(e){}return o}
+function snap(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(aorg|wiso|mathe)_/.test(k)&&!SKIP[k])o[k]=localStorage.getItem(k)}}catch(e){}return o}
 var ref=null,last=null,tm=null,busy=false,again=false;
 function push(){if(!ref)return;var s=JSON.stringify(snap());if(s===last)return;if(busy){again=true;return}busy=true;
  Promise.resolve(ref.set({s:s,t:Date.now()})).then(function(){last=s}).catch(function(){}).then(function(){busy=false;if(again){again=false;push()}})}
@@ -1053,13 +1063,14 @@ window.__L=[];[window,document].forEach(function(t){var o=t.addEventListener.bin
 window.__reinit=function(){if(!window.__RUN)throw new Error('no run');window.__L.forEach(function(l){l[0].removeEventListener(l[1],l[2],l[3])});window.__L.length=0;var H=document.documentElement;H.classList.remove('homefix','rovopen','pfix');H.style.removeProperty('--th');var B=document.body;B.className='';B.dataset.tab='start';B.innerHTML=window.__PRISTINE;window.scrollTo(0,0);window.__RUN.forEach(function(code){var e=document.createElement('script');e.textContent=code;B.appendChild(e)})}})();</script>
 <script>
 {
-const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';return v==='wiso'?'wiso':'aorg'})();
-const W=SUB==='wiso';window.WISO=W;
+const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';if(!v&&/mathe/.test(location.hash))v='mathe';return v==='wiso'?'wiso':v==='mathe'?'mathe':'aorg'})();
+const W=SUB==='wiso',M=SUB==='mathe';window.WISO=W;window.MATHE=M;
 if(W){document.body.classList.add('s-wiso');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('wregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('wspick').innerHTML;
  document.getElementById('gintro').innerHTML='Fälle aus deinen Blättern: Sam, Kim und die Prüf-Tabelle. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
  document.getElementById('gtile').innerHTML='Fälle<small><br>Sam, Kim, Prüf-Tabelle</small>';
  document.getElementById('qintro').innerHTML='Gemischte Aufgaben: Auswahl, Richtig/Falsch, Zuordnen und Reihenfolge. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
-const SK=W?'wiso_':'aorg_';
+if(M){document.body.classList.add('s-mathe');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('mregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML='<p class="small">Kommt, sobald die Mathe-Inhalte da sind.</p>';}
+const SK=M?'mathe_':W?'wiso_':'aorg_';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1355,7 +1366,8 @@ const QC_W={all:'#1f4e79',dual:'#1f5f99',doku:'#2b6cb0',sam:'#0987a0',bet:'#2f85
 const QI_W={all:'★',dual:'1',doku:'2',sam:'3',bet:'4',vert:'5',rp:'6',end:'7'};
 const SN_W={dual:'Dual',doku:'Dokumente',sam:'Sams Fehler',bet:'Beteiligte',vert:'Vertrag',rp:'Pflichten',end:'Beendigung'};
 
-const TOP=W?TOP_W:TOP_A,I=W?I_W:I_A,WHY=W?WHY_W:WHY_A;
+const TOP_M={m1:{n:'Mathe',r:'r1',s:'Die Inhalte kommen bald.',f:''}},WHY_M={},I_M=[{k:'m1',t:'tf',q:'Die Mathe-Inhalte kommen bald.',a:true,e:'Platzhalter'}],D_M=[{n:'Mathe',w:'',sit:'Die Mathe-Inhalte kommen bald.',st:[{q:'Platzhalter',o:['OK','–'],e:''}]}],QC_M={all:'#22804a',m1:'#22804a'},QI_M={all:'★',m1:'1'},SN_M={m1:'Mathe'};
+const TOP=M?TOP_M:W?TOP_W:TOP_A,I=M?I_M:W?I_W:I_A,WHY=M?WHY_M:W?WHY_W:WHY_A;
 
 /* ---------- Statistik ---------- */
 let ST={};try{ST=JSON.parse(localStorage.getItem(SK+'stats')||'{}')}catch(e){}
@@ -1396,8 +1408,8 @@ const qt_=$('#qtopics');
 qt_.innerHTML=`<button class="chip on" data-k="all">Alles gemischt</button>`+Object.entries(TOP).map(([k,t])=>`<button class="chip" data-k="${k}">${esc(t.n)}</button>`).join('');
 const qchips=[...qt_.querySelectorAll('.chip')];
 function setFilter(k){filter=k;qchips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));qStart();$('#qtitle').textContent=k==='all'?'Alles gemischt':TOP[k].n;$('#quiz').classList.add('run');scrollTo(0,0)}
-const QC=W?QC_W:{all:'#1f4e79',org:'#c53030',eind:'#2b6cb0',besch:'#0987a0',umg:'#2f855a',arb:'#6b46c1',geld:'#c05621',arg:'#b7791f',fall:'#4a5568'};
-const QI=W?QI_W:{all:'★',org:'1',eind:'2',besch:'2',umg:'3',arb:'4',geld:'5',arg:'6',fall:'7'};
+const QC=M?QC_M:W?QC_W:{all:'#1f4e79',org:'#c53030',eind:'#2b6cb0',besch:'#0987a0',umg:'#2f855a',arb:'#6b46c1',geld:'#c05621',arg:'#b7791f',fall:'#4a5568'};
+const QI=M?QI_M:W?QI_W:{all:'★',org:'1',eind:'2',besch:'2',umg:'3',arb:'4',geld:'5',arg:'6',fall:'7'};
 function qHome(){$('#quiz').classList.remove('run');drawQTiles();scrollTo(0,0)}
 function drawQTiles(){const it=[['all','Alles gemischt','15 Aufgaben aus allen Themen']].concat(Object.keys(TOP).map(k=>{const n=I.filter(x=>x.k===k).length,s=ST[k]||{r:0,f:0},t=s.r+s.f;return[k,TOP[k].n,`${n} Aufgaben`+(t?` · <b>${Math.round(s.r/t*100)}% richtig</b>`:'')]}));
  $('#qtiles').innerHTML=it.map(([k,n,d])=>`<button class="tile" data-k="${k}" style="--tc:${QC[k]}"><span class="tn">${QI[k]}</span><span class="tt"><b>${esc(n)}</b><small>${d}</small></span><span class="tgo">›</span></button>`).join('');
@@ -1421,7 +1433,7 @@ $('#weak').onclick=()=>{const w=weakest();setFilter(w||'all')};
 $('#sreset').onclick=()=>{ST={};DN={};try{localStorage.removeItem(SK+'stats');localStorage.removeItem(SK+'done')}catch(e){}drawStats()};
 drawStats();qStart();drawQTiles();
 function drawStart(){let R=0,F=0;const all={},per={};I.forEach(it=>{const id=qid(it);if(all[id])return;all[id]=1;const t=per[it.k]||(per[it.k]={n:0,d:0});t.n++;if(DN[id])t.d++});
- const rows=Object.keys(TOP).map(k=>{const s=ST[k]||{r:0,f:0};R+=s.r;F+=s.f;const c=per[k]||{n:0,d:0};const p=c.n?Math.round(c.d/c.n*100):0;const SN=W?SN_W:{org:'Organisation',eind:'Eindruck',besch:'Beschwerde',umg:'Kunden',arb:'Gute Arbeit',geld:'Geld wert',arg:'Argumente',fall:'Fall 3'};return`<div><span>${esc(SN[k]||TOP[k].n)}</span><i><b style="width:${p}%"></b></i><span>${c.d?p+'%':'–'}</span></div>`}).join('');
+ const rows=Object.keys(TOP).map(k=>{const s=ST[k]||{r:0,f:0};R+=s.r;F+=s.f;const c=per[k]||{n:0,d:0};const p=c.n?Math.round(c.d/c.n*100):0;const SN=M?SN_M:W?SN_W:{org:'Organisation',eind:'Eindruck',besch:'Beschwerde',umg:'Kunden',arb:'Gute Arbeit',geld:'Geld wert',arg:'Argumente',fall:'Fall 3'};return`<div><span>${esc(SN[k]||TOP[k].n)}</span><i><b style="width:${p}%"></b></i><span>${c.d?p+'%':'–'}</span></div>`}).join('');
  let N=0,D=0;for(const k in per){N+=per[k].n;D+=per[k].d}const T=R+F,P=N?Math.floor(D/N*100):0;$('#mini').innerHTML=rows;$('#ring').style.setProperty('--p',P);$('#ringp').textContent=P+'%';$('#ringt').textContent=T?`${D} von ${N} Aufgaben geschafft`:'Noch keine Aufgaben gemacht';
  const w=weakest();$('#goont').textContent=w?'Schwächstes Thema: '+TOP[w].n:'Training mit allen Themen starten'}
 $('#goon').onclick=()=>{const w=weakest();setFilter(w||'all');show('quiz');const c=document.querySelector('#qtopics .chip.on');if(c){const q=c.parentElement;q.scrollLeft=c.offsetLeft-q.offsetLeft-12}};
@@ -1473,22 +1485,22 @@ function drawPlan(){const di=PLAN.findIndex(x=>x.d===TODAY);const D=getJ('aorg_p
 drawPlan();
 
 /* ---------- Fach-Umschalter ---------- */
-const SUBJ={aorg:['AOrg üben','Abläufe im Betrieb'],wiso:['WiSo üben','Wirtschaft und Soziales']};
+const SUBJ={aorg:['AOrg üben','Abläufe im Betrieb'],wiso:['WiSo üben','Wirtschaft und Soziales'],mathe:['Mathe üben','Mathematik']};const SUBK={aorg:'AOrg',wiso:'WiSo',mathe:'Mathe'};
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 function countdown(){const t=new Date(TESTDAY+'T00:00:00'),n=new Date(TODAY+'T00:00:00'),d=Math.round((t-n)/864e5);const lab=`${WD[t.getDay()]} ${t.getDate()}.${t.getMonth()+1}.`;
  return d>1?`Test in ${d} Tagen (${lab})`:d===1?`Test morgen (${lab})`:d===0?'Heute ist der Test!':`Test war am ${lab}`}
 const sm=$('#subjmenu'),sb=$('#subj');
-function goSubj(x,back){LS.set('aorg_subj',x);LS.set('aorg_tab','start');try{history.replaceState(null,'',location.pathname+location.search+(x==='wiso'?'#wiso':''))}catch(e){location.hash=x==='wiso'?'wiso':''}
+function goSubj(x,back){LS.set('aorg_subj',x);LS.set('aorg_tab','start');try{history.replaceState(null,'',location.pathname+location.search+(x==='aorg'?'':'#'+x))}catch(e){location.hash=x==='aorg'?'':x}
  const px=50,py=50;
- const d=document.createElement('div');d.className='swp in '+x;d.style.setProperty('--x',px+'%');d.style.setProperty('--y',py+'%');d.innerHTML=x==='wiso'?'WiSo':'AOrg';document.documentElement.appendChild(d);
+ const d=document.createElement('div');d.className='swp in '+x;d.style.setProperty('--x',px+'%');d.style.setProperty('--y',py+'%');d.innerHTML=SUBK[x];document.documentElement.appendChild(d);
  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('go')));
  setTimeout(()=>{try{window.__reinit()}catch(e){LS.set('aorg_swipe',JSON.stringify({s:x,x:px,y:py,t:Date.now()}));d.remove();location.reload();return}
   d.classList.remove('in','go');d.classList.add('out');void d.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('go')));setTimeout(()=>d.remove(),700)},red?60:440)}
 let LASTP=null;addEventListener('pointerdown',e=>{LASTP=[e.clientX,e.clientY]},true);
 /* Wischen auf der Kopfzeile wechselt das Fach */
 (function(){const h=document.querySelector('header');let x0=null,y0=0;h.addEventListener('touchstart',e=>{if(e.target.closest('.setp,.subjmenu'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
- h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0&&SUB==='aorg')goSubj('wiso',false);else if(dx>0&&SUB==='wiso')goSubj('aorg',true)}},{passive:true})})();
-function setSubj(x,go){if(x!==SUB){goSubj(x);return}$('#subjt').textContent=SUBJ[x][0];$('#subjp').textContent=SUBJ[x][1]+' · '+countdown();document.body.classList.toggle('s-wiso',x==='wiso');
+ h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const L=['aorg','wiso','mathe'],i=L.indexOf(SUB);if(dx<0&&i<L.length-1)goSubj(L[i+1],false);else if(dx>0&&i>0)goSubj(L[i-1],true)}},{passive:true})})();
+function setSubj(x,go){if(x!==SUB){goSubj(x);return}$('#subjt').textContent=SUBJ[x][0];$('#subjp').textContent=SUBJ[x][1]+' · '+countdown();document.body.classList.toggle('s-wiso',x==='wiso');document.body.classList.toggle('s-mathe',x==='mathe');
  sm.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===x));document.querySelectorAll('#sfach button').forEach(b=>b.classList.toggle('on',b.dataset.v===x));if(go!==false)show('start')}
 function menu(o){sm.hidden=!o;sb.setAttribute('aria-expanded',o);if(o)setp(false)}
 sb.onclick=e=>{e.stopPropagation();sb.classList.remove('hint');LS.set('aorg_subjseen','1');menu(sm.hidden)};
@@ -1520,7 +1532,7 @@ let AC=null;function snd(ok){if(!SND)return;try{AC=AC||new (window.AudioContext|
 const sd=$('#sdate');sd.value=TESTDAY;sd.onchange=()=>{if(!sd.value)return;TESTDAY=sd.value;LS.set('aorg_testday',TESTDAY);setSubj(SUB,false);$('#smsg').textContent='Testtag gespeichert.'};
 let sureB=null;function sure(b){document.querySelectorAll('.setp .act.dz').forEach(x=>{x.classList.remove('sure');x.firstChild.textContent=x.dataset.t||x.firstChild.textContent});sureB=b;if(b){b.dataset.t=b.dataset.t||b.firstChild.textContent;b.classList.add('sure');b.firstChild.textContent='Wirklich? Nochmal tippen'}}
 ['#sstat','#shak'].forEach(id=>{const b=$(id);b.dataset.t=b.firstChild.textContent});
-$('#sstat').onclick=()=>{const b=$('#sstat');if(sureB!==b){sure(b);return}sure(null);ST={};DN={};LS.del(SK+'stats');LS.del(SK+'done');drawStats();drawQTiles();$('#smsg').textContent='Statistik für '+(W?'WiSo':'AOrg')+' gelöscht.'};
+$('#sstat').onclick=()=>{const b=$('#sstat');if(sureB!==b){sure(b);return}sure(null);ST={};DN={};LS.del(SK+'stats');LS.del(SK+'done');drawStats();drawQTiles();$('#smsg').textContent='Statistik für '+(M?'Mathe':W?'WiSo':'AOrg')+' gelöscht.'};
 $('#shak').onclick=()=>{const b=$('#shak');if(sureB!==b){sure(b);return}sure(null);LS.del('aorg_plan');LS.del('aorg_planmv');drawPlan();$('#smsg').textContent='Alle Haken im Lernplan sind weg.'};
 $('#splan').onclick=()=>{sure(null);const n=replan();$('#smsg').textContent=n?`${n} offene Aufgabe${n>1?'n':''} neu verteilt. Schau in den Lernplan.`:'Alles im Plan, nichts zu verschieben. 👍'};
 {const af=()=>{const a=getJ('aorg_after',null);if(a){LS.del('aorg_after');setTimeout(()=>planGo(a),30)}};if(document.readyState==='loading')addEventListener('DOMContentLoaded',af);else af()}
@@ -1559,7 +1571,7 @@ const D_A=[
  {q:'„Entschuldigen Sie die Unordnung im Schlafzimmer.“',o:['„Kein Problem. Ich bin nur hier im Bad.“','„Ja, sieht wirklich schlimm aus.“','„Bei meiner Oma ist es ordentlicher.“'],e:'Private Angelegenheiten nicht kommentieren oder bewerten. Nur die nötigen Räume betreten.'},
  {q:'(Am Abend fragt ein Freund: „Wie war es heute beim Kunden?“)',o:['„Gut, wir haben ein Bad gemacht.“ (ohne Details zum Kunden)','Alles über die Wohnung und die Fotos erzählen.','Den Namen und die Adresse vom Kunden sagen.'],e:'Informationen über Kunden und ihre Räume nicht an Dritte weitergeben.'}]}
 ];
-const D=W?D_W:D_A;
+const D=M?D_M:W?D_W:D_A;
 let gd=0,gs=0,gok=0;
 const gt=$('#gtopics');gt.innerHTML=D.map((d,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${esc(d.n)}</button>`).join('');
 gt.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{gt.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y===c));gStart(+c.dataset.i)});
@@ -1571,7 +1583,7 @@ function drawGTiles(){const G=gRes();$('#gtiles').innerHTML=D.map((d,i)=>{const 
 function gHome(){$('#gespraech').classList.remove('run');drawGTiles()}
 $('#gback').onclick=()=>{gHome();scrollTo(0,0)};
 document.querySelectorAll('[data-t="gespraech"],[data-go="gespraech"]').forEach(b=>b.addEventListener('click',gHome));
-function gStart(i){gd=i;gs=0;gok=0;glog=[];$('#gespraech').classList.add('run');$('#gtitle').textContent=D[i].n;gShow();scrollTo(0,0)}
+function gStart(i){if(!D[i])return;gd=i;gs=0;gok=0;glog=[];$('#gespraech').classList.add('run');$('#gtitle').textContent=D[i].n;gShow();scrollTo(0,0)}
 function gShow(){const d=D[gd],box=$('#gbox');$('#gnext').classList.remove('on');
  if(gs>=d.st.length){try{const G=gRes();G[d.n]=gok+' von '+d.st.length+' richtig';localStorage.setItem(SK+'gres',JSON.stringify(G))}catch(e){}box.innerHTML=`<div class="gdone"><p class="q">Gespräch fertig! ${gok} von ${d.st.length} Antworten waren richtig.</p></div><h3>So klingt das gute Gespräch:</h3>${glog.join('')}<div class="row"><button class="btn" id="gagain">Nochmal</button>${gd<D.length-1?'<button class="btn alt" id="gnextd">Nächstes Gespräch →</button>':''}</div>`;
   $('#gagain').onclick=()=>gStart(gd);const nx=$('#gnextd');if(nx)nx.onclick=()=>{gt.querySelectorAll('.chip')[gd+1].click()};return}
@@ -1624,7 +1636,7 @@ const ids=Object.keys(secs);
 const bot=document.createElement('div');bot.className='rnav';bot.id='rnavBot';
 bot.innerHTML='<button class="btn ghost" data-home>← Alle Themen</button><button class="btn" id="rnext">Nächstes Thema →</button>';
 const row=R.querySelector(':scope>.row');(row?row:R.lastChild).before(bot);
-const TK=window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
+const TK=window.MATHE?{r1:['m1','Mathe']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
 const GB=R.querySelector(':scope>.row [data-go="quiz"]');
 function setTrain(id){if(!GB)return;const t=TK[id];GB.textContent=t?'Übungen zu '+t[1]+' →':'Weiter zum Training →';GB.dataset.k=t?t[0]:'all'}
 if(GB)GB.addEventListener('click',()=>{const k=GB.dataset.k||'all';const c=document.querySelector('#qtopics .chip[data-k="'+k+'"]');if(c){c.click();const q=c.parentElement;q.scrollLeft=c.offsetLeft-q.offsetLeft-12}window.scrollTo({top:0,behavior:'instant'})});
@@ -1665,7 +1677,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='26',busy=false;
+(function(){var V='27',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
