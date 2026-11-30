@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="10">
+<meta name="app-version" content="11">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -683,7 +683,8 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 nav.tabbar button[aria-selected=true]{color:var(--cu)!important}
 
 /* ---- Feste Fläche hinter der Statusleiste: iOS nimmt deren Farbe statt der Unschärfe ---- */
-.sbcap{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:45;pointer-events:none}
+.sbcap{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 24px);background:linear-gradient(var(--bg) calc(100% - 8px),transparent);z-index:45;pointer-events:none}
+header,body[data-tab=start] header{padding-top:calc(26px + env(safe-area-inset-top,0px))!important}
 </style></head><body data-tab="start"><div class="sbcap" aria-hidden="true"></div><script>/* Start wie beim Fachwechsel: kurz eine feste Vollfläche über allem, dann ausblenden. iOS übernimmt danach oben die Farbe statt zu verwischen. */
 (function(){function cover(){if(document.getElementById('stcov'))return;var d=document.createElement('div');d.id='stcov';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;inset:0;z-index:999;background:var(--bg);pointer-events:none;opacity:1;transition:opacity .25s ease';document.documentElement.appendChild(d);
 requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove()},300)},120)})})}
@@ -1631,7 +1632,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='10',busy=false;
+(function(){var V='11',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
