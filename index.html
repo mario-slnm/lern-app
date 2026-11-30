@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="7">
+<meta name="app-version" content="8">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -675,6 +675,12 @@ nav.tabbar button[aria-selected=true]{font-weight:700;background:color-mix(in sr
 nav.tabbar::before{background:linear-gradient(180deg,light-dark(rgba(255,255,255,.55),rgba(255,255,255,.10)),light-dark(rgba(255,255,255,.30),rgba(255,255,255,.04)))!important;-webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.05)!important;backdrop-filter:blur(22px) saturate(190%) brightness(1.05)!important;border:1px solid light-dark(rgba(255,255,255,.7),rgba(255,255,255,.16))!important;box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.22)),inset 0 -1px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.25)),0 10px 30px rgba(0,0,0,.25)!important}
 nav.tabbar button[aria-selected=true]{background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.12))!important;box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.18)),0 1px 3px rgba(0,0,0,.12)}
 nav.tabbar button:not([aria-selected=true]){color:light-dark(#3a3f47,#d5d8dd)}
+
+/* ---- Kein Markieren/Kopieren per langem Drücken (Eingaben ausgenommen) ---- */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+nav.tabbar button[aria-selected=true]{color:var(--cu)!important}
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=(o.s==='wiso'?'WiSo':'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
@@ -1619,11 +1625,19 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='7',busy=false;
+(function(){var V='8',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
 addEventListener('load',function(){setTimeout(check,800)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+})();</script>
+<script>/* iOS-Web-App: Layout nach dem Start neu ausrichten (Menüleiste verrutscht sonst manchmal) */
+(function(){function fix(){try{var y=window.scrollY||0;window.scrollTo(0,y+1);window.scrollTo(0,y);window.dispatchEvent(new Event('resize'))}catch(e){}}
+function burst(){[0,80,300,800].forEach(function(t){setTimeout(fix,t)})}
+addEventListener('load',burst);addEventListener('pageshow',burst);addEventListener('orientationchange',burst);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')burst()});
+if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(fix,50)});
+document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
 })();</script>
 </body></html>
