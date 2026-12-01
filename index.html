@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="27">
+<meta name="app-version" content="28">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -729,6 +729,22 @@ body.s-mathe .subj i,body.s-mathe:not(.s-wiso) .subj i{background:var(--swM)!imp
 .msoon{display:none}body.s-mathe .msoon{display:block}
 body.s-mathe #start>:not(.msoon){display:none!important}
 body.s-mathe .msoon h2,body.s-mathe .msoon2 h2{color:var(--cu)!important}
+/* Ziehen: Reihenfolge und Pyramide */
+.dsort{display:grid;gap:8px;margin-bottom:12px}
+.m.ds{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;text-align:left;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.m.ds i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cuS);color:var(--cu);font-weight:700}
+.m.ds .grip{margin-left:auto;font-size:20px;opacity:.45;font-weight:400}
+.ds-ph{border:2px dashed var(--cu);border-radius:12px;opacity:.5}
+.drag{position:fixed!important;z-index:999;margin:0!important;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:.96;cursor:grabbing;pointer-events:none}
+.m.ok{border-color:var(--ok)!important;background:var(--okS)!important}.m.no{border-color:var(--no)!important;background:var(--noS)!important}
+.btn.chk{width:100%;margin-top:4px}.btn.chk:disabled{opacity:.45}
+.pyr{display:grid;gap:6px;justify-items:center;margin:4px 0 12px}
+.pzone{width:var(--w);min-height:56px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;border:2px dashed var(--line);border-radius:12px;background:color-mix(in srgb,var(--cu) 7%,transparent);transition:background .15s,border-color .15s}
+.pzone.over,.ppool.over{border-color:var(--cu);background:color-mix(in srgb,var(--cu) 20%,transparent)}
+.ppool:empty{display:none}.ppool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px;padding:8px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px}
+.m.pchip{touch-action:none;user-select:none;-webkit-user-select:none;width:auto;min-height:44px;padding:8px 12px;font-size:15px;text-align:center;justify-content:center}
+.pzone .m.pchip{font-size:14px;min-height:40px;padding:6px 10px}
+.m.pchip.sel{border-color:var(--cu);background:var(--cuS);box-shadow:0 0 0 2px var(--cu)}
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=({wiso:'WiSo',mathe:'Mathe'}[o.s]||'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
@@ -1100,6 +1116,8 @@ const I_A=[
 {k:'org',t:'mc',q:'Wer hat die Gesamtverantwortung und macht die Strategie?',o:['Der Geschäftsführer','Der Projektleiter','Der Meister','Der Kaufmann'],e:'Ganz oben im Organigramm: Geschäftsführer, Strategie und Gesamtverantwortung.'},
 {k:'org',t:'mc',q:'Wer ist für Koordination, Vertrieb und den Kontakt mit dem Kunden zuständig?',o:['Der Projektleiter','Der Fachplaner','Der Kaufmann','Der Azubi'],e:'Der Projektleiter koordiniert, verkauft und klärt die Anforderungen des Kunden.'},
 {k:'org',t:'match',q:'Ordne die Person ihrer Aufgabe zu.',p:[['Geschäftsführer','Strategie, Gesamtverantwortung'],['Projektleiter','Koordination, Kunde'],['Fachplaner','Technische Ausarbeitung'],['Kaufmann','Preiskalkulation']],e:'So steht es im Organigramm.'},
+{k:'org',t:'pyr',q:'Baue das Organigramm des Betriebs.',lv:[['Geschäftsführer'],['Projektleiter','Fachplaner','Kaufmann']],e:'Ganz oben der Geschäftsführer (Strategie, Gesamtverantwortung). Darunter Projektleiter (Kunde, Koordination), Fachplaner (Technik) und Kaufmann (Preise).'},
+{k:'org',t:'pyr',q:'Wer steht im Team wo? Ganz oben steht, wer die meiste Verantwortung hat.',lv:[['Meister'],['Obermonteur'],['Monteur'],['Azubi']],e:'Meister: Verantwortung. Obermonteur: Überblick, koordiniert. Monteur: montiert, zeigt, erklärt. Azubi: hilft, lernt, fragt.'},
 {k:'org',t:'order',q:'Bring die Schritte vom Angebot zum Auftrag in die richtige Reihenfolge.',s:['Angebot','Bestellung','Auftragsbestätigung'],e:'Erst das Angebot vom Betrieb, dann die Bestellung vom Kunden, dann die Auftragsbestätigung vom Betrieb.'},
 {k:'org',t:'mc',q:'Was steht in einem Angebot?',o:['Preis, Produkt und Termin','Nur der Name des Kunden','Die Stückliste für den Monteur','Die Rechnung'],e:'Angebot: Preis · Produkt · Termin.'},
 {k:'org',t:'mc',q:'Wie bestellt der Kunde?',o:['Schriftlich','Nur mündlich am Telefon','Gar nicht, der Betrieb fängt einfach an','Per Handschlag auf der Baustelle'],e:'Die Bestellung kommt vom Kunden, schriftlich.'},
@@ -1251,6 +1269,8 @@ const I_W=[
 {k:'doku',t:'tf',q:'Betriebe bestimmen die Einzelheiten des betrieblichen Ausbildungsplans selbst.',a:true,e:'Große und kleine Betriebe haben andere Möglichkeiten. Deshalb bestimmen sie die Einzelheiten selbst.'},
 {k:'doku',t:'mc',q:'„Wissen über verschiedene Schweißtechniken“ ist …',o:['eine Kenntnis (Theorie)','eine Fertigkeit (Praxis)'],e:'Kenntnisse = theoretische Grundlagen, Wissen.'},
 {k:'doku',t:'mc',q:'„Schweißen von Werkstücken“ ist …',o:['eine Fertigkeit (Praxis)','eine Kenntnis (Theorie)'],e:'Fertigkeiten = praktische Fähigkeiten, Anwendung.'},
+{k:'doku',t:'pyr',q:'Baue das System der dualen Ausbildung: Was steht oben, was darunter?',lv:[['Ausbildungsordnung','Ausbildungsrahmenplan'],['Betrieblicher Ausbildungsplan','Bildungsplan']],e:'Oben die Ausbildungsordnung mit dem Ausbildungsrahmenplan (ganz Deutschland). Darunter der betriebliche Ausbildungsplan (Betrieb) und der Bildungsplan (Schule).'},
+{k:'doku',t:'pyr',q:'Ordne die Stufen vom Gesetz bis zum Lernort.',lv:[['Ausbildungsordnung'],['Betrieblicher Ausbildungsplan','Bildungsplan'],['Lernort Betrieb','Lernort Berufsschule']],e:'Ausbildungsordnung → Pläne für Betrieb und Schule → die zwei Lernorte.'},
 {k:'doku',t:'order',q:'Bring den Weg zum Lernort Betrieb in die richtige Reihenfolge.',s:['Ausbildungsordnung','Ausbildungsrahmenplan','Betrieblicher Ausbildungsplan','Lernort Betrieb'],e:'Ausbildungsordnung mit Ausbildungsrahmenplan → betrieblicher Ausbildungsplan → Betrieb.'},
 {k:'doku',t:'order',q:'Bring den Weg zum Lernort Schule in die richtige Reihenfolge.',s:['Ausbildungsordnung','Bildungsplan','Lernort Berufsschule'],e:'Ausbildungsordnung → Bildungsplan → Berufsschule.'},
 // Sams Fehler
@@ -1379,11 +1399,11 @@ function drawStats(){$('#stats').innerHTML=Object.keys(TOP).map(k=>{const s=ST[k
 function weakest(){let best=null,bp=-1;for(const k in TOP){const s=ST[k]||{r:0,f:0},t=s.r+s.f,p=t?(s.f+1)/(t+2):0;if(s.f>0&&p>bp){bp=p;best=k}}return best}
 
 /* ---------- Aufgabe anzeigen (gemeinsam) ---------- */
-const TYP={mc:'Auswahl',tf:'Richtig oder falsch?',match:'Zuordnen',order:'Reihenfolge',say:W?'Was antwortest du?':'Was sagt der Monteur?'};
+const TYP={mc:'Auswahl',tf:'Richtig oder falsch?',match:'Zuordnen',order:'Reihenfolge',pyr:'Pyramide',say:W?'Was antwortest du?':'Was sagt der Monteur?'};
 function render(it,box,done){
  const q=box.querySelector('.q'),b=box.querySelector('.body');let fin=false;const end=(ok,msg)=>{if(fin)return;fin=true;done(ok,msg)};
  if(it.t==='say'){q.insertAdjacentHTML('beforebegin',`<div class="sit"><b>Situation:</b> ${esc(it.sit)}</div>`);q.innerHTML=`<span class="kunde">Kunde: ${esc(it.q)}</span><br>Was antwortest du?`}
- else q.textContent=it.q+(it.t==='match'?' Tippe links, dann rechts.':it.t==='order'?' Tippe der Reihe nach.':'');
+ else q.textContent=it.q+(it.t==='match'?' Tippe links, dann rechts.':it.t==='order'?' Zieh die Karten in die richtige Reihenfolge und tippe dann auf Prüfen.':it.t==='pyr'?' Zieh jeden Begriff auf die richtige Stufe. Du kannst auch erst den Begriff und dann die Stufe antippen.':'');
  if(it.t==='mc'||it.t==='say'){b.className='opts';const right=it.o[0];
   shuffle(it.o).forEach(o=>{const x=document.createElement('button');x.className='opt';x.textContent=o;x.onclick=()=>{if(fin)return;b.querySelectorAll('.opt').forEach(y=>{if(y.textContent===right)y.classList.add('r');else if(y===x)y.classList.add('w')});end(o===right,it.e)};b.appendChild(x)})}
  if(it.t==='tf'){b.className='tf';[['Richtig',true],['Falsch',false]].forEach(([l,v])=>{const x=document.createElement('button');x.className='opt';x.textContent=l;x.onclick=()=>{if(fin)return;b.querySelectorAll('.opt').forEach(y=>{if((y.textContent==='Richtig')===it.a)y.classList.add('r');else if(y===x)y.classList.add('w')});end(v===it.a,it.e)};b.appendChild(x)})}
@@ -1393,12 +1413,40 @@ function render(it,box,done){
    if(i===sel){x.classList.add('done');lb.classList.remove('sel');lb.classList.add('done');sel=null;if(--left===0)end(err===0,(err?`Du hattest ${err} Fehlversuch(e). `:'')+it.e)}
    else{err++;x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),600)}};R.appendChild(x)});
   b.append(L,R)}
- if(it.t==='order'){b.className='';const ol=document.createElement('div');ol.className='ordlist';const src=document.createElement('div');src.className='ordsrc';let n=0,err=0;
-  shuffle(it.s.map((s,i)=>[s,i])).forEach(([s,i])=>{const x=document.createElement('button');x.className='m';x.textContent=s;x.onclick=()=>{if(fin)return;
-   if(i===n){n++;x.remove();const d=document.createElement('div');d.className='m done';d.innerHTML=`<i>${n}</i><span>${esc(s)}</span>`;ol.appendChild(d);if(n===it.s.length)end(err===0,(err?`Du hattest ${err} Fehlversuch(e). `:'')+it.e)}
-   else{err++;x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),600)}};src.appendChild(x)});
-  b.append(ol,src)}
+ if(it.t==='order'){b.className='';const ol=document.createElement('div');ol.className='dsort';
+  let arr=shuffle(it.s.map((x,k)=>[x,k]));if(arr.length>1&&arr.every((a,k)=>a[1]===k))arr.push(arr.shift());
+  arr.forEach(([x,k])=>{const d=document.createElement('div');d.className='m ds';d.dataset.i=k;d.innerHTML=`<i></i><span>${esc(x)}</span><b class="grip" aria-hidden="true">⠿</b>`;ol.appendChild(d)});
+  const num=()=>[...ol.children].forEach((c,k)=>{const n=c.querySelector('i');if(n)n.textContent=k+1});num();
+  dragSort(ol,num,()=>fin);
+  const chk=document.createElement('button');chk.type='button';chk.className='btn chk';chk.textContent='Prüfen';
+  chk.onclick=()=>{if(fin)return;let ok=true;[...ol.children].forEach((c,k)=>{const r=+c.dataset.i===k;c.classList.add(r?'ok':'no');if(!r)ok=false});chk.remove();
+   end(ok,ok?it.e:'Richtige Reihenfolge: '+it.s.map((x,k)=>(k+1)+'. '+x).join(' · ')+'. '+it.e)};
+  b.append(ol,chk)}
+ if(it.t==='pyr'){b.className='';const n=it.lv.length,py=document.createElement('div');py.className='pyr';
+  it.lv.forEach((l,k)=>{const z=document.createElement('div');z.className='pzone';z.dataset.l=k;z.style.setProperty('--w',(n>1?42+58*k/(n-1):100)+'%');py.appendChild(z)});
+  const pool=document.createElement('div');pool.className='ppool';let sel=null;
+  shuffle(it.lv.flatMap((l,k)=>l.map(x=>[x,k]))).forEach(([x,k])=>{const c=document.createElement('button');c.type='button';c.className='m pchip';c.textContent=x;c.dataset.l=k;pool.appendChild(c)});
+  const chk=document.createElement('button');chk.type='button';chk.className='btn chk';chk.textContent='Prüfen';chk.disabled=true;
+  const place=(c,z)=>{z.appendChild(c);c.classList.remove('sel');sel=null;chk.disabled=!!pool.querySelector('.pchip')};
+  b.addEventListener('click',e=>{if(fin||b.__dragged)return;const c=e.target.closest('.pchip');if(c){if(sel===c){c.classList.remove('sel');sel=null;return}if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel');return}
+   const z=e.target.closest('.pzone,.ppool');if(z&&sel)place(sel,z)});
+  dragDrop(b,'.pchip','.pzone,.ppool',place,()=>fin);
+  chk.onclick=()=>{if(fin)return;let ok=true;b.querySelectorAll('.pzone .pchip').forEach(c=>{const r=c.dataset.l===c.parentElement.dataset.l;c.classList.add(r?'ok':'no');if(!r)ok=false});chk.remove();
+   end(ok,ok?it.e:'Richtig ist: '+it.lv.map((l,k)=>(k===0?'oben ':k===n-1?'unten ':'darunter ')+l.join(', ')).join(' · ')+'. '+it.e)};
+  b.append(py,pool,chk)}
 }
+function dragSort(ol,cb,locked){let d=null,ph=null,oy=0;
+ ol.addEventListener('pointerdown',e=>{const x=e.target.closest('.ds');if(!x||locked())return;e.preventDefault();d=x;const r=x.getBoundingClientRect();oy=e.clientY-r.top;ph=document.createElement('div');ph.className='ds-ph';ph.style.height=r.height+'px';x.after(ph);x.style.width=r.width+'px';x.style.left=r.left+'px';x.style.top=r.top+'px';x.classList.add('drag');try{x.setPointerCapture(e.pointerId)}catch(_){}});
+ ol.addEventListener('pointermove',e=>{if(!d)return;e.preventDefault();if(e.clientY<90)scrollBy(0,-10);else if(e.clientY>innerHeight-130)scrollBy(0,10);d.style.top=(e.clientY-oy)+'px';let put=false;for(const c of ol.querySelectorAll('.ds:not(.drag)')){const r=c.getBoundingClientRect();if(e.clientY<r.top+r.height/2){if(ph.nextElementSibling!==c)c.before(ph);put=true;break}}if(!put&&ol.lastElementChild!==ph)ol.appendChild(ph)});
+ const up=()=>{if(!d)return;ph.replaceWith(d);d.classList.remove('drag');d.style.cssText='';d=null;ph=null;cb()};
+ ol.addEventListener('pointerup',up);ol.addEventListener('pointercancel',up)}
+function dragDrop(root,cs,zs,drop,locked){let c=null,sx=0,sy=0,ox=0,oy=0,act=false;
+ const zoneAt=(x,y)=>[...root.querySelectorAll(zs)].find(z=>{const r=z.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom});
+ const clear=()=>root.querySelectorAll(zs).forEach(z=>z.classList.remove('over'));
+ root.addEventListener('pointerdown',e=>{const x=e.target.closest(cs);if(!x||locked())return;c=x;act=false;sx=e.clientX;sy=e.clientY;const r=x.getBoundingClientRect();ox=sx-r.left;oy=sy-r.top;try{x.setPointerCapture(e.pointerId)}catch(_){}});
+ root.addEventListener('pointermove',e=>{if(!c)return;if(!act){if(Math.hypot(e.clientX-sx,e.clientY-sy)<6)return;act=true;c.style.width=c.getBoundingClientRect().width+'px';c.classList.add('drag')}e.preventDefault();if(e.clientY<90)scrollBy(0,-10);else if(e.clientY>innerHeight-130)scrollBy(0,10);c.style.left=(e.clientX-ox)+'px';c.style.top=(e.clientY-oy)+'px';clear();const z=zoneAt(e.clientX,e.clientY);if(z)z.classList.add('over')});
+ root.addEventListener('pointerup',e=>{if(!c)return;const x=c;c=null;if(!act)return;root.__dragged=true;setTimeout(()=>root.__dragged=false,60);x.classList.remove('drag');x.style.cssText='';clear();const z=zoneAt(e.clientX,e.clientY);if(z)drop(x,z)});
+ root.addEventListener('pointercancel',()=>{if(!c)return;c.classList.remove('drag');c.style.cssText='';c=null;clear()})}
 function head(it,extra){return`<div><span class="badge">${esc(TOP[it.k].n)}</span><span class="badge">${TYP[it.t]}</span>${extra?'<span class="badge x">Extra-Aufgabe</span>':''}</div><button class="rulebtn" type="button" data-k="${it.k}">📖 Regel ansehen</button><p class="q"></p><div class="body"></div><div class="fb"></div>`}
 function feedback(box,ok,msg){const fb=box.querySelector('.fb');fb.className='fb '+(ok?'r':'w');fb.innerHTML='';const p=document.createElement('div');p.className='weg';p.textContent=(ok?'Richtig! ':'Leider falsch. ')+msg;fb.appendChild(p);return fb}
 
@@ -1677,7 +1725,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='27',busy=false;
+(function(){var V='28',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
