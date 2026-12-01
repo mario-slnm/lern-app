@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="28">
+<meta name="app-version" content="29">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -745,6 +745,18 @@ body.s-mathe .msoon h2,body.s-mathe .msoon2 h2{color:var(--cu)!important}
 .m.pchip{touch-action:none;user-select:none;-webkit-user-select:none;width:auto;min-height:44px;padding:8px 12px;font-size:15px;text-align:center;justify-content:center}
 .pzone .m.pchip{font-size:14px;min-height:40px;padding:6px 10px}
 .m.pchip.sel{border-color:var(--cu);background:var(--cuS);box-shadow:0 0 0 2px var(--cu)}
+/* Selber ausfüllen */
+.ftext{font-size:18px;line-height:2.3;margin:4px 0 12px}
+.fin{font:600 16px Barlow,sans-serif;min-width:7em;width:9em;max-width:100%;padding:6px 10px;margin:0 4px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);vertical-align:middle}
+.fin:focus{outline:none;border-color:var(--cu)}
+.fin.ok{border-color:var(--ok);background:var(--okS)}.fin.no{border-color:var(--no);background:var(--noS)}
+.fsol{font-weight:700;color:var(--ok);margin-right:6px;white-space:nowrap}
+.frows{display:grid;gap:8px;margin-bottom:12px}
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.frow i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cuS);color:var(--cu);font-weight:700}
+.frow .fin{flex:1;width:auto;margin:0}
+.rovexp{padding:12px 14px;margin:0 0 14px;border-radius:12px;background:var(--noS);border:2px solid var(--no);line-height:1.5}
+.rovhl{outline:3px solid #f6c443;outline-offset:3px;border-radius:8px;background:color-mix(in srgb,#f6c443 22%,transparent)!important}
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=({wiso:'WiSo',mathe:'Mathe'}[o.s]||'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
@@ -1387,6 +1399,49 @@ const QI_W={all:'★',dual:'1',doku:'2',sam:'3',bet:'4',vert:'5',rp:'6',end:'7'}
 const SN_W={dual:'Dual',doku:'Dokumente',sam:'Sams Fehler',bet:'Beteiligte',vert:'Vertrag',rp:'Pflichten',end:'Beendigung'};
 
 const TOP_M={m1:{n:'Mathe',r:'r1',s:'Die Inhalte kommen bald.',f:''}},WHY_M={},I_M=[{k:'m1',t:'tf',q:'Die Mathe-Inhalte kommen bald.',a:true,e:'Platzhalter'}],D_M=[{n:'Mathe',w:'',sit:'Die Mathe-Inhalte kommen bald.',st:[{q:'Platzhalter',o:['OK','–'],e:''}]}],QC_M={all:'#22804a',m1:'#22804a'},QI_M={all:'★',m1:'1'},SN_M={m1:'Mathe'};
+
+I_A.push(
+{k:'org',t:'fill',q:'Der Auftrag läuft so: Erst schickt der Betrieb das ___. Dann kommt die ___ vom Kunden. Zum Schluss schickt der Betrieb die ___.',a:[['Angebot'],['Bestellung'],['Auftragsbestätigung']],e:'Angebot (Betrieb) → Bestellung (Kunde, schriftlich) → Auftragsbestätigung (Betrieb).'},
+{k:'org',t:'fill',q:'Ganz oben im Organigramm steht der ___. Er hat die Strategie und die Gesamtverantwortung.',a:[['Geschäftsführer','Geschäftsführerin','Chef']],e:'Der Geschäftsführer steht oben im Organigramm.'},
+{k:'org',t:'fill',q:'Der ___ kümmert sich um Kunde und Koordination, der ___ um die Technik und der ___ um die Preise.',a:[['Projektleiter'],['Fachplaner'],['Kaufmann','Kauffrau']],e:'Projektleiter: Kunde, Koordination. Fachplaner: Technik. Kaufmann: Preiskalkulation.'},
+{k:'org',t:'fill',q:'Im Team trägt der ___ die Verantwortung. Der ___ hat den Überblick und koordiniert.',a:[['Meister'],['Obermonteur']],e:'Meister: Verantwortung. Obermonteur: Überblick, koordiniert.'},
+{k:'org',t:'fill',q:'Bei der Übergabe bekommt der Obermonteur Pläne, die ___, die Projektdokumentation und die Terminplanung.',a:[['Stückliste','Stücklisten']],e:'Übergabe: Pläne, Stückliste, Projektdokumentation, Terminplanung.'},
+{k:'org',t:'fill',rows:1,h:'Schreib die Schritte vom Angebot bis zum Auftrag der Reihe nach auf.',a:[['Angebot'],['Bestellung'],['Auftragsbestätigung']],e:'Angebot → Bestellung → Auftragsbestätigung.'},
+{k:'eind',t:'fill',q:'Die 5 Eigenschaften für einen guten Eindruck: höflich, ___, zuverlässig, sauber und empathisch.',a:[['pünktlich']],e:'Höflich, pünktlich, zuverlässig, sauber, empathisch.'},
+{k:'eind',t:'fill',q:'Die 5 Eigenschaften für einen guten Eindruck: höflich, pünktlich, zuverlässig, ___ und ___.',a:[['sauber'],['empathisch','einfühlsam']],e:'Höflich, pünktlich, zuverlässig, sauber, empathisch.'},
+{k:'eind',t:'fill',q:'Merke: Jeder Azubi, Geselle und Monteur ___ das Unternehmen.',a:[['repräsentiert','vertritt']],e:'Jeder Mitarbeiter repräsentiert das Unternehmen beim Kunden.'},
+{k:'besch',t:'fill',q:'Bei einer Beschwerde reagierst du zuerst ___ und respektvoll. Dann zeigst du ___.',a:[['ruhig'],['Verständnis']],e:'Erst ruhig und respektvoll bleiben, dann Verständnis zeigen.'},
+{k:'besch',t:'fill',q:'Danach fragst du nach dem ___ und bietest eine ___ an.',a:[['Grund'],['Lösung']],e:'Grund erfragen, dann eine Lösung anbieten.'},
+{k:'besch',t:'fill',rows:1,c:1,h:'Schreib die 6 Schritte bei einer Beschwerde der Reihe nach auf. Ein Stichwort pro Schritt reicht.',d:['Ruhig und respektvoll reagieren','Verständnis zeigen','Nach dem Grund fragen','Lösung anbieten','Vorgesetzten anbieten','Kunden wieder gewinnen'],a:[['ruhig','respekt'],['verständnis'],['grund','frag'],['lösung'],['vorgesetzt','chef','meister'],['gewinnen','zurück']],e:'Ruhig bleiben → Verständnis → Grund fragen → Lösung → ggf. Vorgesetzten anbieten → Kunden zurückgewinnen.'},
+{k:'umg',t:'fill',rows:1,c:1,h:'Schreib die 7 Punkte „Umgang mit dem Kunden“ der Reihe nach auf. Ein Stichwort pro Punkt reicht.',d:['Begrüßung','Auftreten beim Kunden','Kommunikation','Verhalten während der Arbeiten','Änderungen und Probleme','Vertraulichkeit und Diskretion','Abschluss des Termins'],a:[['begrüß','begrüss','gruß','gruss'],['auftreten'],['kommunikation','sprache','reden'],['verhalten','während'],['änderung','problem'],['vertraulich','diskret'],['abschluss','abschließ']],e:'Begrüßung → Auftreten → Kommunikation → Verhalten während der Arbeiten → Änderungen und Probleme → Vertraulichkeit und Diskretion → Abschluss des Termins.'},
+{k:'umg',t:'fill',q:'Fotos in privaten Räumen machst du nur mit ausdrücklicher ___ des Kunden.',a:[['Erlaubnis','Zustimmung','Genehmigung','Einverständnis']],e:'Keine Fotos oder Videos ohne ausdrückliche Erlaubnis.'},
+{k:'umg',t:'fill',q:'Grundsatz: Den Kunden ___ informieren, wenn sich Termine, Kosten oder Umfang ändern.',a:[['früh','frühzeitig','rechtzeitig','sofort']],e:'Den Kunden früh informieren.'},
+{k:'arb',t:'fill',q:'Gute Arbeitsausführung heißt: Qualität, ___, Sauberkeit und persönlicher Eindruck.',a:[['Termintreue','Termine','Pünktlichkeit']],e:'Qualität, Termintreue, Sauberkeit, persönlicher Eindruck.'},
+{k:'geld',t:'fill',q:'Beim „Es ist das Geld wert!“ vergleichst du die ___ mit dem ___.',a:[['Kosten','Preis'],['Nutzen']],e:'Kosten gegen Nutzen.'},
+{k:'geld',t:'fill',q:'Die Kosten bestehen aus dem Bauteil und der ___.',a:[['Dienstleistung','Arbeit','Arbeitszeit','Montage']],e:'Kosten = Bauteil + Dienstleistung.'},
+{k:'arg',t:'fill',q:'Bei der ___ braucht man keinen Brennstoff.',a:[['Wärmepumpe']],e:'Die Wärmepumpe nutzt Umweltwärme und Strom.'},
+{k:'arg',t:'fill',q:'Ein Scheitholzkessel ist erweiterbar mit einer ___.',a:[['Wassertasche']],e:'Scheitholzkessel: erweiterbar mit Wassertasche.'},
+{k:'fall',t:'fill',q:'Fall 3: ehrlich sein, sich ___, den Grund zeigen, eine realistische Zeit nennen und die Kosten offen sagen.',a:[['entschuldigen']],e:'Ehrlich, entschuldigen, Grund zeigen, realistische Zeit, Kosten offen sagen.'});
+I_W.push(
+{k:'dual',t:'fill',q:'„Dual“ bedeutet ___.',a:[['zwei','2']],e:'Dual = zwei Lernorte.'},
+{k:'dual',t:'fill',q:'Die zwei Lernorte sind der ___ (Praxis) und die ___ (Theorie).',a:[['Ausbildungsbetrieb','Betrieb'],['Berufsschule','Schule']],e:'Ausbildungsbetrieb (Praxis) und Berufsschule (Theorie).'},
+{k:'doku',t:'fill',q:'Die ___ gilt in ganz Deutschland und legt Berufsbezeichnung, Dauer und Prüfungsanforderungen fest.',a:[['Ausbildungsordnung']],e:'Das macht die Ausbildungsordnung.'},
+{k:'doku',t:'fill',q:'Der ___ gehört zur Ausbildungsordnung und ist der Leitfaden für den Betrieb.',a:[['Ausbildungsrahmenplan']],e:'Der Ausbildungsrahmenplan.'},
+{k:'doku',t:'fill',q:'Was in der Berufsschule gelernt wird, steht im ___.',a:[['Bildungsplan']],e:'Der Bildungsplan gilt für die Schule.'},
+{k:'doku',t:'fill',rows:1,c:1,h:'Schreib den Weg von oben bis zum Lernort Betrieb der Reihe nach auf.',d:['Ausbildungsordnung','Ausbildungsrahmenplan','Betrieblicher Ausbildungsplan','Lernort Betrieb'],a:[['ausbildungsordnung'],['rahmenplan'],['betrieblich'],['betrieb']],e:'Ausbildungsordnung → Ausbildungsrahmenplan → betrieblicher Ausbildungsplan → Lernort Betrieb.'},
+{k:'doku',t:'fill',rows:1,c:1,h:'Schreib den Weg von oben bis zum Lernort Schule der Reihe nach auf.',d:['Ausbildungsordnung','Bildungsplan','Lernort Berufsschule'],a:[['ausbildungsordnung'],['bildungsplan'],['schule']],e:'Ausbildungsordnung → Bildungsplan → Berufsschule.'},
+{k:'sam',t:'fill',q:'Die Vergütung steht nicht in der Ausbildungsordnung, sondern im ___.',a:[['Ausbildungsvertrag','Vertrag']],e:'Die Vergütung steht im Ausbildungsvertrag.'},
+{k:'bet',t:'fill',q:'Zuständige Stellen sind zum Beispiel die IHK und die ___.',a:[['HWK','Handwerkskammer']],e:'IHK und HWK (Handwerkskammer).'},
+{k:'bet',t:'fill',q:'Wenn dem Betrieb Maschinen oder Qualifikationen fehlen, hilft die ___.',a:[['ÜBA','überbetriebliche Ausbildung']],e:'Die ÜBA (überbetriebliche Ausbildung).'},
+{k:'bet',t:'fill',q:'Die Kammer stellt das ___ aus, die Berufsschule das ___.',a:[['Kammerzeugnis'],['Abschlusszeugnis']],e:'Kammerzeugnis von der Kammer, Abschlusszeugnis von der Berufsschule.'},
+{k:'vert',t:'fill',q:'Der Ausbildungsvertrag muss in ___ sein.',a:[['Schriftform','schriftlich']],e:'Zwingend in Schriftform.'},
+{k:'rp',t:'fill',q:'Der Azubi muss den Ausbildungsnachweis führen, also das ___.',a:[['Berichtsheft']],e:'Berichtsheft führen und vorlegen.'},
+{k:'end',t:'fill',q:'Die Probezeit dauert 1 bis ___ Monate.',a:[['4','vier']],e:'Probezeit: 1 bis 4 Monate.'},
+{k:'end',t:'fill',q:'In der Probezeit können beide ___ kündigen, ohne Grund.',a:[['fristlos']],e:'In der Probezeit: fristlos, ohne Grund.'},
+{k:'end',t:'fill',q:'Gibt der Azubi die Ausbildung auf, gilt eine Frist von ___ Wochen.',a:[['4','vier']],e:'4 Wochen Frist.'},
+{k:'end',t:'fill',q:'Eine fristlose Kündigung aus wichtigem Grund muss innerhalb von ___ Wochen erfolgen.',a:[['2','zwei']],e:'Innerhalb von 2 Wochen.'},
+{k:'end',t:'fill',q:'Will der Azubi nur den Betrieb wechseln, schließt man einen ___.',a:[['Aufhebungsvertrag']],e:'Aufhebungsvertrag.'},
+{k:'end',t:'fill',q:'Bei Fehlverhalten wie Zuspätkommen gibt es zuerst eine ___.',a:[['Abmahnung']],e:'Erst Abmahnung.'});
 const TOP=M?TOP_M:W?TOP_W:TOP_A,I=M?I_M:W?I_W:I_A,WHY=M?WHY_M:W?WHY_W:WHY_A;
 
 /* ---------- Statistik ---------- */
@@ -1399,10 +1454,11 @@ function drawStats(){$('#stats').innerHTML=Object.keys(TOP).map(k=>{const s=ST[k
 function weakest(){let best=null,bp=-1;for(const k in TOP){const s=ST[k]||{r:0,f:0},t=s.r+s.f,p=t?(s.f+1)/(t+2):0;if(s.f>0&&p>bp){bp=p;best=k}}return best}
 
 /* ---------- Aufgabe anzeigen (gemeinsam) ---------- */
-const TYP={mc:'Auswahl',tf:'Richtig oder falsch?',match:'Zuordnen',order:'Reihenfolge',pyr:'Pyramide',say:W?'Was antwortest du?':'Was sagt der Monteur?'};
+const TYP={mc:'Auswahl',tf:'Richtig oder falsch?',match:'Zuordnen',order:'Reihenfolge',pyr:'Pyramide',fill:'Selber ausfüllen',say:W?'Was antwortest du?':'Was sagt der Monteur?'};
 function render(it,box,done){
  const q=box.querySelector('.q'),b=box.querySelector('.body');let fin=false;const end=(ok,msg)=>{if(fin)return;fin=true;done(ok,msg)};
  if(it.t==='say'){q.insertAdjacentHTML('beforebegin',`<div class="sit"><b>Situation:</b> ${esc(it.sit)}</div>`);q.innerHTML=`<span class="kunde">Kunde: ${esc(it.q)}</span><br>Was antwortest du?`}
+ else if(it.t==='fill')q.textContent=it.h||'Setze die fehlenden Wörter ein. Dann tippe auf Prüfen.';
  else q.textContent=it.q+(it.t==='match'?' Tippe links, dann rechts.':it.t==='order'?' Zieh die Karten in die richtige Reihenfolge und tippe dann auf Prüfen.':it.t==='pyr'?' Zieh jeden Begriff auf die richtige Stufe. Du kannst auch erst den Begriff und dann die Stufe antippen.':'');
  if(it.t==='mc'||it.t==='say'){b.className='opts';const right=it.o[0];
   shuffle(it.o).forEach(o=>{const x=document.createElement('button');x.className='opt';x.textContent=o;x.onclick=()=>{if(fin)return;b.querySelectorAll('.opt').forEach(y=>{if(y.textContent===right)y.classList.add('r');else if(y===x)y.classList.add('w')});end(o===right,it.e)};b.appendChild(x)})}
@@ -1422,6 +1478,14 @@ function render(it,box,done){
   chk.onclick=()=>{if(fin)return;let ok=true;[...ol.children].forEach((c,k)=>{const r=+c.dataset.i===k;c.classList.add(r?'ok':'no');if(!r)ok=false});chk.remove();
    end(ok,ok?it.e:'Richtige Reihenfolge: '+it.s.map((x,k)=>(k+1)+'. '+x).join(' · ')+'. '+it.e)};
   b.append(ol,chk)}
+ if(it.t==='fill'){b.className='fillb';const ins=[];const mk=()=>{const x=document.createElement('input');x.type='text';x.className='fin';x.autocomplete='off';x.setAttribute('autocapitalize','off');x.setAttribute('autocorrect','off');x.spellcheck=false;x.enterKeyHint='next';ins.push(x);return x};
+  if(it.rows){const ol=document.createElement('div');ol.className='frows';it.a.forEach((_,k)=>{const r=document.createElement('label');r.className='frow';r.innerHTML=`<i>${k+1}</i>`;r.appendChild(mk());ol.appendChild(r)});b.appendChild(ol)}
+  else{const p=document.createElement('p');p.className='ftext';it.q.split('___').forEach((t,k,A)=>{p.appendChild(document.createTextNode(t));if(k<A.length-1)p.appendChild(mk())});b.appendChild(p)}
+  const chk=document.createElement('button');chk.type='button';chk.className='btn chk';chk.textContent='Prüfen';
+  ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(k<ins.length-1)ins[k+1].focus();else chk.click()}}));
+  chk.onclick=()=>{if(fin)return;let ok=true;ins.forEach((x,k)=>{const r=fillOk(x.value,it.a[k],it.c);x.classList.add(r?'ok':'no');x.readOnly=true;if(!r){ok=false;const s2=document.createElement('span');s2.className='fsol';s2.textContent='→ '+(it.d?it.d[k]:it.a[k][0]);x.after(s2)}});chk.remove();try{document.activeElement.blur()}catch(_){}
+   end(ok,ok?it.e:'Richtig ist: '+(it.d||it.a.map(a=>a[0])).join(' · ')+'. '+it.e)};
+  b.appendChild(chk)}
  if(it.t==='pyr'){b.className='';const n=it.lv.length,py=document.createElement('div');py.className='pyr';
   it.lv.forEach((l,k)=>{const z=document.createElement('div');z.className='pzone';z.dataset.l=k;z.style.setProperty('--w',(n>1?42+58*k/(n-1):100)+'%');py.appendChild(z)});
   const pool=document.createElement('div');pool.className='ppool';let sel=null;
@@ -1447,29 +1511,43 @@ function dragDrop(root,cs,zs,drop,locked){let c=null,sx=0,sy=0,ox=0,oy=0,act=fal
  root.addEventListener('pointermove',e=>{if(!c)return;if(!act){if(Math.hypot(e.clientX-sx,e.clientY-sy)<6)return;act=true;c.style.width=c.getBoundingClientRect().width+'px';c.classList.add('drag')}e.preventDefault();if(e.clientY<90)scrollBy(0,-10);else if(e.clientY>innerHeight-130)scrollBy(0,10);c.style.left=(e.clientX-ox)+'px';c.style.top=(e.clientY-oy)+'px';clear();const z=zoneAt(e.clientX,e.clientY);if(z)z.classList.add('over')});
  root.addEventListener('pointerup',e=>{if(!c)return;const x=c;c=null;if(!act)return;root.__dragged=true;setTimeout(()=>root.__dragged=false,60);x.classList.remove('drag');x.style.cssText='';clear();const z=zoneAt(e.clientX,e.clientY);if(z)drop(x,z)});
  root.addEventListener('pointercancel',()=>{if(!c)return;c.classList.remove('drag');c.style.cssText='';c=null;clear()})}
+function nrm(t){return String(t||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return d[a.length][b.length]}
+function fillOk(v,alts,contains){const x=nrm(v);if(!x)return false;return alts.some(a=>{const y=nrm(a);if(contains)return x.includes(y)||x.split(' ').some(w=>w.length>=6&&lev(w,y)<=1);return x===y||(y.length>=6&&lev(x,y)<=1)})}
+function ansWords(it){let a=[];if(it.t==='mc'||it.t==='say')a=[it.o[0]];else if(it.t==='tf')a=[it.q];else if(it.t==='fill')a=it.a.map(x=>x[0]).concat(it.q?[it.q.replace(/___/g,' ')]:[]);else if(it.t==='order')a=it.s;else if(it.t==='pyr')a=it.lv.flat();else if(it.t==='match')a=it.p.flat();
+ const stop=' aber alle allem auch beim beide beim damit dann dass dein deine denn diese doch durch eine einem einen einer eines erst etwas fuer gibt habe haben hast immer jede jeder kann keine kommt machst mehr muss nach nicht noch oder ohne sein sich sind soll ueber unter viel vom von wann warum was weil welche wenn werden wird wie wieder wo zum zur zwei '; 
+ return [...new Set(nrm(a.join(' ')).split(' ').filter(w=>w.length>=5&&!stop.includes(' '+w+' ')))]}
+function openRule(k,words,expl){const r=TOP[k]&&TOP[k].r;const sec=r&&document.querySelector(`.rsec[data-r="${r}"]`);if(!sec)return false;
+ $('#rovt').textContent=document.getElementById(r)?.textContent||'Regel';const B=$('#rovb');B.innerHTML='';
+ if(expl){const e=document.createElement('div');e.className='rovexp';e.innerHTML='<b>Das war gefragt:</b> ';e.appendChild(document.createTextNode(expl));B.appendChild(e)}
+ const c=sec.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));B.appendChild(c);B.scrollTop=0;H.classList.add('rovopen');
+ if(words&&words.length){let best=null,bs=0;c.querySelectorAll('li,tr,h3,p,.box').forEach(el=>{const t=nrm(el.textContent);let sc=0;words.forEach(w=>{if(t.includes(w))sc++});if(sc>bs||(sc&&sc===bs&&best&&el.textContent.length<best.textContent.length)){bs=sc;best=el}});
+  if(best){best.classList.add('rovhl');setTimeout(()=>{const o=best.getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop-90;B.scrollTo({top:Math.max(0,o),behavior:'smooth'})},80)}}
+ return true}
 function head(it,extra){return`<div><span class="badge">${esc(TOP[it.k].n)}</span><span class="badge">${TYP[it.t]}</span>${extra?'<span class="badge x">Extra-Aufgabe</span>':''}</div><button class="rulebtn" type="button" data-k="${it.k}">📖 Regel ansehen</button><p class="q"></p><div class="body"></div><div class="fb"></div>`}
 function feedback(box,ok,msg){const fb=box.querySelector('.fb');fb.className='fb '+(ok?'r':'w');fb.innerHTML='';const p=document.createElement('div');p.className='weg';p.textContent=(ok?'Richtig! ':'Leider falsch. ')+msg;fb.appendChild(p);return fb}
 
 /* ---------- Training ---------- */
 let filter='all',order=[],qi=0,qr=0,qt=0,answered=false,cur=null,qstreak=0;
 const qt_=$('#qtopics');
-qt_.innerHTML=`<button class="chip on" data-k="all">Alles gemischt</button>`+Object.entries(TOP).map(([k,t])=>`<button class="chip" data-k="${k}">${esc(t.n)}</button>`).join('');
+qt_.innerHTML=`<button class="chip on" data-k="all">Alles gemischt</button><button class="chip" data-k="fill">✍️ Selber ausfüllen</button>`+Object.entries(TOP).map(([k,t])=>`<button class="chip" data-k="${k}">${esc(t.n)}</button>`).join('');
 const qchips=[...qt_.querySelectorAll('.chip')];
-function setFilter(k){filter=k;qchips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));qStart();$('#qtitle').textContent=k==='all'?'Alles gemischt':TOP[k].n;$('#quiz').classList.add('run');scrollTo(0,0)}
+function setFilter(k){filter=k;qchips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));qStart();$('#qtitle').textContent=k==='all'?'Alles gemischt':k==='fill'?'Selber ausfüllen':TOP[k].n;$('#quiz').classList.add('run');scrollTo(0,0)}
 const QC=M?QC_M:W?QC_W:{all:'#1f4e79',org:'#c53030',eind:'#2b6cb0',besch:'#0987a0',umg:'#2f855a',arb:'#6b46c1',geld:'#c05621',arg:'#b7791f',fall:'#4a5568'};
 const QI=M?QI_M:W?QI_W:{all:'★',org:'1',eind:'2',besch:'2',umg:'3',arb:'4',geld:'5',arg:'6',fall:'7'};
 function qHome(){$('#quiz').classList.remove('run');drawQTiles();scrollTo(0,0)}
-function drawQTiles(){const it=[['all','Alles gemischt','15 Aufgaben aus allen Themen']].concat(Object.keys(TOP).map(k=>{const n=I.filter(x=>x.k===k).length,s=ST[k]||{r:0,f:0},t=s.r+s.f;return[k,TOP[k].n,`${n} Aufgaben`+(t?` · <b>${Math.round(s.r/t*100)}% richtig</b>`:'')]}));
- $('#qtiles').innerHTML=it.map(([k,n,d])=>`<button class="tile" data-k="${k}" style="--tc:${QC[k]}"><span class="tn">${QI[k]}</span><span class="tt"><b>${esc(n)}</b><small>${d}</small></span><span class="tgo">›</span></button>`).join('');
+function drawQTiles(){const it=[['all','Alles gemischt','15 Aufgaben aus allen Themen'],['fill','✍️ Selber ausfüllen',I.filter(x=>x.t==='fill').length+' Lückentexte und Reihenfolgen zum Eintippen']].concat(Object.keys(TOP).map(k=>{const n=I.filter(x=>x.k===k&&x.t!=='fill').length,s=ST[k]||{r:0,f:0},t=s.r+s.f;return[k,TOP[k].n,`${n} Aufgaben`+(t?` · <b>${Math.round(s.r/t*100)}% richtig</b>`:'')]}));
+ $('#qtiles').innerHTML=it.map(([k,n,d])=>`<button class="tile" data-k="${k}" style="--tc:${QC[k]||'#0f766e'}"><span class="tn">${QI[k]||'✍'}</span><span class="tt"><b>${esc(n)}</b><small>${d}</small></span><span class="tgo">›</span></button>`).join('');
  $('#qtiles').querySelectorAll('.tile').forEach(t=>t.onclick=()=>setFilter(t.dataset.k))}
 $('#qback').onclick=qHome;
 document.querySelectorAll('nav [data-t="quiz"]').forEach(b=>b.addEventListener('click',qHome));
 qchips.forEach(c=>c.onclick=()=>setFilter(c.dataset.k));
-function qStart(){let pool=I.filter(x=>filter==='all'||x.k===filter);if(filter==='all')pool=shuffle(pool).slice(0,15);order=shuffle(pool).map(x=>({...x,src:x}));qi=0;qr=0;qt=0;qstreak=0;$('#qst').textContent='Serie: 0';$('#qs').textContent='0 / 0 richtig';qShow()}
-function extras(item){const same=shuffle(I.filter(x=>x.k===item.k&&x!==item.src));const pick=[];for(const x of same.filter(x=>x.t!==item.t).concat(same)){if(pick.length>=2)break;if(!pick.includes(x))pick.push(x)}return pick.map(x=>({...x,extra:true,src:x}))}
+function qStart(){let pool=filter==='fill'?I.filter(x=>x.t==='fill'):I.filter(x=>x.t!=='fill'&&(filter==='all'||x.k===filter));if(filter==='all')pool=shuffle(pool).slice(0,15);order=shuffle(pool).map(x=>({...x,src:x}));qi=0;qr=0;qt=0;qstreak=0;$('#qst').textContent='Serie: 0';$('#qs').textContent='0 / 0 richtig';qShow()}
+function extras(item){const same=shuffle(I.filter(x=>x.k===item.k&&x!==item.src&&(item.t==='fill')===(x.t==='fill')));const pick=[];for(const x of same.filter(x=>x.t!==item.t).concat(same)){if(pick.length>=2)break;if(!pick.includes(x))pick.push(x)}return pick.map(x=>({...x,extra:true,src:x}))}
 function done(ok,msg){if(answered)return;answered=true;snd(ok);qt++;if(ok)qr++;qstreak=ok?qstreak+1:0;$('#qst').textContent='Serie: '+qstreak;$('#qnext').classList.add('on');setTimeout(()=>$('#qnext').scrollIntoView({block:'nearest',behavior:'smooth'}),50);rec(cur.k,ok,cur);$('#qs').textContent=`${qr} / ${qt} richtig`;
  const fb=feedback($('#qbox'),ok,msg);
  if(!ok){const tp=TOP[cur.k];const h=document.createElement('div');h.className='help';h.innerHTML=`<b>Warum?</b> ${esc(WHY[cur.k])}\n\n<b>Das Wichtigste: ${esc(tp.n)}</b>\n${esc(tp.s)}\n\n<b>Typischer Fehler:</b> ${esc(tp.f)}`;fb.appendChild(h);
+  {const it0=cur,bt=document.createElement('button');bt.type='button';bt.className='rulebtn';bt.style.marginTop='10px';bt.textContent='📖 Genau diesen Punkt in der Regel zeigen';bt.onclick=()=>openRule(it0.k,ansWords(it0),msg);fb.appendChild(bt);setTimeout(()=>{if(cur===it0)openRule(it0.k,ansWords(it0),msg)},900)}
   if((cur.depth||0)<1){const ex=extras(cur).map(x=>({...x,depth:1}));order.splice(qi+1,0,...ex);const n=document.createElement('p');n.style.margin='12px 0 0';n.style.fontWeight='600';n.textContent=`Jetzt kommen ${ex.length} Extra-Aufgaben zu „${tp.n}“. Probier sie selbst!`;fb.appendChild(n)}}
  $('#qn').textContent=`Aufgabe ${qi+1} von ${order.length}`;bar()}
 function bar(){$('#qbar').style.width=Math.round(Math.min(qi+(answered?1:0),order.length)/Math.max(order.length,1)*100)+'%'}
@@ -1590,7 +1668,7 @@ addEventListener('resize',fitStart);addEventListener('orientationchange',()=>set
 
 /* ---------- Regel-Overlay ---------- */
 const H=document.documentElement;
-document.addEventListener('click',e=>{const b=e.target.closest('.rulebtn');if(!b)return;const k=b.dataset.k,r=TOP[k].r;const sec=document.querySelector(`.rsec[data-r="${r}"]`);if(!sec)return;
+document.addEventListener('click',e=>{const b=e.target.closest('.rulebtn');if(!b)return;const k=b.dataset.k;if(openRule(k))return;const r=TOP[k].r;const sec=document.querySelector(`.rsec[data-r="${r}"]`);if(!sec)return;
  $('#rovt').textContent=document.getElementById(r)?.textContent||'Regel';$('#rovb').innerHTML='';const c=sec.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));$('#rovb').appendChild(c);$('#rovb').scrollTop=0;H.classList.add('rovopen')});
 $('#rovx').onclick=()=>H.classList.remove('rovopen');
 
@@ -1725,7 +1803,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='28',busy=false;
+(function(){var V='29',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
