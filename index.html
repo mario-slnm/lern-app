@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="31">
+<meta name="app-version" content="32">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -726,8 +726,29 @@ body.s-mathe{--cu:light-dark(#1d7a45,#6fd39a);--cuS:light-dark(#e3f5ea,#16301f)}
 body.s-mathe .subj i,body.s-mathe:not(.s-wiso) .subj i{background:var(--swM)!important;color:#fff!important}
 .swp.mathe{background:var(--swM)}
 .subjmenu button[data-s=mathe] b{color:light-dark(#1d7a45,#6fd39a)}.subjmenu button[data-s=mathe].on{background:light-dark(#e3f5ea,#16301f)}
-.msoon{display:none}body.s-mathe .msoon{display:block}
-body.s-mathe #start>:not(.msoon){display:none!important}
+.ksw{margin:6px 0 10px;overflow-x:auto}
+.ks{width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ks .kg{stroke:var(--grid);stroke-width:1}
+.ks .ka{stroke:var(--ink);stroke-width:1.6}.ks .kar{fill:var(--ink)}
+.ks .kt{font:600 11px system-ui,-apple-system,sans-serif;fill:var(--mute)}.ks .kl{font-size:14px;font-style:italic;fill:var(--ink)}
+.ks .kq{font:700 20px system-ui,sans-serif;fill:var(--mute);opacity:.45}
+.ks .kc{fill:none;stroke:var(--cu);stroke-width:2.6;stroke-linejoin:round}
+.ks .kpoly{fill:rgba(43,108,176,.12);stroke:#2b6cb0;stroke-width:2}
+.ks .kp circle{fill:#2b6cb0;stroke:var(--card);stroke-width:2}
+.ks .kp.mine circle{fill:#6b46c1}
+.ks .kp.ok circle{fill:#2f855a}.ks .kp.no circle{fill:#c53030}
+.ks .kp.sol circle{fill:none;stroke:#2f855a;stroke-width:3}
+.ks .kpl{font:700 13px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.kchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.kchip{flex:none!important;width:auto!important;min-height:40px;padding:8px 12px!important;font-variant-numeric:tabular-nums}
+.kchip.sel{outline:3px solid #6b46c1;outline-offset:1px}
+.kchip.done{opacity:.55}.kchip.done.sel{opacity:1}
+.khint{margin:2px 0 8px}
+.ktab{width:auto;margin:4px 0 8px;font-variant-numeric:tabular-nums}.ktab th,.ktab td{border:1px solid var(--line);text-align:center;padding:6px 10px}
+.kask .frow{flex-wrap:nowrap;gap:6px}.kask .frow b{font-size:20px}.kask .fin.kin{flex:0 0 74px!important;width:74px!important;min-width:0!important;max-width:74px!important;text-align:center}
+.pyr.cols.c3{grid-template-columns:repeat(3,1fr)}
+.pyr.cols.c3 .pchip{font-size:14px}
+.kfig{display:block!important;max-width:420px;margin:8px auto}.kfig>*{display:block}.kleg{text-align:center;margin:-4px 0 6px}
 body.s-mathe .msoon h2,body.s-mathe .msoon2 h2{color:var(--cu)!important}
 /* Ziehen: Reihenfolge und Pyramide */
 .dsort{display:grid;gap:8px;margin-bottom:12px}
@@ -807,7 +828,7 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </header>
 <main>
 
-<section id="start" class="on"><div class="card msoon"><h2 style="margin-top:0">Mathe</h2><p>Hier kommen bald die Mathe-Inhalte: Regeln, Training und Probetest.</p></div>
+<section id="start" class="on">
 <div class="pc"><div class="ring"><i id="ring" style="--p:0"><b id="ringp">0%</b></i><div><b style="font-size:19px">Dein Stand</b><br><span class="small" id="ringt">Noch keine Aufgaben gemacht</span></div></div><div class="mini" id="mini"></div></div>
 <button class="bb" id="goon" style="background:#1f4e79;min-height:68px;margin-bottom:12px;width:100%"><span>▶</span><div>Weiter lernen<small id="goont">Training starten</small></div></button>
 <div class="g2"><button class="sq" data-go="quiz" style="background:#2b6cb0"><span>✏️</span><div>Training<small><br>mit Extra-Aufgaben</small></div></button><button class="sq" data-go="gespraech" style="background:#2f855a"><span>💬</span><div id="gtile">Gespräch<small><br>5 Fälle</small></div></button><button class="sq" data-go="test" style="background:#6b46c1"><span>📝</span><div>Probetest<small><br>mit Note</small></div></button><button class="sq" data-go="schnell" style="background:#c05621"><span>⚡</span><div>Schnell<small><br>kurz + Spickzettel</small></div></button></div>
@@ -1070,7 +1091,126 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 <tr><th>Geld wert</th><td>Kosten (Bauteil + Dienstleistung) gegen Nutzen (Beratung, Gerät, Montage, Material, Gewährleistung)</td></tr>
 <tr><th>Fall 3</th><td>ehrlich, entschuldigen, Grund zeigen, realistische Zeit, Kosten offen sagen</td></tr></table></div>
 </section>
-<template id="mregeln"><div id="sabot"></div><div id="jump" class="home"><div class="card msoon2"><h2 style="margin-top:0">Mathe</h2><p>Die Regeln für Mathe kommen bald.</p></div><div class="tiles"></div></div></template>
+<template id="mregeln"><div id="sabot"></div><div id="jump" class="home"><p class="hint">Wähle ein Thema aus:</p><div class="tiles">
+<button class="tile" data-r="r1" style="--tc:#2b6cb0"><span class="tn">1</span><span class="tt"><b>Funktionen und Schreibweise</b><small>Funktionsmaschine, f(x), Stelle, Funktionswert</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r2" style="--tc:#0987a0"><span class="tn">2</span><span class="tt"><b>Definitions- und Wertemenge</b><small>Welche x rein, welche y raus?</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r3" style="--tc:#2f855a"><span class="tn">3</span><span class="tt"><b>Koordinatensystem und Punktprobe</b><small>Quadranten, Wertetabelle, liegt der Punkt drauf?</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r4" style="--tc:#6b46c1"><span class="tn">4</span><span class="tt"><b>Potenzfunktionen</b><small>f(x) = a · xⁿ, gerade/ungerade, Streckfaktor</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r5" style="--tc:#c05621"><span class="tn">5</span><span class="tt"><b>Polynomfunktionen</b><small>Grad, Leitkoeffizient, Globalverlauf, H/T/W</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r6" style="--tc:#b7791f"><span class="tn">6</span><span class="tt"><b>Symmetrie</b><small>Achse, Punkt oder keine?</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r7" style="--tc:#4a5568"><span class="tn">7</span><span class="tt"><b>Basis: Terme und Gleichungen</b><small>Klammern, binomische Formeln, Potenzen, Auflösen</small></span><span class="tgo">›</span></button>
+</div></div><div class="rnav" id="rnavTop"><button class="btn ghost" data-home>← Alle Themen</button></div>
+
+<h2 id="r1" class="rh">1. Funktionen und Schreibweise</h2>
+<div class="mb"><h2><i>1</i><span>Die Funktionsmaschine</span></h2>
+<div class="box b">Eine Funktion ist wie eine <b>Maschine</b>: Du gibst eine Zahl <b>x</b> hinein (Input), die Maschine rechnet nach einer festen Regel, heraus kommt <b>genau ein</b> Wert <b>f(x)</b> (Output).</div>
+<div class="two" style="margin-top:10px"><div class="box o"><h3>Maschine h</h3>„verdoppelt den Input und fügt 1 hinzu“<br><b>h(x) = 2x + 1</b><br>h(3) = 2 · 3 + 1 = 7</div><div class="box o"><h3>Maschine f</h3>„verdoppelt den Input“<br><b>f(x) = 2x</b><br>f(2) = 4, f(50) = 100</div></div>
+<h2><i>2</i><span>Die Begriffe</span></h2>
+<table class="qs"><tr><th>x</th><td><b>Stelle</b> (Variable, Input)</td></tr><tr><th>f(x)</th><td><b>Funktionswert</b> an der Stelle x (Output), statt y</td></tr><tr><th>f</th><td><b>Funktionsname</b> (auch g, h …)</td></tr><tr><th>2x + 1</th><td><b>Funktionsterm</b> (die Rechenregel)</td></tr><tr><th>f(x) = 2x + 1</th><td><b>Funktionsgleichung</b></td></tr></table>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Statt y = 2x + 1 schreibt man <b>f(x) = 2x + 1</b>. f(3) = 9 heißt: An der <b>Stelle 3</b> ist der <b>Funktionswert 9</b>. Der Punkt <b>P(3 | 9)</b> liegt auf dem Graphen.</div>
+<h2><i>3</i><span>Sätze in Mathe übersetzen</span></h2>
+<table class="qs"><tr><th>f(3) = 9</th><td>Der Funktionswert von f an der Stelle 3 ist 9.</td></tr><tr><th>f(2) = −4</th><td>Der Funktionswert von f an der Stelle 2 ist −4.</td></tr><tr><th>f(5) = f(9)</th><td>Funktionswert an der Stelle 5 = Funktionswert an der Stelle 9.</td></tr><tr><th>f(x) = 1</th><td>Alle Funktionswerte von f sind 1.</td></tr><tr><th>f(3) = 1,5</th><td>An der Stelle x = 3 ist der Funktionswert 1,5.</td></tr><tr><th>f(−2) = g(−2)</th><td>f und g haben an der Stelle −2 denselben Funktionswert.</td></tr></table>
+<h2><i>4</i><span>Funktionswerte ausrechnen</span></h2>
+<div class="box g">Zahl für x einsetzen, <b>negative Zahlen in Klammern</b>!<br>f(x) = x + 5: f(1) = 6, f(−2) = 3, f(8) = 13<br>f(x) = −x² + 3: f(1) = 2, f(−2) = −(−2)² + 3 = −4 + 3 = <b>−1</b><br>f(x) = 2 (konstant): f(1) = f(−2) = f(8) = 2</div>
+</div>
+
+<h2 id="r2" class="rh">2. Definitions- und Wertemenge</h2>
+<div class="mb"><h2><i>1</i><span>Was ist D, was ist W?</span></h2>
+<div class="two"><div class="box b"><h3>Definitionsmenge D</h3>„Welche <b>x-Werte</b> darf ich einsetzen?“</div><div class="box o"><h3>Wertemenge W</h3>„Welche <b>y-Werte</b> nimmt die Funktion an?“</div></div>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Eine ganzrationale Funktion (Polynomfunktion) hat immer <b>D = ℝ</b>. Die Wertemenge hängt von der Funktion ab.</div>
+<h2><i>2</i><span>Die drei Beispiele</span></h2>
+<table class="qs"><tr><th>f(x) = x + 2</th><td>D = ℝ · W = ℝ</td></tr><tr><th>g(x) = x²</th><td>D = ℝ · W = {y | y ≥ 0} (auf dem Blatt: ℝ⁺), weil ein Quadrat nie negativ ist</td></tr><tr><th>h(x) = 1/x</th><td>D = ℝ \ {0} („ℝ ohne Null“), weil man nicht durch 0 teilen darf · W = ℝ \ {0}</td></tr></table>
+<div class="kfig" data-r="-3,3,-2,4" data-fx="x+2|x*x" data-leg="<b style='color:#c05621'>x + 2</b> nimmt jeden y-Wert an, <b style='color:#2b6cb0'>x²</b> nur y ≥ 0."></div>
+<div class="box g">Tipp: Wertemenge am Schaubild ablesen. Wo ist der tiefste/höchste Punkt? f(x) = x² − 1 → W = {y | y ≥ −1}. f(x) = −x² + 3 → W = {y | y ≤ 3}.</div>
+</div>
+
+<h2 id="r3" class="rh">3. Koordinatensystem und Punktprobe</h2>
+<div class="mb"><h2><i>1</i><span>Punkte und Quadranten</span></h2>
+<div class="box b">Ein Punkt heißt <b>P(x | y)</b>: <b>erst x</b> (nach rechts oder links), <b>dann y</b> (nach oben oder unten). Der Ursprung ist O(0 | 0).</div>
+<div class="kfig" data-r="-4,4,-4,4" data-qd="1" data-p="3,2,A(3|2);-2,3,B(−2|3);-3,-2,C(−3|−2);2,-3,D(2|−3)"></div>
+<table class="qs"><tr><th>I</th><td>oben rechts: x &gt; 0, y &gt; 0</td></tr><tr><th>II</th><td>oben links: x &lt; 0, y &gt; 0</td></tr><tr><th>III</th><td>unten links: x &lt; 0, y &lt; 0</td></tr><tr><th>IV</th><td>unten rechts: x &gt; 0, y &lt; 0</td></tr></table>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> x = 0 → Punkt liegt auf der <b>y-Achse</b>. y = 0 → Punkt liegt auf der <b>x-Achse</b>. Die Quadranten zählt man gegen den Uhrzeigersinn.</div>
+<h2><i>2</i><span>Wertetabelle und Schaubild</span></h2>
+<div class="box o">Für mehrere x die Funktionswerte ausrechnen, als Punkte eintragen und verbinden.<br>f(x) = 0,25x² − 3:</div>
+<table class="qs"><tr><th>x</th><td>−4 · −2 · 0 · 2 · 4</td></tr><tr><th>f(x)</th><td>1 · −2 · −3 · −2 · 1</td></tr></table>
+<div class="kfig" data-r="-5,5,-4,2" data-fx="0.25*x*x-3" data-p="-4,1;-2,-2;0,-3;2,-2;4,1"></div>
+<h2><i>3</i><span>Punktprobe</span></h2>
+<ol class="steps"><li>x-Wert des Punktes in f(x) einsetzen</li><li>f(x) ausrechnen</li><li>mit dem y-Wert vergleichen</li><li>gleich → Punkt liegt <b>auf</b> dem Graphen, sonst nicht</li></ol>
+<div class="box g">f(x) = x⁵: A(0 | 5) ✗ (0⁵ = 0) · B(2 | 32) ✓ · C(−1 | −1) ✓ · D(−2 | 32) ✗ ((−2)⁵ = −32)</div>
+<h2><i>4</i><span>Fehlende Koordinaten</span></h2>
+<div class="box g">f(x) = 1,5x²: A(2 | <b>6</b>), C(0 | <b>0</b>). Bei D(x | 1,5): 1,5x² = 1,5 → x² = 1 → <b>x = 1 oder x = −1</b>. Bei geraden Hochzahlen gibt es oft zwei Lösungen!</div>
+</div>
+
+<h2 id="r4" class="rh">4. Potenzfunktionen</h2>
+<div class="mb"><h2><i>1</i><span>Was ist eine Potenzfunktion?</span></h2>
+<div class="box b"><b>f(x) = a · xⁿ</b><br>a = <b>Streckfaktor</b> (a ≠ 0) · n = <b>Grad</b> (Exponent, n = 1, 2, 3 …)<br>Beispiel: f(x) = −0,5x⁴ → a = −0,5, n = 4</div>
+<div class="box o" style="margin-top:10px">Keine Potenzfunktion: 3x² + 1 (zwei Summanden), 2ˣ (x im Exponenten).<br>Sonderfall n = 0: f(x) = a, eine Parallele zur x-Achse.</div>
+<h2><i>2</i><span>n gerade oder ungerade?</span></h2>
+<div class="two"><div><div class="kfig" data-r="-2,2,-1,3" data-fx="x*x|x**4|x**6" data-leg="x², x⁴, x⁶"></div></div><div><div class="kfig" data-r="-2,2,-3,3" data-fx="x|x**3|x**5" data-leg="x, x³, x⁵"></div></div></div>
+<table class="qs"><tr><th></th><td><b>n gerade</b> (x², x⁴ …)</td><td><b>n ungerade</b> (x, x³ …)</td></tr><tr><th>Punkte</th><td>(0|0), (1|1), (−1|1)</td><td>(0|0), (1|1), (−1|−1)</td></tr><tr><th>Symmetrie</th><td>achsensymmetrisch zur y-Achse</td><td>punktsymmetrisch zum Ursprung</td></tr><tr><th>Quadranten</th><td>I und II</td><td>I und III</td></tr><tr><th>Verlauf</th><td>von II nach I</td><td>von III nach I</td></tr></table>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Je größer n, desto <b>flacher</b> verläuft das Schaubild zwischen −1 und 1 (nah an der x-Achse) und desto <b>steiler</b> außerhalb davon.</div>
+<h2><i>3</i><span>Der Streckfaktor a</span></h2>
+<div class="kfig" data-r="-2,2,-3,3" data-fx="2*x*x|0.5*x*x|-x*x" data-p="1,2,P(1|2);1,0.5;1,-1" data-leg="<b style='color:#c05621'>2x²</b> · <b style='color:#2b6cb0'>0,5x²</b> · <b style='color:#2f855a'>−x²</b>"></div>
+<ul class="steps"><li>Das Schaubild geht <b>immer durch P(1 | a)</b>. Dort kann man a ablesen.</li><li>|a| &gt; 1 (z. B. 2 oder −3): <b>gestreckt</b> (steiler)</li><li>0 &lt; |a| &lt; 1 (z. B. 0,5): <b>gestaucht</b> (flacher)</li><li>a &lt; 0: an der <b>x-Achse gespiegelt</b>. Gerades n → III. und IV. Quadrant, ungerades n → II. und IV. Quadrant. Die Symmetrie bleibt.</li></ul>
+<h2><i>4</i><span>Lena: Ist x³ immer größer als x²?</span></h2>
+<div class="box g">x = 2: 8 &gt; 4 ✓ · x = 0,5: 0,125 &lt; 0,25 ✗ · x = −1: −1 &lt; 1 ✗<br>→ Lenas Behauptung stimmt <b>nur für x &gt; 1</b>.</div>
+</div>
+
+<h2 id="r5" class="rh">5. Polynomfunktionen</h2>
+<div class="mb"><h2><i>1</i><span>Die allgemeine Gleichung</span></h2>
+<div class="box b"><b>f(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₂x² + a₁x + a₀</b> (aₙ ≠ 0) heißt Polynomfunktion (ganzrationale Funktion).</div>
+<ul class="steps"><li><b>Grad n</b> = größter Exponent von x</li><li>aₙ, …, a₁, a₀ heißen <b>Koeffizienten</b></li><li>aₙ = <b>Leitkoeffizient</b>, aₙxⁿ = <b>Leitglied</b></li><li>a₀ = <b>Absolutglied</b> = <b>y-Achsenabschnitt</b>, denn f(0) = a₀ → Sy(0 | a₀)</li><li>Fehlt eine Potenz von x, ist ihr Koeffizient <b>0</b></li></ul>
+<h2><i>2</i><span>Musterbeispiel</span></h2>
+<div class="box g">f(x) = 5x − 2x³ + 4 − x²<br>1. Ordnen: f(x) = −2x³ − x² + 5x + 4<br>2. Grad: n = 3<br>3. Koeffizienten: a₃ = −2, a₂ = −1, a₁ = 5, a₀ = 4<br>4. y-Achsenabschnitt: Sy(0 | 4)</div>
+<h2><i>3</i><span>Globalverlauf</span></h2>
+<div class="box b">Für große |x| bestimmt <b>nur das Leitglied</b> den Verlauf, wie bei den Potenzfunktionen.</div>
+<table class="qs"><tr><th></th><td><b>aₙ &gt; 0</b></td><td><b>aₙ &lt; 0</b></td></tr><tr><th>n ungerade</th><td>von III nach I</td><td>von II nach IV</td></tr><tr><th>n gerade</th><td>von II nach I</td><td>von III nach IV</td></tr></table>
+<h2><i>4</i><span>Hochpunkt, Tiefpunkt, Wendepunkt</span></h2>
+<div class="kfig" data-r="-3,3,-3,3" data-fx="x**3-3*x" data-p="-1,2,H(−1|2);1,-2,T(1|−2);0,0,W(0|0)" data-leg="f(x) = x³ − 3x"></div>
+<ul class="steps"><li><b>Hochpunkt H</b>: Der Graph wechselt von <b>steigend zu fallend</b>. Höchster Punkt in seiner Umgebung.</li><li><b>Tiefpunkt T</b>: Der Graph wechselt von <b>fallend zu steigend</b>. Tiefster Punkt in seiner Umgebung.</li><li><b>Wendepunkt W</b>: Der Graph wechselt seine <b>Krümmung</b>, von einer Rechtskurve in eine Linkskurve oder umgekehrt.</li></ul>
+<div class="box o">Bereiche als Ungleichung: f(x) = x³ − 3x ist <b>steigend für x &lt; −1</b>, <b>fallend für −1 &lt; x &lt; 1</b>, <b>steigend für x &gt; 1</b>.</div>
+</div>
+
+<h2 id="r6" class="rh">6. Symmetrie</h2>
+<div class="mb"><h2><i>1</i><span>Am Funktionsterm erkennen</span></h2>
+<ol class="steps"><li>Alle Exponenten aufschreiben. Das <b>Absolutglied zählt als x⁰</b>, also gerade.</li><li><b>Nur gerade</b> Exponenten → <b>achsensymmetrisch zur y-Achse</b>: f(−x) = f(x)</li><li><b>Nur ungerade</b> Exponenten, kein Absolutglied → <b>punktsymmetrisch zum Ursprung</b>: f(−x) = −f(x)</li><li><b>Gemischt</b> → keine Symmetrie zum Koordinatensystem</li></ol>
+<div class="two"><div><div class="kfig" data-r="-3,3,-3,4" data-fx="x**4-3*x*x" data-leg="x⁴ − 3x²: Achse"></div></div><div><div class="kfig" data-r="-3,3,-3,3" data-fx="x**3-2*x" data-leg="x³ − 2x: Punkt"></div></div></div>
+<h2><i>2</i><span>Musterbeispiel</span></h2>
+<div class="box g">f(x) = 2x⁴ − 3x² + 1 → Exponenten 4, 2, 0 → nur gerade → <b>achsensymmetrisch</b>. Probe: f(2) = 21 = f(−2) ✓<br>g(x) = −x⁵ + 4x³ − x → Exponenten 5, 3, 1 → nur ungerade → <b>punktsymmetrisch</b>. Probe: g(1) = 2, g(−1) = −2 → Gegenzahlen ✓</div>
+<h2><i>3</i><span>Der störende Summand</span></h2>
+<div class="box o">f(x) = x⁴ − 2x² + <b>x</b> + 3 → ohne x achsensymmetrisch<br>g(x) = x³ − 4x + <b>2</b> → ohne 2 punktsymmetrisch</div>
+<h2><i>4</i><span>Punkte spiegeln</span></h2>
+<div class="box b">P(2 | 5) liegt auf dem Graphen.<br>Achsensymmetrisch → <b>Q(−2 | 5)</b> (nur x dreht das Vorzeichen)<br>Punktsymmetrisch → <b>Q(−2 | −5)</b> (beide drehen)</div>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> f achsensymmetrisch, f(3) = 7 → f(−3) = 7. g punktsymmetrisch, g(2) = −5 → g(−2) = 5. Punktsymmetrische Polynomfunktion → h(0) = 0.</div>
+</div>
+
+<h2 id="r7" class="rh">7. Basis: Terme und Gleichungen</h2>
+<div class="mb"><h2><i>1</i><span>Vereinfachen und Klammern</span></h2>
+<div class="box g">x − 3x − 8(x + 1) = x − 3x − 8x − 8 = <b>−10x − 8</b><br>7(x − 2) + 3(x − 5) = 7x − 14 + 3x − 15 = <b>10x − 29</b><br>(x − 7)(x − 2) = x² − 2x − 7x + 14 = <b>x² − 9x + 14</b><br>Ausklammern: 24x + 16y − 12 = <b>4(6x + 4y − 3)</b></div>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Minus vor der Klammer dreht <b>alle</b> Vorzeichen in der Klammer.</div>
+<h2><i>2</i><span>Binomische Formeln</span></h2>
+<table class="qs"><tr><th>1.</th><td>(a + b)² = a² + 2ab + b²</td></tr><tr><th>2.</th><td>(a − b)² = a² − 2ab + b²</td></tr><tr><th>3.</th><td>(a + b)(a − b) = a² − b²</td></tr></table>
+<div class="box g">(x + 1)² = x² + 2x + 1 · x² + 8x + 16 = (x + 4)² · (x − 5)² = x² − 10x + 25 · x² − 12x + 36 = (x − 6)²</div>
+<h2><i>3</i><span>Potenzen und Wurzeln</span></h2>
+<div class="box b">aᵐ · aⁿ = aᵐ⁺ⁿ: 9³ · 9² = 9⁵ · aⁿ · bⁿ = (a · b)ⁿ: 4⁶ · 2⁶ = 8⁶<br>2³ + 2³ = 2 · 2³ = 2⁴ · (−2)⁴ = 16, aber −2⁴ = −16<br>√2 · √18 = √36 = 6 · (√2,5)² = 2,5</div>
+<h2><i>4</i><span>Nach einer Variablen auflösen</span></h2>
+<div class="box o">U = 2(a + x) → U = 2a + 2x | − 2a → U − 2a = 2x | : 2 → <b>x = U/2 − a</b><br>v = a · t + v₀ | − v₀ → v − v₀ = a · t | : a → <b>t = (v − v₀) / a</b></div>
+<h2><i>5</i><span>Terme aus Text</span></h2>
+<div class="box g">„Summe aus dem Fünffachen einer Zahl und 13“ → 5x + 13<br>„Subtrahiere von 46 das Doppelte einer Zahl“ → 46 − 2x<br>Fixkosten 20 €, pro Stück 0,75 € → K(x) = 0,75x + 20</div>
+<div class="row"><button class="btn" data-go="quiz">Weiter zum Training →</button></div>
+</div>
+</template>
+<template id="mspick"><table class="qs">
+<tr><th>f(3) = 9</th><td>Stelle 3, Funktionswert 9 → P(3 | 9)</td></tr>
+<tr><th>D und W</th><td>D = welche x rein · W = welche y raus · Polynom: D = ℝ · x²: W = {y | y ≥ 0} · 1/x: D = ℝ \ {0}</td></tr>
+<tr><th>Punkt</th><td>P(x | y), erst x dann y · I oben rechts, II oben links, III unten links, IV unten rechts</td></tr>
+<tr><th>Punktprobe</th><td>x einsetzen, f(x) rechnen, mit y vergleichen</td></tr>
+<tr><th>a · xⁿ</th><td>immer durch P(1 | a) · n gerade: Achse, II→I · n ungerade: Punkt, III→I · a &lt; 0 spiegelt · |a| &gt; 1 steiler</td></tr>
+<tr><th>Polynom</th><td>ordnen! Grad = größter Exponent · Leitkoeff. = Zahl davor · a₀ = Sy(0 | a₀) · Globalverlauf = Leitglied</td></tr>
+<tr><th>H / T / W</th><td>H: steigt → fällt · T: fällt → steigt · W: Krümmung wechselt</td></tr>
+<tr><th>Symmetrie</th><td>a₀ = x⁰ (gerade) · nur gerade: Achse, f(−x) = f(x) · nur ungerade: Punkt, f(−x) = −f(x) · gemischt: keine</td></tr>
+<tr><th>Binome</th><td>(a ± b)² = a² ± 2ab + b² · (a + b)(a − b) = a² − b²</td></tr>
+</table></template>
 <template id="wspick"><table class="qs">
 <tr><th>Dual</th><td>zwei Lernorte: Ausbildungsbetrieb (Praxis) + Berufsschule (Theorie)</td></tr>
 <tr><th>Ausbildungs&shy;ordnung</th><td>ganz Deutschland · Berufsbezeichnung · Dauer · Prüfungsanforderungen · + Ausbildungsrahmenplan</td></tr>
@@ -1127,7 +1267,11 @@ if(W){document.body.classList.add('s-wiso');const R=document.getElementById('reg
  document.getElementById('gintro').innerHTML='Fälle aus deinen Blättern: Sam, Kim und die Prüf-Tabelle. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
  document.getElementById('gtile').innerHTML='Fälle<small><br>Sam, Kim, Prüf-Tabelle</small>';
  document.getElementById('qintro').innerHTML='Gemischte Aufgaben: Auswahl, Richtig/Falsch, Zuordnen und Reihenfolge. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
-if(M){document.body.classList.add('s-mathe');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('mregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML='<p class="small">Kommt, sobald die Mathe-Inhalte da sind.</p>';}
+if(M){document.body.classList.add('s-mathe');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('mregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('mspick').innerHTML;
+ document.getElementById('gintro').innerHTML='Aufgaben aus deinen Blättern, Schritt für Schritt. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
+ document.getElementById('gtile').innerHTML='Fälle<small><br>Schritt für Schritt</small>';
+ document.getElementById('qintro').innerHTML='Gemischte Aufgaben: Auswahl, Richtig/Falsch, Zuordnen, Schaubilder und <b>Koordinatensystem zum Eintragen</b>. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';
+ setTimeout(()=>{try{ksFigs(document)}catch(e){console.error(e)}},0);}
 const SK=M?'mathe_':W?'wiso_':'aorg_';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1428,7 +1572,244 @@ const QC_W={all:'#1f4e79',dual:'#1f5f99',doku:'#2b6cb0',sam:'#0987a0',bet:'#2f85
 const QI_W={all:'★',dual:'1',doku:'2',sam:'3',bet:'4',vert:'5',rp:'6',end:'7'};
 const SN_W={dual:'Dual',doku:'Dokumente',sam:'Sams Fehler',bet:'Beteiligte',vert:'Vertrag',rp:'Pflichten',end:'Beendigung'};
 
-const TOP_M={m1:{n:'Mathe',r:'r1',s:'Die Inhalte kommen bald.',f:''}},WHY_M={},I_M=[{k:'m1',t:'tf',q:'Die Mathe-Inhalte kommen bald.',a:true,e:'Platzhalter'}],D_M=[{n:'Mathe',w:'',sit:'Die Mathe-Inhalte kommen bald.',st:[{q:'Platzhalter',o:['OK','–'],e:''}]}],QC_M={all:'#22804a',m1:'#22804a'},QI_M={all:'★',m1:'1'},SN_M={m1:'Mathe'};
+const TOP_M={
+ sw:{n:'Funktionen und Schreibweise',r:'r1',s:'Funktion = Maschine: x rein (Stelle, Input), Funktionswert f(x) = y raus (Output).\nf = Funktionsname, 2x + 1 = Funktionsterm, f(x) = 2x + 1 = Funktionsgleichung.\nf(3) = 9 heißt: an der Stelle 3 ist der Funktionswert 9, also P(3 | 9).',f:'Stelle und Funktionswert vertauschen: f(2) = 5 ist P(2 | 5), nicht P(5 | 2).'},
+ dw:{n:'Definitions- und Wertemenge',r:'r2',s:'D: Welche x-Werte darf ich einsetzen? W: Welche y-Werte kommen heraus?\nGanzrationale Funktion: D = ℝ.\nx²: W = {y | y ≥ 0}. 1/x: D = ℝ \\ {0}, weil man nicht durch 0 teilen darf.',f:'D und W verwechseln. Bei x² darf man alles einsetzen (D = ℝ), aber es kommt nichts Negatives heraus.'},
+ koo:{n:'Koordinatensystem und Punktprobe',r:'r3',s:'P(x | y): erst nach rechts/links (x), dann nach oben/unten (y).\nQuadranten: I oben rechts, II oben links, III unten links, IV unten rechts.\nPunktprobe: x einsetzen, f(x) ausrechnen, mit y vergleichen.',f:'x und y vertauschen oder bei negativen Zahlen die Klammer vergessen: (−2)³ = −8.'},
+ pot:{n:'Potenzfunktionen',r:'r4',s:'f(x) = a · xⁿ, a = Streckfaktor, n = Grad.\nn gerade: durch (0|0), (1|1), (−1|1), achsensymmetrisch, von II nach I.\nn ungerade: durch (0|0), (1|1), (−1|−1), punktsymmetrisch, von III nach I.\nImmer durch P(1 | a). |a| > 1 steiler, |a| < 1 flacher, a < 0 an der x-Achse gespiegelt.',f:'Vergessen, dass a < 0 spiegelt: −x² liegt in III und IV, −x³ in II und IV.'},
+ poly:{n:'Polynomfunktionen',r:'r5',s:'Erst nach fallenden Potenzen ordnen.\nGrad = größter Exponent. Leitkoeffizient aₙ = Zahl vor der höchsten Potenz. Absolutglied a₀ = Zahl ohne x = y-Achsenabschnitt Sy(0 | a₀).\nGlobalverlauf kommt nur vom Leitglied.\nHochpunkt: steigend → fallend. Tiefpunkt: fallend → steigend. Wendepunkt: Krümmung wechselt.',f:'Nicht ordnen und die erste Zahl als Leitkoeffizienten nehmen. Oder das Minus vergessen.'},
+ sym:{n:'Symmetrie',r:'r6',s:'Alle Exponenten aufschreiben, Absolutglied zählt als x⁰ (gerade).\nNur gerade → achsensymmetrisch zur y-Achse, f(−x) = f(x).\nNur ungerade (kein Absolutglied) → punktsymmetrisch zum Ursprung, f(−x) = −f(x).\nGemischt → keine Symmetrie.',f:'Das Absolutglied vergessen. x³ + x + 1 ist nicht punktsymmetrisch, weil die 1 als x⁰ zählt.'},
+ basis:{n:'Basis: Terme und Gleichungen',r:'r7',s:'Klammer auflösen: Minus vor der Klammer dreht alle Vorzeichen.\nBinomische Formeln: (a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b², (a + b)(a − b) = a² − b².\nPotenzen: aᵐ · aⁿ = aᵐ⁺ⁿ. Auflösen: Schritt für Schritt das Gleiche auf beiden Seiten.',f:'(a + b)² = a² + b² schreiben. Das 2ab fehlt.'}
+};
+const WHY_M={sw:'Die Stelle ist immer das x, das hineingeht. Der Funktionswert f(x) ist das y, das herauskommt.',dw:'D fragt nach den x-Werten (Input), W nach den y-Werten (Output).',koo:'Bei P(x | y) kommt immer zuerst x (rechts/links), dann y (oben/unten). Bei der Punktprobe setzt du x ein und vergleichst mit y.',pot:'Schau auf n (gerade oder ungerade) und auf a (Vorzeichen und Größe). Daraus folgen Symmetrie, Quadranten und Steilheit.',poly:'Ordne zuerst nach fallenden Potenzen. Dann liest du Grad, Leitkoeffizient und Absolutglied direkt ab.',sym:'Schreib alle Exponenten auf, das Absolutglied als x⁰. Nur gerade, nur ungerade oder gemischt?',basis:'Rechne Schritt für Schritt und achte auf jedes Vorzeichen.'};
+const I_M=[
+// ---- Funktionen und Schreibweise
+{k:'sw',t:'mc',q:'Bei f(x) = 2x + 1: Was ist x?',o:['die Stelle (Variable, der Input)','der Funktionswert','der Funktionsname','der Funktionsterm'],e:'x ist die Stelle, also der Wert, der in die Maschine hineingeht.'},
+{k:'sw',t:'mc',q:'Was bedeutet f(3) = 9?',o:['An der Stelle 3 hat f den Funktionswert 9.','An der Stelle 9 hat f den Funktionswert 3.','f mal 3 ergibt 9.','Der Punkt P(9 | 3) liegt auf dem Graphen.'],e:'f(3) = 9: Stelle 3, Funktionswert 9, also P(3 | 9).'},
+{k:'sw',t:'mc',q:'Wie schreibt man: „Der Funktionswert von f an der Stelle 2 ist −4“?',o:['f(2) = −4','f(−4) = 2','2f = −4','f = 2 · (−4)'],e:'Die Stelle steht in der Klammer: f(2) = −4.'},
+{k:'sw',t:'mc',q:'Wie schreibt man: „Der Funktionswert von f an der Stelle 5 ist gleich dem Funktionswert von f an der Stelle 9“?',o:['f(5) = f(9)','f(5) = 9','5 · f = 9 · f','f(9) = 5'],e:'Zwei Funktionswerte sind gleich: f(5) = f(9).'},
+{k:'sw',t:'mc',q:'Wie schreibt man: „Die Funktionen f und g haben an der Stelle x = −2 denselben Funktionswert“?',o:['f(−2) = g(−2)','f(−2) = −2','f = g','f(2) = g(2)'],e:'An der gleichen Stelle −2 sind beide Werte gleich: f(−2) = g(−2).'},
+{k:'sw',t:'mc',q:'Wie schreibt man: „Alle Funktionswerte von f sind gleich 1“?',o:['f(x) = 1','f(1) = x','f(x) = x','f(1) = 1'],e:'Egal welches x, heraus kommt immer 1: f(x) = 1.'},
+{k:'sw',t:'mc',q:'Die Maschine h verdoppelt den Input und addiert dann 1. Welcher Funktionsterm passt?',o:['h(x) = 2x + 1','h(x) = x + 2','h(x) = 2(x + 1)','h(x) = x² + 1'],e:'Verdoppeln = 2x, dann plus 1: h(x) = 2x + 1.'},
+{k:'sw',t:'mc',q:'f(x) = x + 5. Was ist f(−2)?',o:['3','−7','7','−3'],e:'f(−2) = −2 + 5 = 3.'},
+{k:'sw',t:'mc',q:'f(x) = −x² + 3. Was ist f(−2)?',o:['−1','7','1','−7'],e:'−(−2)² + 3 = −4 + 3 = −1. Erst quadrieren, dann das Minus davor.'},
+{k:'sw',t:'mc',q:'f(x) = 2. Was ist f(8)?',o:['2','16','10','8'],e:'f(x) = 2 ist konstant. Jeder Funktionswert ist 2.'},
+{k:'sw',t:'tf',q:'In f(x) = 2x + 1 ist „2x + 1“ der Funktionsterm.',a:true,e:'Der Teil rechts vom Gleichheitszeichen ist der Funktionsterm.'},
+{k:'sw',t:'tf',q:'f(x) = 2x + 1 nennt man Funktionsgleichung.',a:true,e:'Die ganze Gleichung heißt Funktionsgleichung.'},
+{k:'sw',t:'tf',q:'f(2) = 5 bedeutet: Der Punkt P(5 | 2) liegt auf dem Graphen.',a:false,e:'Erst x, dann y: P(2 | 5).'},
+{k:'sw',t:'tf',q:'Statt y schreibt man bei Funktionen auch f(x).',a:true,e:'y = f(x). Statt y = 2x schreibt man f(x) = 2x.'},
+{k:'sw',t:'match',q:'Ordne zu (zu f(x) = 2x + 1).',p:[['x','Stelle (Input)'],['f(x)','Funktionswert (Output)'],['f','Funktionsname'],['2x + 1','Funktionsterm'],['f(x) = 2x + 1','Funktionsgleichung']],e:'x rein, f(x) raus. Rechts vom = steht der Term, alles zusammen ist die Gleichung.'},
+{k:'sw',t:'order',q:'Bring die Funktionsmaschine in die richtige Reihenfolge.',s:['Stelle x eingeben (Input)','Mit dem Funktionsterm rechnen','Funktionswert f(x) kommt heraus (Output)'],e:'Input → Regel → Output.'},
+{k:'sw',t:'err',q:'Finde die Fehler im Text und tippe sie an.',p:['In f(x) = 3x − 1 ist x die ',['Stelle',0],', f(x) der ',['Funktionsname',1,'Funktionswert'],' und 3x − 1 der ',['Funktionsterm',0],'. f(2) = 5 heißt: Der Punkt ',['P(5 | 2)',1,'P(2 | 5)'],' liegt auf dem Graphen.'],e:'f(x) ist der Funktionswert. Punkte immer P(x | y).'},
+{k:'sw',t:'tfr',q:'f(5) = f(9) bedeutet, dass 5 = 9 ist.',a:false,r:['Es heißt nur: An den Stellen 5 und 9 ist der Funktionswert gleich groß.','5 und 9 sind gleich groß.','f ist dann keine Funktion.'],e:'Zwei verschiedene Stellen können den gleichen Funktionswert haben, z. B. bei x².'},
+{k:'sw',t:'case',sit:'Dein Nachbar soll „Die Funktion hat an der Stelle x = 3 den Funktionswert 1,5“ aufschreiben. Er schreibt: f(1,5) = 3.',q:'Was sagst du ihm?',o:['„Die Stelle kommt in die Klammer: f(3) = 1,5.“','„Stimmt so.“','„Es heißt 3 = f · 1,5.“','„Man schreibt P(1,5 | 3).“'],e:'Stelle in die Klammer, Funktionswert hinter das =.'},
+{k:'sw',t:'fill',num:1,h:'Rechne aus. Negative Zahlen mit Minus.',q:'f(x) = x + 5: f(1) = ___ und f(8) = ___',a:[['6'],['13']],e:'1 + 5 = 6, 8 + 5 = 13.'},
+{k:'sw',t:'fill',num:1,h:'Rechne aus.',q:'f(x) = 2x: f(2) = ___ und f(50) = ___',a:[['4'],['100']],e:'2 · 2 = 4, 2 · 50 = 100.'},
+{k:'sw',t:'fill',num:1,h:'Rechne aus. Achte auf die Klammer.',q:'f(x) = (−x)² − 3x: f(1) = ___ und f(−2) = ___',a:[['-2'],['10']],e:'f(1) = 1 − 3 = −2. f(−2) = 2² − 3 · (−2) = 4 + 6 = 10.'},
+{k:'sw',t:'fill',q:'Bei f(3) = 9 ist 3 die ___ und 9 der ___.',a:[['Stelle','x-Wert','x'],['Funktionswert','y-Wert','y']],d:['Stelle','Funktionswert'],e:'3 = Stelle (x), 9 = Funktionswert (y).'},
+{k:'sw',t:'recall',q:'Schreib die 5 Begriffe zu f(x) = 2x + 1 auf.',l:[['Stelle / Variable x',['stelle','variable']],['Funktionswert f(x)',['funktionswert','wert']],['Funktionsname f',['funktionsname','name']],['Funktionsterm 2x + 1',['funktionsterm','term']],['Funktionsgleichung',['funktionsgleichung','gleichung']]],e:'x = Stelle, f(x) = Funktionswert, f = Name, 2x + 1 = Term, alles = Gleichung.'},
+{k:'sw',t:'explain',q:'Erkläre die Funktionsmaschine und die Schreibweise f(x).',m:'Eine Funktion ist wie eine Maschine. Ich gebe eine Zahl x hinein, das ist die Stelle (Input). Die Maschine rechnet nach einer festen Regel, dem Funktionsterm. Heraus kommt der Funktionswert f(x), also das y (Output). Beispiel f(x) = 2x: f(3) = 6, der Punkt P(3 | 6) liegt auf dem Graphen.',e:'Input x → Funktionsterm → Output f(x).'},
+// ---- Definitions- und Wertemenge
+{k:'dw',t:'mc',q:'Welche Frage beantwortet die Definitionsmenge D?',o:['Welche x-Werte darf ich einsetzen?','Welche y-Werte kommen heraus?','Wo schneidet der Graph die y-Achse?','Wie steil ist der Graph?'],e:'D = erlaubte x-Werte.'},
+{k:'dw',t:'mc',q:'Welche Frage beantwortet die Wertemenge W?',o:['Welche y-Werte nimmt die Funktion an?','Welche x-Werte darf ich einsetzen?','Wie viele Punkte hat der Graph?','Welche Symmetrie liegt vor?'],e:'W = y-Werte, die herauskommen.'},
+{k:'dw',t:'mc',q:'Was ist die Definitionsmenge einer ganzrationalen Funktion (Polynomfunktion)?',o:['D = ℝ (alle reellen Zahlen)','D = ℝ \\ {0}','D = {y | y ≥ 0}','nur positive Zahlen'],e:'Bei ganzrationalen Funktionen darf man jede Zahl einsetzen: D = ℝ.'},
+{k:'dw',t:'mc',q:'g(x) = x². Was ist die Wertemenge?',o:['W = {y | y ≥ 0}','W = ℝ','W = ℝ \\ {0}','W = {y | y ≤ 0}'],e:'Ein Quadrat ist nie negativ. Auf dem Blatt: W = ℝ⁺ (mit 0).'},
+{k:'dw',t:'mc',q:'h(x) = 1/x. Was ist die Definitionsmenge?',o:['D = ℝ \\ {0}','D = ℝ','D = {x | x ≥ 0}','D = {0}'],e:'Man darf nicht durch 0 teilen. Gesprochen: „ℝ ohne Null“.'},
+{k:'dw',t:'mc',q:'f(x) = x + 2. Was ist die Wertemenge?',o:['W = ℝ','W = {y | y ≥ 2}','W = ℝ \\ {2}','W = {y | y ≥ 0}'],e:'Eine Gerade mit Steigung nimmt jeden y-Wert an: W = ℝ.'},
+{k:'dw',t:'mc',q:'f(x) = −x² + 3. Was ist die Wertemenge?',o:['W = {y | y ≤ 3}','W = {y | y ≥ 3}','W = ℝ','W = {y | y ≥ 0}'],e:'−x² ist höchstens 0, also ist f(x) höchstens 3.'},
+{k:'dw',t:'mc',q:'f(x) = x² − 1. Was ist die Wertemenge?',o:['W = {y | y ≥ −1}','W = {y | y ≥ 0}','W = ℝ','W = {y | y ≤ −1}'],e:'x² ist mindestens 0, also ist f(x) mindestens −1.'},
+{k:'dw',t:'mc',q:'Lies die Wertemenge am Schaubild ab.',fx:[[x=>x*x-1]],r:[-3,3,-2,5],o:['W = {y | y ≥ −1}','W = ℝ','W = {y | y ≥ 0}','W = {y | y ≤ −1}'],e:'Der tiefste Punkt ist bei y = −1. Darüber kommt alles vor.'},
+{k:'dw',t:'tf',q:'Bei f(x) = x³ ist die Wertemenge ℝ.',a:true,e:'x³ wird beliebig groß und beliebig klein (negativ).'},
+{k:'dw',t:'tf',q:'Bei f(x) = x⁴ gibt es auch negative Funktionswerte.',a:false,e:'Gerade Hochzahl: nie negativ. W = {y | y ≥ 0}.'},
+{k:'dw',t:'tf',q:'Bei einer Funktion bekommt jedes x genau einen y-Wert.',a:true,e:'Die Funktion ordnet jedem x aus D genau ein y aus W zu.'},
+{k:'dw',t:'match',q:'Ordne jeder Funktion ihre Wertemenge zu.',p:[['f(x) = x + 2','W = ℝ'],['g(x) = x²','W = {y | y ≥ 0}'],['h(x) = 1/x','W = ℝ \\ {0}'],['k(x) = −x²','W = {y | y ≤ 0}']],e:'x² nie negativ, −x² nie positiv, 1/x nie 0.'},
+{k:'dw',t:'pyr',cols:1,ln:['D = ℝ','D = ℝ \\ {0}'],q:'Sortiere nach der Definitionsmenge.',lv:[['f(x) = x + 2','g(x) = x²','f(x) = 3x³ − x','f(x) = 5'],['h(x) = 1/x','f(x) = 2/x','f(x) = 1/x + 3']],e:'Steht x im Nenner, darf x nicht 0 sein. Sonst D = ℝ.'},
+{k:'dw',t:'fill',q:'D beantwortet: Welche ___-Werte darf ich einsetzen? W beantwortet: Welche ___-Werte nimmt die Funktion an?',a:[['x'],['y']],e:'D → x, W → y.'},
+{k:'dw',t:'fill',q:'Bei h(x) = 1/x darf man für x nicht ___ einsetzen.',a:[['0','null']],e:'Durch 0 teilen geht nicht.'},
+{k:'dw',t:'tfr',q:'Bei h(x) = 1/x darf man x = 0 einsetzen.',a:false,r:['Man darf nicht durch 0 teilen. Darum D = ℝ \\ {0}.','1/0 ergibt 1.','Man darf jede Zahl einsetzen, weil es eine Funktion ist.'],e:'D = ℝ \\ {0}.'},
+{k:'dw',t:'case',sit:'Dein Kumpel sagt: „Bei g(x) = x² ist die Wertemenge ℝ, ich kann ja jede Zahl einsetzen.“',q:'Was antwortest du?',o:['„Einsetzen darfst du jede Zahl, das ist D = ℝ. Heraus kommen aber nur y ≥ 0.“','„Stimmt genau.“','„Nein, bei x² ist D = ℝ \\ {0}.“','„W ist immer gleich D.“'],e:'Er verwechselt D und W.'},
+{k:'dw',t:'explain',q:'Erkläre den Unterschied zwischen Definitionsmenge und Wertemenge an einem Beispiel.',m:'Die Definitionsmenge D sagt, welche x-Werte ich einsetzen darf. Die Wertemenge W sagt, welche y-Werte herauskommen. Bei g(x) = x² darf ich jede Zahl einsetzen (D = ℝ), es kommen aber nur Zahlen ab 0 heraus (W = {y | y ≥ 0}). Bei 1/x darf ich 0 nicht einsetzen: D = ℝ \\ {0}.',e:'D = Input, W = Output.'},
+// ---- Koordinatensystem und Punktprobe
+{k:'koo',t:'mc',q:'Wie schreibt man einen Punkt im Koordinatensystem?',o:['P(x | y): erst x, dann y','P(y | x): erst y, dann x','P(x · y)','P = x + y'],e:'Erst x (rechts/links), dann y (oben/unten).'},
+{k:'koo',t:'mc',q:'In welchem Quadranten liegt P(−3 | 2)?',o:['II','I','III','IV'],e:'x negativ (links), y positiv (oben) → II.'},
+{k:'koo',t:'mc',q:'In welchem Quadranten liegt Q(4 | −1)?',o:['IV','I','II','III'],e:'x positiv (rechts), y negativ (unten) → IV.'},
+{k:'koo',t:'mc',q:'In welchem Quadranten liegt R(−2 | −5)?',o:['III','II','IV','I'],e:'Beide negativ → unten links → III.'},
+{k:'koo',t:'mc',q:'Wo liegt der Punkt (0 | 3)?',o:['auf der y-Achse','auf der x-Achse','im I. Quadranten','im Ursprung'],e:'x = 0 heißt: genau auf der y-Achse.'},
+{k:'koo',t:'mc',q:'Liegt P(2 | 9) auf dem Graphen von f(x) = 2x² + 1?',o:['Ja, denn f(2) = 2 · 4 + 1 = 9','Nein, denn f(2) = 5','Nein, denn f(9) = 2','Ja, weil 2 kleiner als 9 ist'],e:'Punktprobe: x = 2 einsetzen, 9 kommt heraus → liegt drauf.'},
+{k:'koo',t:'mc',q:'Welcher Punkt liegt auf dem Graphen von f(x) = x⁵?',o:['B(2 | 32)','D(−2 | 32)','A(0 | 5)','E(1 | 5)'],e:'2⁵ = 32. (−2)⁵ = −32, 0⁵ = 0, 1⁵ = 1.'},
+{k:'koo',t:'tf',q:'C(−1 | −1) liegt auf dem Graphen von f(x) = x⁵.',a:true,e:'(−1)⁵ = −1. Passt.'},
+{k:'koo',t:'tf',q:'D(−2 | 32) liegt auf dem Graphen von f(x) = x⁵.',a:false,e:'(−2)⁵ = −32, nicht 32.'},
+{k:'koo',t:'tf',q:'Der Ursprung ist der Punkt O(0 | 0).',a:true,e:'Dort schneiden sich x-Achse und y-Achse.'},
+{k:'koo',t:'order',q:'Bring die Punktprobe in die richtige Reihenfolge.',s:['x-Wert des Punktes in f(x) einsetzen','f(x) ausrechnen','Ergebnis mit dem y-Wert vergleichen','Gleich → Punkt liegt drauf, sonst nicht'],e:'Einsetzen, rechnen, vergleichen, entscheiden.'},
+{k:'koo',t:'match',q:'Ordne jedem Punkt seinen Ort zu.',p:[['(3 | 4)','I. Quadrant'],['(−3 | 4)','II. Quadrant'],['(−3 | −4)','III. Quadrant'],['(3 | −4)','IV. Quadrant'],['(3 | 0)','auf der x-Achse']],e:'Vorzeichen von x und y entscheiden. y = 0 → x-Achse.'},
+{k:'koo',t:'fill',num:1,h:'Ergänze die fehlenden Koordinaten.',q:'f(x) = 1,5x²: A(2 | ___), C(0 | ___), E(−1 | ___)',a:[['6'],['0'],['1,5','1.5']],e:'1,5 · 4 = 6, 1,5 · 0 = 0, 1,5 · 1 = 1,5.'},
+{k:'koo',t:'fill',num:1,h:'Ergänze die fehlende x-Koordinate.',q:'f(x) = 1,5x². D(x | 1,5) liegt auf dem Graphen. Positive Lösung: x = ___, negative Lösung: x = ___',a:[['1'],['-1']],e:'1,5x² = 1,5 → x² = 1 → x = 1 oder x = −1. Zwei Lösungen!'},
+{k:'koo',t:'fill',num:1,h:'Fülle die Wertetabelle aus.',q:'f(x) = 0,25x² − 3: f(−2) = ___, f(0) = ___, f(4) = ___',a:[['-2'],['-3'],['1']],e:'0,25 · 4 − 3 = −2. 0 − 3 = −3. 0,25 · 16 − 3 = 1.'},
+{k:'koo',t:'tfr',q:'Der Punkt (3 | 0) liegt auf der y-Achse.',a:false,r:['y = 0 heißt: Er liegt auf der x-Achse.','Jeder Punkt mit einer 0 liegt auf der y-Achse.','Er liegt im Ursprung.'],e:'x = 0 → y-Achse, y = 0 → x-Achse.'},
+{k:'koo',t:'case',sit:'Du sollst prüfen, ob P(−2 | 8) auf dem Graphen von f(x) = x³ liegt. Dein Nachbar rechnet: (−2)³ = 8, also ja.',q:'Was stimmt?',o:['(−2)³ = −8, also liegt P nicht auf dem Graphen.','Er hat recht.','(−2)³ = −6, also nein.','Man muss 8 einsetzen, nicht −2.'],e:'Ungerade Hochzahl: Minus bleibt. (−2)·(−2)·(−2) = −8.'},
+{k:'koo',t:'explain',q:'Erkläre, wie die Punktprobe funktioniert.',m:'Ich nehme den x-Wert des Punktes und setze ihn in den Funktionsterm ein. Dann rechne ich f(x) aus. Kommt genau der y-Wert des Punktes heraus, liegt der Punkt auf dem Graphen. Sonst nicht. Beispiel f(x) = x⁵ und B(2 | 32): 2⁵ = 32, also liegt B drauf.',e:'Einsetzen, rechnen, vergleichen.'},
+{k:'koo',t:'ks',q:'Trage die Punkte ins Koordinatensystem ein.',r:[-4,5,-3,4],pts:[[-2,-2,'A'],[4,2,'B'],[2,3,'C'],[-1,1,'D']],e:'Erst x nach rechts oder links, dann y nach oben oder unten.'},
+{k:'koo',t:'ks',q:'Trage die Punkte ins Koordinatensystem ein.',r:[-5,5,-5,5],pts:[[3,2,'P'],[-4,3,'Q'],[-3,-2,'R'],[2,-4,'S'],[0,3,'T']],e:'T(0 | 3) liegt genau auf der y-Achse.'},
+{k:'koo',t:'ks',q:'Lies die Koordinaten der Punkte ab.',r:[-4,5,-3,4],ask:[[4,2,'A'],[2,3,'B'],[-3,1,'C'],[0,-2,'D']],e:'Immer erst x, dann y.'},
+{k:'koo',t:'ks',q:'Lies die Eckpunkte des Dreiecks ab.',r:[-3,5,-2,4],poly:1,ask:[[2,2,'A'],[4,0,'B'],[-1,1,'C']],e:'A(2 | 2), B(4 | 0), C(−1 | 1).'},
+{k:'koo',t:'ks',q:'Setze je einen Punkt in den genannten Quadranten.',r:[-4,4,-4,4],pts:[['x>0&&y>0','I. Quadrant'],['x<0&&y>0','II. Quadrant'],['x<0&&y<0','III. Quadrant'],['x>0&&y<0','IV. Quadrant']],e:'I oben rechts, II oben links, III unten links, IV unten rechts. Gegen den Uhrzeigersinn.'},
+{k:'koo',t:'ks',q:'Rechne die Wertetabelle von f(x) = x² − 2 im Kopf aus und trage die Punkte ein.',r:[-4,4,-3,4],tab:'f(x)',f:'x*x-2',pts:[[-2,2],[-1,-1],[0,-2],[1,-1],[2,2]],e:'f(−2) = 2, f(−1) = −1, f(0) = −2, f(1) = −1, f(2) = 2. Verbunden ergibt das eine Parabel.'},
+{k:'koo',t:'ks',q:'Rechne die Wertetabelle von f(x) = 0,5x² aus und trage die Punkte ein.',r:[-4,4,-1,5],tab:'f(x)',f:'0.5*x*x',pts:[[-2,2],[-1,0.5],[0,0],[1,0.5],[2,2]],st:0.5,e:'0,5 · 4 = 2, 0,5 · 1 = 0,5, 0,5 · 0 = 0. Halbe Kästchen sind erlaubt.'},
+{k:'koo',t:'ks',q:'Rechne die Wertetabelle von g(x) = x³ − x aus und trage die Punkte ein.',r:[-3,3,-5,5],tab:'g(x)',f:'x**3-x',pts:[[-2,-6],[-1,0],[0,0],[1,0],[2,6]].filter(p=>Math.abs(p[1])<=5),e:'g(−1) = 0, g(0) = 0, g(1) = 0. g(2) = 6 und g(−2) = −6 liegen außerhalb.'},
+// ---- Potenzfunktionen
+{k:'pot',t:'mc',q:'f(x) = −0,5x⁴. Wie groß sind Streckfaktor a und Grad n?',o:['a = −0,5 und n = 4','a = 4 und n = −0,5','a = 0,5 und n = 4','a = −0,5 und n = 1'],e:'f(x) = a · xⁿ: a steht vorne, n oben.'},
+{k:'pot',t:'mc',q:'Welche Funktion ist keine Potenzfunktion?',o:['f(x) = 3x² + 1','f(x) = 7x','f(x) = −x²','f(x) = 0,5x⁴'],e:'Eine Potenzfunktion hat nur einen Summanden a · xⁿ. Das + 1 passt nicht.'},
+{k:'pot',t:'mc',q:'a = −3 und n = 1. Wie heißt der Funktionsterm?',o:['f(x) = −3x','f(x) = x⁻³','f(x) = −3','f(x) = 3x'],e:'f(x) = −3 · x¹ = −3x.'},
+{k:'pot',t:'mc',q:'Durch welche Punkte gehen alle Schaubilder von f(x) = xⁿ mit geradem n?',o:['(0|0), (1|1) und (−1|1)','(0|0), (1|1) und (−1|−1)','(1|0) und (0|1)','nur (0|0)'],e:'(−1) hoch gerade Zahl = 1.'},
+{k:'pot',t:'mc',q:'Durch welche Punkte gehen alle Schaubilder von f(x) = xⁿ mit ungeradem n?',o:['(0|0), (1|1) und (−1|−1)','(0|0), (1|1) und (−1|1)','(1|0) und (0|1)','nur (1|1)'],e:'(−1) hoch ungerade Zahl = −1.'},
+{k:'pot',t:'mc',q:'Durch welche Quadranten verläuft f(x) = x⁴?',o:['I und II','I und III','III und IV','II und IV'],e:'Gerade Hochzahl, a > 0: oben links und oben rechts.'},
+{k:'pot',t:'mc',q:'Durch welche Quadranten verläuft f(x) = −2x³?',o:['II und IV','I und III','III und IV','I und II'],e:'Ungerade, a < 0: gespiegelt, von II nach IV.'},
+{k:'pot',t:'mc',q:'Durch welche Quadranten verläuft f(x) = −x²?',o:['III und IV','I und II','II und IV','I und III'],e:'Gerade, a < 0: nach unten geöffnet.'},
+{k:'pot',t:'mc',q:'Der Streckfaktor ist a = 0,25. Das Schaubild ist …',o:['gestaucht (flacher)','gestreckt (steiler)','an der x-Achse gespiegelt','nach oben verschoben'],e:'0 < |a| < 1 → gestaucht.'},
+{k:'pot',t:'mc',q:'Lena sagt: „x³ ist immer größer als x².“ Wann stimmt das?',o:['nur für x > 1','immer','für alle x > 0','nie'],e:'x = 0,5: 0,125 < 0,25. x = −1: −1 < 1. Nur für x > 1 stimmt es.'},
+{k:'pot',t:'mc',q:'Welche Funktion gehört zum Schaubild?',fx:[[x=>-0.5*x**4]],r:[-3,3,-4,2],o:['f(x) = −0,5x⁴','f(x) = 0,5x⁴','f(x) = −0,5x³','f(x) = −2x⁴'],e:'Achsensymmetrisch nach unten → n gerade, a < 0. Bei x = 1 liest man a = −0,5 ab.'},
+{k:'pot',t:'mc',q:'Welche Funktion gehört zum Schaubild?',fx:[[x=>2*x**3]],r:[-3,3,-4,4],o:['f(x) = 2x³','f(x) = 2x²','f(x) = −2x³','f(x) = 0,5x³'],e:'Von III nach I → n ungerade, a > 0. P(1 | 2) → a = 2.'},
+{k:'pot',t:'tf',q:'Jedes Schaubild von f(x) = a · xⁿ geht durch den Punkt P(1 | a).',a:true,e:'1 hoch irgendwas ist 1, also f(1) = a.'},
+{k:'pot',t:'tf',q:'Ist a < 0, wird das Schaubild an der x-Achse gespiegelt.',a:true,e:'Alle y-Werte bekommen ein Minus.'},
+{k:'pot',t:'tf',q:'f(x) = xⁿ mit ungeradem n ist achsensymmetrisch zur y-Achse.',a:false,e:'Ungerade → punktsymmetrisch zum Ursprung.'},
+{k:'pot',t:'tf',q:'Je größer n, desto näher liegt das Schaubild zwischen −1 und 1 an der x-Achse.',a:true,e:'Und außerhalb davon steiler.'},
+{k:'pot',t:'tf',q:'f(x) = −4 ist eine Potenzfunktion (Sonderfall n = 0).',a:true,e:'a · x⁰ = a. Eine Parallele zur x-Achse.'},
+{k:'pot',t:'match',q:'Ordne jedem Schaubild den Verlauf zu.',p:[['f(x) = x²','von II nach I, achsensymmetrisch'],['f(x) = x³','von III nach I, punktsymmetrisch'],['f(x) = −x²','von III nach IV, achsensymmetrisch'],['f(x) = −x³','von II nach IV, punktsymmetrisch']],e:'n entscheidet die Symmetrie, das Vorzeichen von a die Richtung.'},
+{k:'pot',t:'pyr',cols:1,ln:['n gerade','n ungerade'],q:'Sortiere die Eigenschaften von f(x) = xⁿ.',lv:[['achsensymmetrisch zur y-Achse','geht durch (−1 | 1)','von II nach I'],['punktsymmetrisch zum Ursprung','geht durch (−1 | −1)','von III nach I']],e:'Gerade: wie eine Parabel. Ungerade: wie x³.'},
+{k:'pot',t:'dia',grid:1,q:'Was macht der Streckfaktor a?',g:[[{a:'gestreckt (steiler)',h:'|a| > 1, z. B. a = 2'},{a:'gestaucht (flacher)',h:'0 < |a| < 1, z. B. a = 0,5'}],[{a:'an der x-Achse gespiegelt',h:'a < 0'},{a:'P(1 | a)',h:'durch diesen Punkt geht es immer'}]],x:['nach rechts verschoben'],e:'a ändert Steilheit und Richtung, nicht die Lage.'},
+{k:'pot',t:'fill',q:'In f(x) = a · xⁿ heißt a der ___ und n der ___.',a:[['Streckfaktor'],['Grad','Exponent']],d:['Streckfaktor','Grad (Exponent)'],e:'a = Streckfaktor, n = Grad.'},
+{k:'pot',t:'fill',num:1,q:'f(x) = 2x³: a = ___ und n = ___',a:[['2'],['3']],e:'a steht vorne, n oben.'},
+{k:'pot',t:'fill',num:1,q:'f(x) = −x²: a = ___ und n = ___',a:[['-1'],['2']],e:'−x² = −1 · x².'},
+{k:'pot',t:'err',q:'Finde die Fehler im Text und tippe sie an.',p:['f(x) = −2x³ hat den Streckfaktor ',['−2',0],' und den Grad ',['3',0],'. Weil n ',['gerade',1,'ungerade'],' ist, ist das Schaubild ',['punktsymmetrisch',0],'. Wegen a < 0 verläuft es von ',['III nach I',1,'II nach IV'],'.'],e:'3 ist ungerade. a < 0 dreht III → I um zu II → IV.'},
+{k:'pot',t:'tfr',q:'Das Schaubild von f(x) = 0,5x⁴ ist steiler als das von x⁴.',a:false,r:['0 < a < 1 heißt gestaucht, also flacher.','a = 0,5 heißt gespiegelt.','Weil 4 gerade ist.'],e:'Kleiner Streckfaktor → flacher.'},
+{k:'pot',t:'case',sit:'Ein Schaubild von f(x) = a · xⁿ verläuft unterhalb der x-Achse und ist symmetrisch zur y-Achse.',q:'Was weißt du über a und n?',o:['a < 0 und n gerade','a > 0 und n ungerade','a < 0 und n ungerade','a > 0 und n gerade'],e:'Symmetrisch zur y-Achse → n gerade. Unten → a < 0.'},
+{k:'pot',t:'case',sit:'Ein Schaubild von f(x) = a · xⁿ geht durch P(1 | 3) und Q(−1 | −3).',q:'Was weißt du über a und n?',o:['a = 3 und n ungerade','a = 3 und n gerade','a = −3 und n ungerade','a = 1 und n = 3'],e:'P(1 | a) → a = 3. Gegenzahlen → punktsymmetrisch → n ungerade.'},
+{k:'pot',t:'recall',q:'Schreib die Eigenschaften von f(x) = xⁿ mit geradem n auf.',l:[['Punkte (0|0), (1|1), (−1|1)',['0 0','1 1','punkt']],['achsensymmetrisch zur y-Achse',['achsensym','achse']],['Quadranten I und II',['quadrant','i und ii','1 und 2']],['Verlauf von II nach I',['von ii','von 2','ii nach','verlauf']]],e:'Gerade n: wie eine Parabel.'},
+{k:'pot',t:'explain',q:'Erkläre, was der Streckfaktor a bei f(x) = a · xⁿ bewirkt.',m:'Das Schaubild geht immer durch P(1 | a), dort kann man a ablesen. Ist |a| größer als 1, wird es gestreckt (steiler). Liegt |a| zwischen 0 und 1, wird es gestaucht (flacher). Ist a negativ, wird es an der x-Achse gespiegelt: bei geradem n liegt es dann im III. und IV. Quadranten, bei ungeradem n im II. und IV. Die Symmetrie bleibt gleich.',e:'P(1 | a), steiler/flacher, gespiegelt.'},
+{k:'pot',t:'ks',q:'Alle Schaubilder von f(x) = xⁿ mit geradem n gehen durch die gleichen 3 Punkte. Trage sie ein.',r:[-3,3,-2,3],set:1,f:'x**4',pts:[[0,0,'Punkt 1'],[1,1,'Punkt 2'],[-1,1,'Punkt 3']],e:'(0 | 0), (1 | 1), (−1 | 1). Hier siehst du x⁴.'},
+{k:'pot',t:'ks',q:'Alle Schaubilder von f(x) = xⁿ mit ungeradem n gehen durch die gleichen 3 Punkte. Trage sie ein.',r:[-3,3,-3,3],set:1,f:'x**3',pts:[[0,0,'Punkt 1'],[1,1,'Punkt 2'],[-1,-1,'Punkt 3']],e:'(0 | 0), (1 | 1), (−1 | −1). Hier siehst du x³.'},
+{k:'pot',t:'ks',q:'f(x) = −2x³ geht durch P(1 | a). Trage P ein.',r:[-3,3,-4,4],hide:1,f:'-2*x**3',pts:[[1,-2,'P']],e:'a = −2, also P(1 | −2).'},
+{k:'pot',t:'ks',q:'Trage für g(x) = 0,25x⁴ den Punkt Q(1 | a) und den Punkt bei x = 2 ein.',r:[-3,3,-1,5],hide:1,st:0.25,f:'0.25*x**4',pts:[[1,0.25,'Q'],[2,4,'R']],e:'Q(1 | 0,25). g(2) = 0,25 · 16 = 4, also R(2 | 4).'},
+// ---- Polynomfunktionen
+{k:'poly',t:'mc',q:'f(x) = 5x − 2x³ + 4 − x². Welchen Grad hat f?',o:['3','2','5','4'],e:'Geordnet: −2x³ − x² + 5x + 4. Größter Exponent 3.'},
+{k:'poly',t:'mc',q:'f(x) = 5x − 2x³ + 4 − x². Wie heißt der Leitkoeffizient?',o:['−2','5','4','−1'],e:'Die Zahl vor der höchsten Potenz x³ ist −2.'},
+{k:'poly',t:'mc',q:'Wo schneidet f(x) = 5x − 2x³ + 4 − x² die y-Achse?',o:['Sy(0 | 4)','Sy(4 | 0)','Sy(0 | 5)','Sy(0 | −2)'],e:'Absolutglied a₀ = 4, f(0) = 4.'},
+{k:'poly',t:'mc',q:'Was ist das Leitglied von f(x) = 3x⁴ − 2x³ + x − 5?',o:['3x⁴','3','−5','x'],e:'Leitglied = aₙxⁿ, also der ganze Summand mit der höchsten Potenz.'},
+{k:'poly',t:'mc',q:'f(x) = 3x⁴ − 2x³ + x − 5. Wie groß ist a₂?',o:['0','−2','1','3'],e:'x² fehlt. Fehlt eine Potenz, ist ihr Koeffizient 0.'},
+{k:'poly',t:'mc',q:'f(x) = 2x³ + x⁵ hat den Grad …',o:['5','3','8','2'],e:'Größter Exponent ist 5. Erst ordnen!'},
+{k:'poly',t:'mc',q:'f(x) = −2x³ + x + 1. Wie ist der Globalverlauf?',o:['von II nach IV','von III nach I','von II nach I','von III nach IV'],e:'Leitglied −2x³: ungerade, negativ.'},
+{k:'poly',t:'mc',q:'f(x) = x⁴ − 3x² + 2. Wie ist der Globalverlauf?',o:['von II nach I','von III nach I','von III nach IV','von II nach IV'],e:'Leitglied x⁴: gerade, positiv.'},
+{k:'poly',t:'mc',q:'f(x) = −0,5x⁴ + 3. Wie ist der Globalverlauf?',o:['von III nach IV','von II nach I','von II nach IV','von III nach I'],e:'Leitglied −0,5x⁴: gerade, negativ.'},
+{k:'poly',t:'mc',q:'Was ist ein Hochpunkt?',o:['Der Graph wechselt dort von steigend zu fallend.','Der Graph wechselt dort von fallend zu steigend.','Der Graph wechselt dort von einer Rechts- in eine Linkskurve.','Der Schnittpunkt mit der y-Achse.'],e:'H ist der höchste Punkt in seiner Umgebung.'},
+{k:'poly',t:'mc',q:'Was ist ein Wendepunkt?',o:['Der Graph wechselt seine Krümmung, z. B. von Rechts- in Linkskurve.','Der Graph wechselt von steigend zu fallend.','Der höchste Punkt des Graphen.','Der Punkt, an dem der Graph die x-Achse schneidet.'],e:'Wendepunkt = Krümmungswechsel.'},
+{k:'poly',t:'mc',q:'Grad 3, Leitkoeffizient 2, Koeffizient von x ist −5, Absolutglied 1, sonst alles 0.',o:['f(x) = 2x³ − 5x + 1','f(x) = 3x² − 5x + 1','f(x) = 2x³ − 5x² + 1','f(x) = x³ + 2x − 5'],e:'2x³ + 0x² − 5x + 1.'},
+{k:'poly',t:'mc',q:'Wo liegt der Hochpunkt von f(x) = x³ − 3x?',fx:[[x=>x**3-3*x]],r:[-3,3,-3,3],o:['H(−1 | 2)','H(1 | −2)','H(0 | 0)','H(2 | 2)'],e:'Links steigt der Graph bis (−1 | 2), dann fällt er. (1 | −2) ist der Tiefpunkt, (0 | 0) der Wendepunkt.'},
+{k:'poly',t:'mc',q:'Wie ist der Globalverlauf des Schaubilds?',fx:[[x=>-(x**3)+3*x*x-1]],r:[-2,4,-3,4],o:['von II nach IV','von III nach I','von II nach I','von III nach IV'],e:'Links oben, rechts unten. Passt zu g(x) = −x³ + 3x² − 1.'},
+{k:'poly',t:'tf',q:'Bei f(x) = −x² + 4 ist der Leitkoeffizient 1.',a:false,e:'Vor x² steht −1.'},
+{k:'poly',t:'tf',q:'Bei g(x) = x³ − 2x ist a₂ = 0.',a:true,e:'x² fehlt, also a₂ = 0.'},
+{k:'poly',t:'tf',q:'In h(t) = t⁴ − 1 ist t die Variable.',a:true,e:'Die Variable muss nicht x heißen.'},
+{k:'poly',t:'tf',q:'Der Globalverlauf hängt nur vom Leitglied ab.',a:true,e:'Für sehr große |x| bestimmt die höchste Potenz alles.'},
+{k:'poly',t:'match',q:'f(x) = 3x⁴ − 2x³ + x − 5. Ordne zu.',p:[['Grad','4'],['Leitkoeffizient','3'],['Absolutglied','−5'],['Koeffizient a₁','1'],['Koeffizient a₂','0']],e:'x² fehlt, darum a₂ = 0.'},
+{k:'poly',t:'order',q:'Bring das Vorgehen in die richtige Reihenfolge.',s:['Nach fallenden Potenzen ordnen','Grad ablesen','Koeffizienten ablesen','y-Achsenabschnitt Sy(0 | a₀) angeben'],e:'Immer zuerst ordnen.'},
+{k:'poly',t:'dia',grid:1,q:'Zieh den Globalverlauf zum passenden Leitglied.',g:[[{a:'von III nach I',h:'n ungerade, aₙ > 0'},{a:'von II nach IV',h:'n ungerade, aₙ < 0'}],[{a:'von II nach I',h:'n gerade, aₙ > 0'},{a:'von III nach IV',h:'n gerade, aₙ < 0'}]],e:'Wie bei den Potenzfunktionen, nur mit dem Leitglied.'},
+{k:'poly',t:'fill',num:1,h:'Erst ordnen, dann ablesen.',q:'f(x) = 7 + 2x − 4x³: Grad = ___, Leitkoeffizient = ___, Absolutglied = ___',a:[['3'],['-4'],['7']],e:'Geordnet: −4x³ + 2x + 7.'},
+{k:'poly',t:'fill',num:1,h:'Erst ordnen, dann ablesen.',q:'f(x) = 3x² − x⁴ + 2: Grad = ___, Leitkoeffizient = ___, Sy(0 | ___)',a:[['4'],['-1'],['2']],e:'Geordnet: −x⁴ + 3x² + 2.'},
+{k:'poly',t:'fill',q:'a₀ heißt ___. Es ist der ___, denn f(0) = a₀.',a:[['Absolutglied'],['y-Achsenabschnitt','Achsenabschnitt','y Achsenabschnitt']],e:'Absolutglied = y-Achsenabschnitt.'},
+{k:'poly',t:'err',q:'Finde die Fehler im Text und tippe sie an.',p:['f(x) = 4 − x³ + 2x, geordnet: f(x) = ',['−x³ + 2x + 4',0],'. Grad ',['3',0],', Leitkoeffizient ',['1',1,'−1'],', Absolutglied ',['4',0],', also ',['Sy(4 | 0)',1,'Sy(0 | 4)'],'.'],e:'Vor x³ steht ein Minus. Sy hat immer x = 0.'},
+{k:'poly',t:'tfr',q:'f(x) = −x³ + 3x² − 1 verläuft von III nach I.',a:false,r:['Leitglied −x³: n ungerade und aₙ < 0, also von II nach IV.','Weil das Absolutglied −1 ist.','Weil 3x² positiv ist.'],e:'Nur das Leitglied zählt.'},
+{k:'poly',t:'case',sit:'Dein Freund schaut auf f(x) = 1 − x² − 3x³ + 2x und sagt: „Der Leitkoeffizient ist 1, das steht ja vorne.“',q:'Was stimmt?',o:['Geordnet: −3x³ − x² + 2x + 1, also Leitkoeffizient −3.','Er hat recht.','Der Leitkoeffizient ist 2.','Der Leitkoeffizient ist −1.'],e:'Erst ordnen, dann ablesen.'},
+{k:'poly',t:'recall',q:'Schreib die Begriffe einer Polynomfunktion auf (es sind 5).',l:[['Grad',['grad']],['Leitkoeffizient',['leitkoef']],['Leitglied',['leitglied']],['Absolutglied',['absolut']],['Koeffizienten',['koeffizient']]],e:'Grad, Koeffizienten, Leitkoeffizient, Leitglied, Absolutglied.'},
+{k:'poly',t:'explain',q:'Erkläre Hochpunkt, Tiefpunkt und Wendepunkt.',m:'Am Hochpunkt H wechselt der Graph von steigend zu fallend, er ist der höchste Punkt in seiner Umgebung. Am Tiefpunkt T wechselt er von fallend zu steigend, er ist der tiefste Punkt in seiner Umgebung. Am Wendepunkt W wechselt die Krümmung, z. B. von einer Rechtskurve in eine Linkskurve. Bei f(x) = x³ − 3x: H(−1 | 2), T(1 | −2), W(0 | 0).',e:'H: steigt → fällt, T: fällt → steigt, W: Krümmung wechselt.'},
+{k:'poly',t:'ks',q:'Trage den y-Achsenabschnitt Sy von f(x) = −x³ + 2x + 3 ein.',r:[-3,3,-2,5],hide:1,f:'-(x**3)+2*x+3',pts:[[0,3,'Sy']],e:'Absolutglied 3 → Sy(0 | 3).'},
+{k:'poly',t:'ks',q:'Trage Hochpunkt, Tiefpunkt und Wendepunkt von f(x) = x³ − 3x ein. Tipp: f(−1), f(0) und f(1) ausrechnen.',r:[-3,3,-3,3],hide:1,f:'x**3-3*x',pts:[[-1,2,'H'],[1,-2,'T'],[0,0,'W']],e:'H(−1 | 2), T(1 | −2), W(0 | 0).'},
+// ---- Symmetrie
+{k:'sym',t:'mc',q:'f(x) = 2x⁴ − 3x² + 1. Welche Symmetrie?',o:['achsensymmetrisch zur y-Achse','punktsymmetrisch zum Ursprung','keine Symmetrie','symmetrisch zur x-Achse'],e:'Exponenten 4, 2, 0 → nur gerade.'},
+{k:'sym',t:'mc',q:'g(x) = −x⁵ + 4x³ − x. Welche Symmetrie?',o:['punktsymmetrisch zum Ursprung','achsensymmetrisch zur y-Achse','keine Symmetrie','symmetrisch zur x-Achse'],e:'Exponenten 5, 3, 1 → nur ungerade, kein Absolutglied.'},
+{k:'sym',t:'mc',q:'f(x) = x³ + 2x − 1. Welche Symmetrie?',o:['keine Symmetrie','punktsymmetrisch zum Ursprung','achsensymmetrisch zur y-Achse','symmetrisch zur x-Achse'],e:'Exponenten 3, 1, 0 → gemischt. Das Absolutglied stört.'},
+{k:'sym',t:'mc',q:'f(x) = x² + x. Welche Symmetrie?',o:['keine Symmetrie','achsensymmetrisch zur y-Achse','punktsymmetrisch zum Ursprung','symmetrisch zur x-Achse'],e:'Exponenten 2 und 1 → gemischt.'},
+{k:'sym',t:'mc',q:'f(x) = 7x. Welche Symmetrie?',o:['punktsymmetrisch zum Ursprung','achsensymmetrisch zur y-Achse','keine Symmetrie','symmetrisch zur x-Achse'],e:'Nur x¹ → ungerade.'},
+{k:'sym',t:'mc',q:'Welche Gleichung gilt bei Achsensymmetrie zur y-Achse?',o:['f(−x) = f(x)','f(−x) = −f(x)','f(x) = 0','f(−x) = x'],e:'Gegenüberliegende Stellen haben den gleichen Wert.'},
+{k:'sym',t:'mc',q:'Welche Gleichung gilt bei Punktsymmetrie zum Ursprung?',o:['f(−x) = −f(x)','f(−x) = f(x)','f(x) = −x','f(0) = 1'],e:'Gegenüberliegende Stellen haben Gegenzahlen als Werte.'},
+{k:'sym',t:'mc',q:'P(2 | 5) liegt auf dem Graphen. Der Graph ist punktsymmetrisch zum Ursprung. Welcher Punkt liegt auch drauf?',o:['Q(−2 | −5)','Q(−2 | 5)','Q(2 | −5)','Q(5 | 2)'],e:'Beide Vorzeichen drehen.'},
+{k:'sym',t:'mc',q:'P(2 | 5) liegt auf dem Graphen. Der Graph ist achsensymmetrisch zur y-Achse. Welcher Punkt liegt auch drauf?',o:['Q(−2 | 5)','Q(−2 | −5)','Q(2 | −5)','Q(5 | 2)'],e:'Nur x dreht das Vorzeichen.'},
+{k:'sym',t:'mc',q:'Welcher Summand stört die Symmetrie bei f(x) = x⁴ − 2x² + x + 3?',o:['x','x⁴','3','−2x²'],e:'4, 2, 0 sind gerade, nur x (Exponent 1) ist ungerade. Ohne x: achsensymmetrisch.'},
+{k:'sym',t:'mc',q:'Welcher Summand stört die Symmetrie bei g(x) = x³ − 4x + 2?',o:['2','x³','−4x','keiner'],e:'3 und 1 sind ungerade, die 2 zählt als x⁰. Ohne 2: punktsymmetrisch.'},
+{k:'sym',t:'mc',q:'Welche Symmetrie siehst du?',fx:[[x=>x**4-3*x*x]],r:[-3,3,-3,4],o:['achsensymmetrisch zur y-Achse','punktsymmetrisch zum Ursprung','keine Symmetrie','symmetrisch zur x-Achse'],e:'Links und rechts sind Spiegelbilder. Das ist f(x) = x⁴ − 3x².'},
+{k:'sym',t:'mc',q:'Welche Symmetrie siehst du?',fx:[[x=>x**3-2*x]],r:[-3,3,-3,3],o:['punktsymmetrisch zum Ursprung','achsensymmetrisch zur y-Achse','keine Symmetrie','symmetrisch zur x-Achse'],e:'Um 180° gedreht sieht er gleich aus. Das ist g(x) = x³ − 2x.'},
+{k:'sym',t:'tf',q:'Das Absolutglied zählt als x⁰, also als gerader Exponent.',a:true,e:'0 ist gerade.'},
+{k:'sym',t:'tf',q:'Eine punktsymmetrische Polynomfunktion hat immer h(0) = 0.',a:true,e:'Kein Absolutglied → geht durch den Ursprung.'},
+{k:'sym',t:'tf',q:'f(x) = x³ + x² ist punktsymmetrisch zum Ursprung.',a:false,e:'3 und 2 gemischt → keine Symmetrie.'},
+{k:'sym',t:'match',q:'Ordne jeder Funktion ihre Symmetrie zu.',p:[['x⁴ − 2x² + 1','achsensymmetrisch zur y-Achse'],['x⁵ − x³','punktsymmetrisch zum Ursprung'],['x³ + x²','keine Symmetrie']],e:'Nur gerade, nur ungerade oder gemischt.'},
+{k:'sym',t:'pyr',cols:1,ln:['achsensymmetrisch','punktsymmetrisch','keine'],q:'Sortiere nach der Symmetrie.',lv:[['x⁴ − 5x² + 4','−0,5x⁴ + 3','3 − x²'],['3x − x³','x⁵ − x³','0,5x⁵ − 3x'],['x³ + x²','x³ + 2x − 1','2x⁴ + x']],e:'Absolutglied = gerade (x⁰).'},
+{k:'sym',t:'order',q:'So prüfst du die Symmetrie. Bring die Schritte in die Reihenfolge.',s:['Alle Exponenten aufschreiben (Absolutglied = x⁰)','Prüfen: nur gerade, nur ungerade oder gemischt?','Symmetrie angeben','Probe mit Funktionswerten, z. B. f(2) und f(−2)'],e:'Exponenten → gerade/ungerade → Symmetrie → Probe.'},
+{k:'sym',t:'fill',num:1,q:'f ist achsensymmetrisch und f(3) = 7, also f(−3) = ___. g ist punktsymmetrisch und g(2) = −5, also g(−2) = ___.',a:[['7'],['5']],e:'Achse: gleicher Wert. Punkt: Gegenzahl.'},
+{k:'sym',t:'fill',q:'Nur gerade Exponenten → ___symmetrie zur y-Achse. Nur ungerade Exponenten → ___symmetrie zum Ursprung.',a:[['Achsen','Achse'],['Punkt']],e:'Gerade → Achse, ungerade → Punkt.'},
+{k:'sym',t:'err',q:'Finde die Fehler im Text und tippe sie an.',p:['f(x) = x⁴ − 5x² + 4 hat die Exponenten 4, 2 und ',['1',1,'0'],'. Alle sind ',['gerade',0],', also ist f ',['punktsymmetrisch zum Ursprung',1,'achsensymmetrisch zur y-Achse'],'. Es gilt ',['f(−x) = f(x)',0],'.'],e:'Absolutglied = x⁰. Gerade → Achsensymmetrie.'},
+{k:'sym',t:'tfr',q:'f(x) = x³ − 3x + 1 ist punktsymmetrisch zum Ursprung.',a:false,r:['Das Absolutglied 1 zählt als x⁰ (gerade) und stört.','x³ ist gerade.','Punktsymmetrie gibt es nur bei x².'],e:'Gemischt → keine Symmetrie.'},
+{k:'sym',t:'case',sit:'Probe bei g(x) = x³ − 2x: g(1) = −1 und g(−1) = 1.',q:'Was zeigt das?',o:['Gegenzahlen → passt zur Punktsymmetrie zum Ursprung','Gleiche Werte → Achsensymmetrie','Keine Symmetrie','g ist keine Funktion'],e:'g(−x) = −g(x).'},
+{k:'sym',t:'explain',q:'Erkläre, wie du die Symmetrie am Funktionsterm erkennst.',m:'Ich schreibe alle Exponenten auf, das Absolutglied zählt als x⁰, also gerade. Sind alle Exponenten gerade, ist der Graph achsensymmetrisch zur y-Achse: f(−x) = f(x). Sind alle ungerade und gibt es kein Absolutglied, ist er punktsymmetrisch zum Ursprung: f(−x) = −f(x). Sind sie gemischt, gibt es keine Symmetrie.',e:'Gerade → Achse, ungerade → Punkt, gemischt → keine.'},
+{k:'sym',t:'ks',q:'P liegt auf dem Graphen. Der Graph ist achsensymmetrisch zur y-Achse. Trage den Punkt Q ein, der auch draufliegen muss.',r:[-4,4,-4,4],hide:1,show:[[2,3,'P']],pts:[[-2,3,'Q']],e:'P(2 | 3) → Q(−2 | 3). An der y-Achse spiegeln.'},
+{k:'sym',t:'ks',q:'P liegt auf dem Graphen. Der Graph ist punktsymmetrisch zum Ursprung. Trage den Punkt Q ein, der auch draufliegen muss.',r:[-4,4,-4,4],hide:1,show:[[2,3,'P']],pts:[[-2,-3,'Q']],e:'P(2 | 3) → Q(−2 | −3). Um den Ursprung drehen.'},
+{k:'sym',t:'ks',q:'Der Graph ist punktsymmetrisch zum Ursprung. Ergänze die fehlenden Spiegelpunkte zu A und B.',r:[-4,4,-4,4],hide:1,show:[[1,-2,'A'],[3,1,'B']],pts:[[-1,2,'A′'],[-3,-1,'B′']],e:'Beide Vorzeichen drehen: A′(−1 | 2), B′(−3 | −1).'},
+// ---- Basis
+{k:'basis',t:'mc',q:'Vereinfache: x − 3x − 8(x + 1)',o:['−10x − 8','−10x + 8','−4x − 8','−10x − 1'],e:'x − 3x − 8x − 8 = −10x − 8.'},
+{k:'basis',t:'mc',q:'Vereinfache: 7(x − 2) + 3(x − 5)',o:['10x − 29','10x − 19','10x − 7','4x − 29'],e:'7x − 14 + 3x − 15 = 10x − 29.'},
+{k:'basis',t:'mc',q:'Multipliziere aus: (x − 7)(x − 2)',o:['x² − 9x + 14','x² − 9x − 14','x² + 14','x² − 5x + 14'],e:'x² − 2x − 7x + 14.'},
+{k:'basis',t:'mc',q:'Klammere aus: 24x + 16y − 12',o:['4(6x + 4y − 3)','4(6x + 16y − 12)','8(3x + 2y − 12)','2(12x + 8y − 12)'],e:'4 ist in allen Zahlen drin: 4 · 6x + 4 · 4y − 4 · 3.'},
+{k:'basis',t:'mc',q:'(x + 1)² = ?',o:['x² + 2x + 1','x² + 1','x² + x + 1','2x + 2'],e:'1. binomische Formel: a² + 2ab + b².'},
+{k:'basis',t:'mc',q:'x² + 8x + 16 = ?',o:['(x + 4)²','(x + 8)²','(x − 4)²','(x + 4)(x − 4)'],e:'16 = 4², 8x = 2 · 4 · x.'},
+{k:'basis',t:'mc',q:'(x − 5)² = ?',o:['x² − 10x + 25','x² − 25','x² + 10x + 25','x² − 5x + 25'],e:'2. binomische Formel: a² − 2ab + b².'},
+{k:'basis',t:'mc',q:'U = 2(a + x). Löse nach x auf.',o:['x = U/2 − a','x = U − 2a','x = 2U − a','x = U/(2a)'],e:'U = 2a + 2x → U − 2a = 2x → x = U/2 − a.'},
+{k:'basis',t:'mc',q:'v = a · t + v₀. Löse nach t auf.',o:['t = (v − v₀) / a','t = v/a − v₀','t = a(v − v₀)','t = v − v₀ − a'],e:'v − v₀ = a · t → durch a teilen.'},
+{k:'basis',t:'mc',q:'„Die Summe aus dem Fünffachen einer Zahl und 13“ als Term?',o:['5x + 13','5(x + 13)','5 + 13x','x⁵ + 13'],e:'Fünffaches = 5x, Summe mit 13 = + 13.'},
+{k:'basis',t:'mc',q:'Fixkosten 20 €, Kosten pro Stück 0,75 €. Gesamtkosten für x Stück?',o:['K(x) = 0,75x + 20','K(x) = 20x + 0,75','K(x) = 20,75x','K(x) = 0,75 + 20'],e:'Pro Stück mal x, plus die festen Kosten.'},
+{k:'basis',t:'mc',q:'9³ · 9² = ?',o:['9⁵','9⁶','81⁵','18⁵'],e:'Gleiche Basis: Exponenten addieren.'},
+{k:'basis',t:'mc',q:'4⁶ · 2⁶ = ?',o:['8⁶','8¹²','6⁶','2¹²'],e:'Gleicher Exponent: Basen multiplizieren: (4 · 2)⁶.'},
+{k:'basis',t:'mc',q:'6² + 3² − 2³ = ?',o:['37','45','29','41'],e:'36 + 9 − 8 = 37.'},
+{k:'basis',t:'mc',q:'√2 · √18 = ?',o:['6','√20','9','2√9'],e:'√(2 · 18) = √36 = 6.'},
+{k:'basis',t:'tf',q:'2³ + 2³ = 2⁶',a:false,e:'2³ + 2³ = 2 · 2³ = 2⁴ = 16.'},
+{k:'basis',t:'tf',q:'(−2)⁴ = −2⁴',a:false,e:'(−2)⁴ = 16, aber −2⁴ = −16.'},
+{k:'basis',t:'tf',q:'(√2,5)² = 2,5',a:true,e:'Wurzel und Quadrat heben sich auf.'},
+{k:'basis',t:'fill',num:1,h:'Vereinfache. Schreib ohne Leerzeichen, z. B. 3x+5.',q:'12x − 6(x − 1) + 12 = ___',a:[['6x+18','18+6x']],e:'12x − 6x + 6 + 12 = 6x + 18.'},
+{k:'basis',t:'fill',num:1,h:'Multipliziere aus.',q:'4(x + 2y − 3z) + 4 = ___',a:[['4x+8y-12z+4']],e:'Jeden Summanden mal 4.'},
+{k:'basis',t:'fill',num:1,h:'Vorzeichen-Falle! Negative Zahlen mit Minus.',q:'(−2)⁴ = ___ und −2⁴ = ___',a:[['16'],['-16']],e:'Mit Klammer wird das Minus mit hochgenommen, ohne nicht.'},
+{k:'basis',t:'fill',num:1,q:'2⁴ − 1 = ___ und 3³ · 2 = ___',a:[['15'],['54']],e:'16 − 1 = 15, 27 · 2 = 54.'},
+{k:'basis',t:'order',q:'Löse U = 2(a + x) nach x auf. Bring die Schritte in die Reihenfolge.',s:['U = 2a + 2x','U − 2a = 2x','x = (U − 2a) : 2','x = U/2 − a'],e:'Klammer auflösen, − 2a, : 2.'},
+{k:'basis',t:'dia',grid:1,q:'Zieh das Ergebnis zur passenden binomischen Formel.',g:[[{a:'a² + 2ab + b²',h:'(a + b)²'},{a:'a² − 2ab + b²',h:'(a − b)²'}],[{a:'a² − b²',h:'(a + b)(a − b)'}]],x:['a² + b²'],e:'(a + b)² ist nie nur a² + b².'},
+{k:'basis',t:'err',q:'Finde die Fehler und tippe sie an.',p:['7(x − 2) + 3(x − 5) = 7x ',['− 14',0],' + 3x ',['+ 15',1,'− 15'],' = 10x − 29. Und (x + 3)² = ',['x² + 9',1,'x² + 6x + 9'],'.'],e:'3 · (−5) = −15. Bei (x + 3)² fehlt 2 · 3 · x = 6x.'},
+{k:'basis',t:'tfr',q:'(a + b)² = a² + b²',a:false,r:['Es fehlt 2ab: (a + b)² = a² + 2ab + b².','Es stimmt immer.','Es fehlt nur ein Minus.'],e:'1. binomische Formel.'},
+{k:'basis',t:'explain',q:'Erkläre, wie du eine Formel nach einer Variablen auflöst. Nimm v = a · t + v₀ als Beispiel.',m:'Ich will t allein auf einer Seite haben. Dazu mache ich auf beiden Seiten immer das Gleiche. Zuerst ziehe ich v₀ ab: v − v₀ = a · t. Dann teile ich durch a: t = (v − v₀) / a.',e:'Immer auf beiden Seiten das Gleiche rechnen.'}
+];
+const D_M=[
+{n:'Funktion untersuchen',w:'Lehrer',sit:'Der Lehrer zeigt f(x) = −2x³ + 4x und fragt dich Schritt für Schritt.',st:[
+ {q:'„Welchen Grad hat f?“',o:['3, das ist der größte Exponent.','4, das ist die größte Zahl.','2, weil −2 vorne steht.'],e:'Grad = größter Exponent = 3.'},
+ {q:'„Wie heißt der Leitkoeffizient?“',o:['−2','2','4'],e:'Die Zahl vor x³, mit Vorzeichen.'},
+ {q:'„Wo schneidet der Graph die y-Achse?“',o:['Sy(0 | 0), es gibt kein Absolutglied.','Sy(0 | 4)','Sy(0 | −2)'],e:'Kein Absolutglied → a₀ = 0.'},
+ {q:'„Wie ist der Globalverlauf?“',o:['Von II nach IV, weil n ungerade und aₙ negativ ist.','Von III nach I.','Von II nach I.'],e:'Leitglied −2x³.'},
+ {q:'„Welche Symmetrie hat f?“',o:['Punktsymmetrisch zum Ursprung, nur ungerade Exponenten (3 und 1).','Achsensymmetrisch zur y-Achse.','Keine Symmetrie.'],e:'3 und 1 sind ungerade, kein Absolutglied.'},
+ {q:'„Liegt P(1 | 2) auf dem Graphen?“',o:['Ja: f(1) = −2 + 4 = 2.','Nein: f(1) = 6.','Nein: f(2) = 1.'],e:'Punktprobe mit x = 1.'}]},
+{n:'Punktprobe',w:'Lehrer',sit:'Gegeben ist f(x) = x⁵. Der Lehrer will wissen, welche Punkte auf dem Schaubild liegen.',st:[
+ {q:'„Liegt A(0 | 5) drauf?“',o:['Nein, f(0) = 0.','Ja, f(0) = 5.','Ja, weil 5 der Exponent ist.'],e:'0⁵ = 0.'},
+ {q:'„Liegt B(2 | 32) drauf?“',o:['Ja, 2⁵ = 32.','Nein, 2⁵ = 10.','Nein, 2⁵ = 25.'],e:'2 · 2 · 2 · 2 · 2 = 32.'},
+ {q:'„Liegt C(−1 | −1) drauf?“',o:['Ja, (−1)⁵ = −1.','Nein, (−1)⁵ = 1.','Nein, man darf keine negativen Zahlen einsetzen.'],e:'Ungerade Hochzahl: das Minus bleibt.'},
+ {q:'„Liegt D(−2 | 32) drauf?“',o:['Nein, (−2)⁵ = −32.','Ja, (−2)⁵ = 32.','Ja, weil B auch drauf liegt.'],e:'Ungerade → Minus bleibt. D′(−2 | −32) läge drauf.'}]},
+{n:'Definitions- und Wertemenge',w:'Mitschüler',sit:'Ein Mitschüler fragt dich bei der Hausaufgabe nach D und W.',st:[
+ {q:'„Was ist D bei f(x) = x + 2?“',o:['D = ℝ, ich darf jede Zahl einsetzen.','D = {x | x ≥ 2}','D = ℝ \\ {0}'],e:'Ganzrationale Funktion → D = ℝ.'},
+ {q:'„Und W bei g(x) = x²?“',o:['W = {y | y ≥ 0}, ein Quadrat ist nie negativ.','W = ℝ','W = ℝ \\ {0}'],e:'x² ≥ 0.'},
+ {q:'„Was ist D bei h(x) = 1/x?“',o:['D = ℝ \\ {0}, durch 0 darf man nicht teilen.','D = ℝ','D = {0}'],e:'0 ist verboten.'},
+ {q:'„Und W bei f(x) = −x² + 3?“',o:['W = {y | y ≤ 3}','W = {y | y ≥ 3}','W = ℝ'],e:'Höchster Wert ist 3.'}]},
+{n:'Steckbrief Potenzfunktion',w:'Lehrer',sit:'Der Lehrer beschreibt Schaubilder von f(x) = a · xⁿ. Du sagst, was du über a und n weißt.',st:[
+ {q:'„Das Schaubild geht durch P(1 | −0,5) und verläuft von II nach IV.“',o:['a = −0,5 und n ungerade.','a = 0,5 und n gerade.','a = −0,5 und n gerade.'],e:'P(1 | a) → a = −0,5. II nach IV → ungerade mit a < 0.'},
+ {q:'„Es liegt unterhalb der x-Achse und ist symmetrisch zur y-Achse.“',o:['a < 0 und n gerade.','a > 0 und n gerade.','a < 0 und n ungerade.'],e:'Symmetrisch zur y-Achse → gerade, unten → negativ.'},
+ {q:'„Es geht durch P(1 | 3) und Q(−1 | −3).“',o:['a = 3 und n ungerade.','a = 3 und n gerade.','a = −3 und n ungerade.'],e:'P(1 | a) und Gegenzahlen.'},
+ {q:'„Wie sieht f(x) = 0,25x⁴ im Vergleich zu x⁴ aus?“',o:['Flacher (gestaucht), es geht durch Q(1 | 0,25).','Steiler (gestreckt).','Gespiegelt.'],e:'0 < a < 1 → gestaucht.'}]},
+{n:'Hat Lena recht?',w:'Lena',sit:'Lena behauptet: „Eine Zahl hoch 3 ist immer größer als dieselbe Zahl hoch 2. Also gilt immer x³ > x².“ Ihr testet zusammen.',st:[
+ {q:'„Probier mal x = 2.“',o:['2³ = 8 und 2² = 4. Hier stimmt es.','2³ = 6 und 2² = 4. Stimmt.','2³ = 8 und 2² = 4. Stimmt nicht.'],e:'8 > 4.'},
+ {q:'„Und x = 0,5?“',o:['0,125 und 0,25. Hier stimmt es nicht.','1,5 und 1. Stimmt.','0,125 und 0,25. Stimmt.'],e:'Zwischen 0 und 1 wird hoch 3 kleiner als hoch 2.'},
+ {q:'„Und x = −1?“',o:['(−1)³ = −1 und (−1)² = 1. Stimmt nicht.','Beides ist 1. Stimmt nicht.','−1 und 1. Stimmt.'],e:'Negative Zahl hoch 3 bleibt negativ.'},
+ {q:'„Also, wann stimmt es?“',o:['Nur für x > 1.','Immer.','Für alle x > 0.'],e:'Lenas Behauptung stimmt nur für x > 1.'}]}
+];
+const QC_M={all:'#1f4e79',sw:'#2b6cb0',dw:'#0987a0',koo:'#2f855a',pot:'#6b46c1',poly:'#c05621',sym:'#b7791f',basis:'#4a5568',ksys:'#2f855a'},QI_M={all:'★',sw:'1',dw:'2',koo:'3',pot:'4',poly:'5',sym:'6',basis:'7',ksys:'📍',rep:'🔁',fill:'✍'},SN_M={sw:'Schreibweise',dw:'D und W',koo:'Koordinaten',pot:'Potenzfkt.',poly:'Polynomfkt.',sym:'Symmetrie',basis:'Basis'};
 
 I_A.push(
 {k:'org',t:'fill',q:'Der Auftrag läuft so: Erst schickt der Betrieb das ___. Dann kommt die ___ vom Kunden. Zum Schluss schickt der Betrieb die ___.',a:[['Angebot'],['Bestellung'],['Auftragsbestätigung']],e:'Angebot (Betrieb) → Bestellung (Kunde, schriftlich) → Auftragsbestätigung (Betrieb).'},
@@ -1555,15 +1936,18 @@ function drawStats(){$('#stats').innerHTML=Object.keys(TOP).map(k=>{const s=ST[k
 function weakest(){let best=null,bp=-1;for(const k in TOP){const s=ST[k]||{r:0,f:0},t=s.r+s.f,p=t?(s.f+1)/(t+2):0;if(s.f>0&&p>bp){bp=p;best=k}}return best}
 
 /* ---------- Aufgabe anzeigen (gemeinsam) ---------- */
-const TYP={mc:'Auswahl',tf:'Richtig oder falsch?',match:'Zuordnen',order:'Reihenfolge',pyr:'Einordnen',fill:'Selber ausfüllen',dia:'Diagramm',recall:'Aus dem Kopf',explain:'Erklär es selbst',err:'Fehler finden',case:'Fall',tfr:'Richtig/Falsch + Warum',say:W?'Was antwortest du?':'Was sagt der Monteur?'};
+const TYP={mc:'Auswahl',tf:'Richtig oder falsch?',match:'Zuordnen',order:'Reihenfolge',pyr:'Einordnen',fill:'Selber ausfüllen',dia:'Diagramm',recall:'Aus dem Kopf',explain:'Erklär es selbst',err:'Fehler finden',case:'Fall',tfr:'Richtig/Falsch + Warum',ks:'Koordinatensystem',say:W?'Was antwortest du?':'Was sagt der Monteur?'};
 function render(it,box,done){
  const q=box.querySelector('.q'),b=box.querySelector('.body');let fin=false;const end=(ok,msg)=>{if(fin)return;fin=true;done(ok,msg)};
  if(it.t==='say'){q.insertAdjacentHTML('beforebegin',`<div class="sit"><b>Situation:</b> ${esc(it.sit)}</div>`);q.innerHTML=`<span class="kunde">Kunde: ${esc(it.q)}</span><br>Was antwortest du?`}
  else if(it.t==='fill')q.textContent=it.h||'Setze die fehlenden Wörter ein. Dann tippe auf Prüfen.';
  else if(it.t==='dia')q.textContent=it.q+' Zieh die Begriffe in die Felder oder tippe erst Begriff, dann Feld.';
  else if(it.t==='err')q.textContent=it.q;
+ else if(it.t==='ks')q.textContent=it.q+(it.ask?' Tippe die Zahlen in die Kästchen.':' Tippe ins Koordinatensystem.');
  else if(it.t==='case'){q.insertAdjacentHTML('beforebegin',`<div class="sit"><b>Fall:</b> ${esc(it.sit)}</div>`);q.textContent=it.q}
  else q.textContent=it.q+(it.t==='match'?' Tippe links, dann rechts.':it.t==='order'?' Zieh die Karten in die richtige Reihenfolge und tippe dann auf Prüfen.':it.t==='pyr'&&it.cols?' Zieh jeden Begriff in die richtige Spalte oder tippe erst Begriff, dann Spalte.':it.t==='pyr'?' Zieh jeden Begriff auf die richtige Stufe. Du kannst auch erst den Begriff und dann die Stufe antippen.':'');
+ if(it.fx)b.before(ksSvg(it));
+ if(it.t==='ks')ksRender(it,b,end,()=>fin);
  if(it.t==='mc'||it.t==='say'||it.t==='case'){b.className='opts';const right=it.o[0];
   shuffle(it.o).forEach(o=>{const x=document.createElement('button');x.className='opt';x.textContent=o;x.onclick=()=>{if(fin)return;b.querySelectorAll('.opt').forEach(y=>{if(y.textContent===right)y.classList.add('r');else if(y===x)y.classList.add('w')});end(o===right,it.e)};b.appendChild(x)})}
  if(it.t==='tf'){b.className='tf';[['Richtig',true],['Falsch',false]].forEach(([l,v])=>{const x=document.createElement('button');x.className='opt';x.textContent=l;x.onclick=()=>{if(fin)return;b.querySelectorAll('.opt').forEach(y=>{if((y.textContent==='Richtig')===it.a)y.classList.add('r');else if(y===x)y.classList.add('w')});end(v===it.a,it.e)};b.appendChild(x)})}
@@ -1587,7 +1971,7 @@ function render(it,box,done){
   else{const p=document.createElement('p');p.className='ftext';it.q.split('___').forEach((t,k,A)=>{p.appendChild(document.createTextNode(t));if(k<A.length-1)p.appendChild(mk())});b.appendChild(p)}
   const chk=document.createElement('button');chk.type='button';chk.className='btn chk';chk.textContent='Prüfen';
   ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(k<ins.length-1)ins[k+1].focus();else chk.click()}}));
-  chk.onclick=()=>{if(fin)return;let ok=true;ins.forEach((x,k)=>{const r=fillOk(x.value,it.a[k],it.c);x.classList.add(r?'ok':'no');x.readOnly=true;if(!r){ok=false;const s2=document.createElement('span');s2.className='fsol';s2.textContent='→ '+(it.d?it.d[k]:it.a[k][0]);x.after(s2)}});chk.remove();try{document.activeElement.blur()}catch(_){}
+  chk.onclick=()=>{if(fin)return;let ok=true;ins.forEach((x,k)=>{const r=it.num?mOk(x.value,it.a[k]):fillOk(x.value,it.a[k],it.c);x.classList.add(r?'ok':'no');x.readOnly=true;if(!r){ok=false;const s2=document.createElement('span');s2.className='fsol';s2.textContent='→ '+(it.d?it.d[k]:it.a[k][0]);x.after(s2)}});chk.remove();try{document.activeElement.blur()}catch(_){}
    end(ok,ok?it.e:'Richtig ist: '+(it.d||it.a.map(a=>a[0])).join(' · ')+'. '+it.e)};
   b.appendChild(chk)}
  if(it.t==='dia'){b.className='';const D=document.createElement('div');D.className='dia'+(it.grid?' grid':'');
@@ -1617,7 +2001,7 @@ function render(it,box,done){
    const w=document.createElement('p');w.className='small';w.style.fontWeight='700';w.style.margin='12px 0 6px';w.textContent='Und warum? Wähle die Begründung.';const r2=document.createElement('div');r2.className='opts';
    shuffle(it.r).forEach(o=>{const y=document.createElement('button');y.type='button';y.className='opt';y.textContent=o;y.onclick=()=>{if(fin)return;r2.querySelectorAll('.opt').forEach(z=>{if(z.textContent===it.r[0])z.classList.add('r');else if(z===y)z.classList.add('w')});
     const ok=first===it.a&&o===it.r[0];end(ok,(first===it.a?'':'Die Aussage ist '+(it.a?'richtig':'falsch')+'. ')+it.r[0]+' '+it.e)};r2.appendChild(y)});b.append(w,r2)};r1.appendChild(x)});b.appendChild(r1)}
- if(it.t==='pyr'){b.className='';const n=it.lv.length,py=document.createElement('div');py.className='pyr'+(it.cols?' cols':'');
+ if(it.t==='pyr'){b.className='';const n=it.lv.length,py=document.createElement('div');py.className='pyr'+(it.cols?' cols c'+n:'');
   it.lv.forEach((l,k)=>{const z=document.createElement('div');z.className='pzone';z.dataset.l=k;if(it.ln)z.innerHTML=`<b class="pzt">${esc(it.ln[k])}</b>`;z.style.setProperty('--w',(n>1?42+58*k/(n-1):100)+'%');py.appendChild(z)});
   const pool=document.createElement('div');pool.className='ppool';let sel=null;
   shuffle(it.lv.flatMap((l,k)=>l.map(x=>[x,k]))).forEach(([x,k])=>{const c=document.createElement('button');c.type='button';c.className='m pchip';c.textContent=x;c.dataset.l=k;pool.appendChild(c)});
@@ -1645,7 +2029,7 @@ function dragDrop(root,cs,zs,drop,locked){let c=null,sx=0,sy=0,ox=0,oy=0,act=fal
 function nrm(t){return String(t||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
 function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return d[a.length][b.length]}
 function fillOk(v,alts,contains){const x=nrm(v);if(!x)return false;return alts.some(a=>{const y=nrm(a);if(contains)return x.includes(y)||x.split(' ').some(w=>w.length>=6&&lev(w,y)<=1);return x===y||(y.length>=6&&lev(x,y)<=1)})}
-function ansWords(it){let a=[];if(it.t==='mc'||it.t==='say')a=[it.o[0]];else if(it.t==='tf')a=[it.q];else if(it.t==='fill')a=it.a.map(x=>x[0]).concat(it.q?[it.q.replace(/___/g,' ')]:[]);else if(it.t==='order')a=it.s;else if(it.t==='pyr')a=it.lv.flat();else if(it.t==='match')a=it.p.flat();
+function ansWords(it){let a=[];if(it.t==='mc'||it.t==='say')a=[it.o[0]];else if(it.t==='tf')a=[it.q];else if(it.t==='fill')a=it.a.map(x=>x[0]).concat(it.q?[it.q.replace(/___/g,' ')]:[]);else if(it.t==='order')a=it.s;else if(it.t==='pyr')a=it.lv.flat();else if(it.t==='match')a=it.p.flat();else if(it.t==='ks')a=[it.q];
  const stop=' aber alle allem auch beim beide beim damit dann dass dein deine denn diese doch durch eine einem einen einer eines erst etwas fuer gibt habe haben hast immer jede jeder kann keine kommt machst mehr muss nach nicht noch oder ohne sein sich sind soll ueber unter viel vom von wann warum was weil welche wenn werden wird wie wieder wo zum zur zwei '; 
  return [...new Set(nrm(a.join(' ')).split(' ').filter(w=>w.length>=5&&!stop.includes(' '+w+' ')))]}
 function openRule(k,words,expl){const r=TOP[k]&&TOP[k].r;const sec=r&&document.querySelector(`.rsec[data-r="${r}"]`);if(!sec)return false;
@@ -1655,25 +2039,82 @@ function openRule(k,words,expl){const r=TOP[k]&&TOP[k].r;const sec=r&&document.q
  if(words&&words.length){let best=null,bs=0;c.querySelectorAll('li,tr,h3,p,.box').forEach(el=>{const t=nrm(el.textContent);let sc=0;words.forEach(w=>{if(t.includes(w))sc++});if(sc>bs||(sc&&sc===bs&&best&&el.textContent.length<best.textContent.length)){bs=sc;best=el}});
   if(best){best.classList.add('rovhl');setTimeout(()=>{const o=best.getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop-90;B.scrollTo({top:Math.max(0,o),behavior:'smooth'})},80)}}
  return true}
+function mN(t){const S='⁰¹²³⁴⁵⁶⁷⁸⁹';return String(t==null?'':t).toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>S.indexOf(c)).replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[\s^*·⋅]/g,'').replace(/^\+/,'')}
+function mOk(v,alts){const x=mN(v);if(!x)return false;const isN=s=>/^-?\d+(\.\d+)?$/.test(s);return alts.some(a=>{const y=mN(a);return x===y||(isN(x)&&isN(y)&&Math.abs(parseFloat(x)-parseFloat(y))<1e-9)})}
+function fmtN(v){return (v<0?'−':'')+String(Math.abs(Math.round(v*1000)/1000)).replace('.',',')}
+function ksFn(f){return typeof f==='function'?f:new Function('x','return '+f)}
+function ksSvg(it){const [x0,x1,y0,y1]=it.r||[-5,5,-5,5];const u=34,P=20,W=(x1-x0)*u+2*P,H=(y1-y0)*u+2*P;const X=x=>P+(x-x0)*u,Y=y=>P+(y1-y)*u;
+ let s=`<svg class="ks" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="max-width:${Math.min(460,W*1.25)}px">`;
+ for(let x=Math.ceil(x0);x<=x1;x++)s+=`<line class="kg" x1="${X(x)}" y1="${Y(y1)}" x2="${X(x)}" y2="${Y(y0)}"/>`;
+ for(let y=Math.ceil(y0);y<=y1;y++)s+=`<line class="kg" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`;
+ if(y0<=0&&y1>=0)s+=`<line class="ka" x1="${X(x0)-6}" y1="${Y(0)}" x2="${X(x1)+12}" y2="${Y(0)}"/><path class="kar" d="M${X(x1)+14} ${Y(0)}l-8 -4v8z"/><text class="kt kl" x="${X(x1)+8}" y="${Y(0)-8}">x</text>`;
+ if(x0<=0&&x1>=0)s+=`<line class="ka" x1="${X(0)}" y1="${Y(y0)+6}" x2="${X(0)}" y2="${Y(y1)-12}"/><path class="kar" d="M${X(0)} ${Y(y1)-14}l-4 8h8z"/><text class="kt kl" x="${X(0)+8}" y="${Y(y1)-6}">y</text>`;
+ for(let x=Math.ceil(x0);x<=x1;x++)if(x)s+=`<text class="kt" x="${X(x)}" y="${Y(0)+14}" text-anchor="middle">${fmtN(x)}</text>`;
+ for(let y=Math.ceil(y0);y<=y1;y++)if(y)s+=`<text class="kt" x="${X(0)-5}" y="${Y(y)+4}" text-anchor="end">${fmtN(y)}</text>`;
+ if(it.qd)[[1,1,'I'],[-1,1,'II'],[-1,-1,'III'],[1,-1,'IV']].forEach(([a,b,l])=>s+=`<text class="kq" x="${X(a>0?x1/2:x0/2)}" y="${Y(b>0?y1/2:y0/2)+6}" text-anchor="middle">${l}</text>`);
+ s+='<g class="kcs"></g>';
+ if(it.poly&&it.ask)s+=`<polygon class="kpoly" points="${it.ask.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+ s+='<g class="kps"></g></svg>';
+ const w=document.createElement('div');w.className='ksw';w.innerHTML=s;const svg=w.firstChild;
+ const add=(tag,at,par)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)e.setAttribute(k,at[k]);(par||svg.querySelector('.kps')).appendChild(e);return e};
+ svg.__curve=(f,c)=>{f=ksFn(f);let d='',pen=false;for(let i=0;i<=400;i++){const x=x0+(x1-x0)*i/400;let y;try{y=f(x)}catch(_){y=NaN}if(!isFinite(y)||y<y0-1||y>y1+1){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}add('path',{d,class:'kc',style:c?'stroke:'+c:''},svg.querySelector('.kcs'))};
+ svg.__pt=(x,y,l,cls)=>{cls=cls||'';const g=add('g',{class:'kp '+cls});add('circle',{cx:X(x),cy:Y(y),r:/sol/.test(cls)?9:/small/.test(cls)?4.5:6},g);if(l){const t=add('text',{x:X(x)+9,y:Y(y)-8,class:'kpl'},g);t.textContent=l}return g};
+ svg.__map=(cx,cy)=>{const r=svg.getBoundingClientRect(),sc=W/r.width;return[((cx-r.left)*sc-P)/u+x0,y1-((cy-r.top)*sc-P)/u]};
+ svg.__rng=[x0,x1,y0,y1];
+ (it.fx||[]).forEach(([f,c])=>svg.__curve(f,c));
+ (it.show||[]).forEach(([x,y,l])=>svg.__pt(x,y,l,'given'));
+ if(it.ask&&!it.poly)it.ask.forEach(([x,y,l])=>svg.__pt(x,y,l,'given'));
+ if(it.ask&&it.poly)it.ask.forEach(([x,y,l])=>svg.__pt(x,y,l,'given small'));
+ return w}
+function ksRender(it,b,end,isFin){b.className='';
+ if(it.tab){const tb=document.createElement('table');tb.className='ktab';tb.innerHTML=`<tr><th>x</th>${it.pts.map(p=>`<td>${fmtN(p[0])}</td>`).join('')}</tr><tr><th>${esc(it.tab)}</th>${it.pts.map(()=>'<td>?</td>').join('')}</tr>`;b.appendChild(tb)}
+ const w=ksSvg(it),svg=w.querySelector('svg');b.appendChild(w);
+ const chk=document.createElement('button');chk.type='button';chk.className='btn chk';chk.textContent='Prüfen';
+ if(it.ask){const rows=document.createElement('div');rows.className='frows kask';const ins=[];
+  const mk=()=>{const x=document.createElement('input');x.type='text';x.className='fin kin';x.autocomplete='off';x.setAttribute('autocapitalize','off');x.setAttribute('autocorrect','off');x.spellcheck=false;x.enterKeyHint='next';ins.push(x);return x};
+  it.ask.forEach(([x,y,l])=>{const r=document.createElement('label');r.className='frow';const a=document.createElement('b');a.textContent=l+'(';const m=document.createElement('b');m.textContent='|';const z=document.createElement('b');z.textContent=')';r.append(a,mk(),m,mk(),z);rows.appendChild(r)});
+  ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(k<ins.length-1)ins[k+1].focus();else chk.click()}}));
+  chk.onclick=()=>{if(isFin())return;let ok=true;it.ask.forEach(([x,y],k)=>[x,y].forEach((v,j)=>{const inp=ins[k*2+j],r=mOk(inp.value,[String(v)]);inp.classList.add(r?'ok':'no');inp.readOnly=true;if(!r)ok=false}));chk.remove();try{document.activeElement.blur()}catch(_){}
+   end(ok,(ok?'':'Richtig ist: '+it.ask.map(([x,y,l])=>`${l}(${fmtN(x)} | ${fmtN(y)})`).join(' · ')+'. ')+it.e)};
+  b.append(rows,chk);return}
+ const st=it.st||1,T=it.pts.map(p=>typeof p[0]==='string'?{c:new Function('x','y','return '+p[0]),l:p[1]}:{x:p[0],y:p[1],l:p[2]!=null?p[2]:(it.tab?'x = '+fmtN(p[0]):'')});
+ const lab=t=>t.c?t.l:it.tab?t.l:it.hide||it.set?t.l:`${t.l}(${fmtN(t.x)} | ${fmtN(t.y)})`;
+ const chips=document.createElement('div');chips.className='kchips';const pos=T.map(()=>null),g=T.map(()=>null);let act=0;
+ const hint=document.createElement('p');hint.className='small khint';
+ const draw=()=>{chips.querySelectorAll('.kchip').forEach((c,i)=>{c.classList.toggle('sel',i===act);c.classList.toggle('done',!!pos[i])});chk.disabled=pos.some(p=>!p);hint.textContent=act<0?'Alle Punkte gesetzt. Tippe auf einen Punkt, um ihn zu löschen, oder auf Prüfen.':'Tippe ins Koordinatensystem, um „'+(T[act].l||'den Punkt')+'“ zu setzen.'};
+ T.forEach((t,i)=>{const c=document.createElement('button');c.type='button';c.className='m kchip';c.textContent=lab(t)||('Punkt '+(i+1));c.onclick=()=>{if(isFin())return;act=i;draw()};chips.appendChild(c)});
+ const nextAct=()=>{const n=pos.findIndex(p=>!p);act=n};
+ svg.addEventListener('click',e=>{if(isFin())return;let [x,y]=svg.__map(e.clientX,e.clientY);x=Math.round(x/st)*st;y=Math.round(y/st)*st;const [a0,a1,b0,b1]=svg.__rng;if(x<a0||x>a1||y<b0||y>b1)return;
+  const hit=pos.findIndex(p=>p&&Math.abs(p[0]-x)<1e-9&&Math.abs(p[1]-y)<1e-9);if(hit>=0){g[hit].remove();g[hit]=null;pos[hit]=null;act=hit;draw();return}
+  if(act<0)return;if(g[act])g[act].remove();pos[act]=[x,y];g[act]=svg.__pt(x,y,T[act].l&&!it.tab?T[act].l:'','mine');nextAct();draw()});
+ chk.onclick=()=>{if(isFin())return;let ok=true;const used=new Set();
+  T.forEach((t,i)=>{const [x,y]=pos[i];let r;if(t.c)r=!!t.c(x,y);else if(it.set){const j=T.findIndex((u,k)=>!used.has(k)&&Math.abs(u.x-x)<1e-9&&Math.abs(u.y-y)<1e-9);r=j>=0;if(r)used.add(j)}else r=Math.abs(t.x-x)<1e-9&&Math.abs(t.y-y)<1e-9;
+   g[i].classList.remove('mine');g[i].classList.add(r?'ok':'no');if(!r)ok=false});
+  if(!ok)T.forEach((t,i)=>{if(t.c)return;if(it.set?!pos.some(p=>Math.abs(p[0]-t.x)<1e-9&&Math.abs(p[1]-t.y)<1e-9):g[i].classList.contains('no'))svg.__pt(t.x,t.y,t.l&&!it.tab?t.l:'','sol')});
+  if(it.f)svg.__curve(it.f);chk.remove();hint.remove();chips.querySelectorAll('.kchip').forEach(c=>c.disabled=true);
+  if(it.tab){const tds=b.querySelectorAll('.ktab tr:last-child td');T.forEach((t,i)=>tds[i].textContent=fmtN(t.y))}
+  end(ok,(ok?'':T.some(t=>t.c)?'Schau dir die roten Punkte an. ':'Die grünen Ringe zeigen, wo die Punkte hingehören. ')+it.e)};
+ b.append(chips,hint,chk);draw()}
+function ksFigs(root){root.querySelectorAll('.kfig').forEach(d=>{if(d.firstChild)return;const r=d.dataset.r.split(',').map(Number),fx=(d.dataset.fx||'').split('|').filter(Boolean).map((f,i)=>[f,['#c05621','#2b6cb0','#2f855a','#6b46c1'][i]]),show=(d.dataset.p||'').split(';').filter(Boolean).map(t=>{const a=t.split(',');return[+a[0],+a[1],a[2]||'']});d.appendChild(ksSvg({r,fx,show,qd:d.dataset.qd?1:0}));if(d.dataset.leg){const l=document.createElement('p');l.className='small kleg';l.innerHTML=d.dataset.leg;d.appendChild(l)}})}
 function head(it,extra){return`<div><span class="badge">${esc(TOP[it.k].n)}</span><span class="badge">${TYP[it.t]}</span>${extra?'<span class="badge x">Extra-Aufgabe</span>':''}</div><button class="rulebtn" type="button" data-k="${it.k}">📖 Regel ansehen</button><p class="q"></p><div class="body"></div><div class="fb"></div>`}
 function feedback(box,ok,msg){const fb=box.querySelector('.fb');fb.className='fb '+(ok?'r':'w');fb.innerHTML='';const p=document.createElement('div');p.className='weg';p.textContent=(ok?'Richtig! ':'Leider falsch. ')+msg;fb.appendChild(p);return fb}
 
 /* ---------- Training ---------- */
 let filter='all',order=[],qi=0,qr=0,qt=0,answered=false,cur=null,qstreak=0;
 const qt_=$('#qtopics');
-qt_.innerHTML=`<button class="chip on" data-k="all">Alles gemischt</button><button class="chip" data-k="fill">✍️ Selber ausfüllen</button><button class="chip" data-k="rep">🔁 Wiederholen</button>`+Object.entries(TOP).map(([k,t])=>`<button class="chip" data-k="${k}">${esc(t.n)}</button>`).join('');
+qt_.innerHTML=`<button class="chip on" data-k="all">Alles gemischt</button><button class="chip" data-k="fill">✍️ Selber ausfüllen</button><button class="chip" data-k="rep">🔁 Wiederholen</button>`+(M?`<button class="chip" data-k="ksys">📍 Koordinatensystem</button>`:'')+Object.entries(TOP).map(([k,t])=>`<button class="chip" data-k="${k}">${esc(t.n)}</button>`).join('');
 const qchips=[...qt_.querySelectorAll('.chip')];
-function setFilter(k){filter=k;qchips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));qStart();$('#qtitle').textContent=k==='all'?'Alles gemischt':k==='fill'?'Selber ausfüllen':k==='rep'?'Wiederholen':TOP[k].n;$('#quiz').classList.add('run');scrollTo(0,0)}
+function setFilter(k){filter=k;qchips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));qStart();$('#qtitle').textContent=k==='ksys'?'Koordinatensystem':k==='all'?'Alles gemischt':k==='fill'?'Selber ausfüllen':k==='rep'?'Wiederholen':TOP[k].n;$('#quiz').classList.add('run');scrollTo(0,0)}
 const QC=M?QC_M:W?QC_W:{all:'#1f4e79',org:'#c53030',eind:'#2b6cb0',besch:'#0987a0',umg:'#2f855a',arb:'#6b46c1',geld:'#c05621',arg:'#b7791f',fall:'#4a5568'};
 const QI=M?QI_M:W?QI_W:{all:'★',org:'1',eind:'2',besch:'2',umg:'3',arb:'4',geld:'5',arg:'6',fall:'7'};
 function qHome(){$('#quiz').classList.remove('run');drawQTiles();scrollTo(0,0)}
-function drawQTiles(){const it=[['all','Alles gemischt','15 Aufgaben aus allen Themen'],['fill','✍️ Selber ausfüllen',I.filter(x=>['fill','recall','explain'].includes(x.t)).length+' Aufgaben: Lücken, aus dem Kopf, erklären'],['rep','🔁 Wiederholen',repInfo()]].concat(Object.keys(TOP).map(k=>{const n=I.filter(x=>x.k===k&&!['fill','recall','explain'].includes(x.t)).length,s=ST[k]||{r:0,f:0},t=s.r+s.f;return[k,TOP[k].n,`${n} Aufgaben`+(t?` · <b>${Math.round(s.r/t*100)}% richtig</b>`:'')]}));
+function drawQTiles(){const it=[['all','Alles gemischt','15 Aufgaben aus allen Themen'],['fill','✍️ Selber ausfüllen',I.filter(x=>['fill','recall','explain'].includes(x.t)).length+' Aufgaben: Lücken, aus dem Kopf, erklären'],['rep','🔁 Wiederholen',repInfo()]].concat(M?[['ksys','📍 Koordinatensystem',I.filter(x=>x.t==='ks'||x.fx).length+' Aufgaben: Punkte eintragen, ablesen, Schaubilder']]:[]).concat(Object.keys(TOP).map(k=>{const n=I.filter(x=>x.k===k&&!['fill','recall','explain'].includes(x.t)).length,s=ST[k]||{r:0,f:0},t=s.r+s.f;return[k,TOP[k].n,`${n} Aufgaben`+(t?` · <b>${Math.round(s.r/t*100)}% richtig</b>`:'')]}));
  $('#qtiles').innerHTML=it.map(([k,n,d])=>`<button class="tile" data-k="${k}" style="--tc:${QC[k]||'#0f766e'}"><span class="tn">${QI[k]||'✍'}</span><span class="tt"><b>${esc(n)}</b><small>${d}</small></span><span class="tgo">›</span></button>`).join('');
  $('#qtiles').querySelectorAll('.tile').forEach(t=>t.onclick=()=>setFilter(t.dataset.k))}
 $('#qback').onclick=qHome;
 document.querySelectorAll('nav [data-t="quiz"]').forEach(b=>b.addEventListener('click',qHome));
 qchips.forEach(c=>c.onclick=()=>setFilter(c.dataset.k));
-function qStart(){const SELF=['fill','recall','explain'];let pool=filter==='fill'?I.filter(x=>SELF.includes(x.t)):filter==='rep'?repPool():I.filter(x=>!SELF.includes(x.t)&&(filter==='all'||x.k===filter));if(filter==='all')pool=shuffle(pool).slice(0,15);order=shuffle(pool).map(x=>({...x,src:x}));qi=0;qr=0;qt=0;qstreak=0;$('#qst').textContent='Serie: 0';$('#qs').textContent='0 / 0 richtig';qShow()}
+function qStart(){const SELF=['fill','recall','explain'];let pool=filter==='ksys'?I.filter(x=>x.t==='ks'||x.fx):filter==='fill'?I.filter(x=>SELF.includes(x.t)):filter==='rep'?repPool():I.filter(x=>!SELF.includes(x.t)&&(filter==='all'||x.k===filter));if(filter==='all')pool=shuffle(pool).slice(0,15);order=shuffle(pool).map(x=>({...x,src:x}));qi=0;qr=0;qt=0;qstreak=0;$('#qst').textContent='Serie: 0';$('#qs').textContent='0 / 0 richtig';qShow()}
 function extras(item){const SF=t=>['fill','recall','explain'].includes(t);const same=shuffle(I.filter(x=>x.k===item.k&&x!==item.src&&SF(item.t)===SF(x.t)));const pick=[];for(const x of same.filter(x=>x.t!==item.t).concat(same)){if(pick.length>=2)break;if(!pick.includes(x))pick.push(x)}return pick.map(x=>({...x,extra:true,src:x}))}
 function done(ok,msg){if(answered)return;answered=true;snd(ok);qt++;if(ok)qr++;qstreak=ok?qstreak+1:0;$('#qst').textContent='Serie: '+qstreak;$('#qnext').classList.add('on');setTimeout(()=>$('#qnext').scrollIntoView({block:'nearest',behavior:'smooth'}),50);rec(cur.k,ok,cur);try{repMark(cur.src||cur,ok||filter==='rep'&&ok)}catch(e){}$('#qs').textContent=`${qr} / ${qt} richtig`;
  const fb=feedback($('#qbox'),ok,msg);
@@ -1857,7 +2298,7 @@ gStart(0);gHome();
 let T=null;
 const note=p=>p>=.92?[1,'sehr gut','#2f855a']:p>=.81?[2,'gut','#38a169']:p>=.67?[3,'befriedigend','#b7791f']:p>=.5?[4,'ausreichend','#c05621']:p>=.3?[5,'mangelhaft','#c53030']:[6,'ungenügend','#9b2c2c'];
 function hist(){let h=[];try{h=JSON.parse(localStorage.getItem(SK+'hist')||'[]')}catch(e){}$('#thist').innerHTML=h.length?'<b>Deine letzten Ergebnisse</b>'+h.slice(-5).reverse().map(x=>`<div><span>${esc(x.d)}</span><span>${x.r} / ${x.n} · Note ${x.no}</span></div>`).join(''):''}
-function tStart(){const ks=Object.keys(TOP);let pool=[];ks.forEach(k=>pool.push(...shuffle(I.filter(x=>x.k===k&&['mc','tf','say'].includes(x.t))).slice(0,W?3:2)));pool=shuffle(pool).slice(0,15);
+function tStart(){const ks=Object.keys(TOP);let pool=[];ks.forEach(k=>pool.push(...shuffle(I.filter(x=>x.k===k&&!x.fx&&['mc','tf','say'].includes(x.t))).slice(0,W?3:2)));pool=shuffle(pool).slice(0,15);
  T={items:pool.map(x=>({...x,opts:x.t==='tf'?['Richtig','Falsch']:shuffle(x.o),ans:null})),i:0};$('#tstart').style.display='none';$('#tres').innerHTML='';$('#trun').style.display='';tShow()}
 function right(it){return it.t==='tf'?(it.a?'Richtig':'Falsch'):it.o[0]}
 function tShow(){const it=T.items[T.i],n=T.items.length;$('#tpos').textContent=`Frage ${T.i+1} von ${n}`;$('#ttop').textContent=TOP[it.k].n;$('#tbar').style.width=(T.i/n*100)+'%';
@@ -1876,7 +2317,7 @@ $('#tgo').onclick=tStart;hist();
 
 /* ---------- Schnell ---------- */
 let sr=0,stt=0,sstr=0,slast=null;
-const SP=I.filter(x=>['mc','tf','say'].includes(x.t));
+const SP=I.filter(x=>!x.fx&&['mc','tf','say'].includes(x.t));
 function sShow(){let it;do{it=SP[Math.floor(Math.random()*SP.length)]}while(it===slast&&SP.length>1);slast=it;$('#snext').classList.remove('on');$('#sfb').className='fb';
  const q=$('#sq');if(it.t==='say')q.innerHTML=`<span class="small" style="display:block;font-weight:400">${esc(it.sit)}</span><span class="kunde">Kunde: ${esc(it.q)}</span>`;else q.textContent=it.q;
  const b=$('#sb');b.innerHTML='';b.className=it.t==='tf'?'tf':'opts';const opts=it.t==='tf'?['Richtig','Falsch']:shuffle(it.o),r=right(it);let fin=false;
@@ -1893,7 +2334,7 @@ const ids=Object.keys(secs);
 const bot=document.createElement('div');bot.className='rnav';bot.id='rnavBot';
 bot.innerHTML='<button class="btn ghost" data-home>← Alle Themen</button><button class="btn" id="rnext">Nächstes Thema →</button>';
 const row=R.querySelector(':scope>.row');(row?row:R.lastChild).before(bot);
-const TK=window.MATHE?{r1:['m1','Mathe']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
+const TK=window.MATHE?{r1:['sw','Funktionen und Schreibweise'],r2:['dw','Definitions- und Wertemenge'],r3:['koo','Koordinatensystem'],r4:['pot','Potenzfunktionen'],r5:['poly','Polynomfunktionen'],r6:['sym','Symmetrie'],r7:['basis','Terme und Gleichungen']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
 const GB=R.querySelector(':scope>.row [data-go="quiz"]');
 function setTrain(id){if(!GB)return;const t=TK[id];GB.textContent=t?'Übungen zu '+t[1]+' →':'Weiter zum Training →';GB.dataset.k=t?t[0]:'all'}
 if(GB)GB.addEventListener('click',()=>{const k=GB.dataset.k||'all';const c=document.querySelector('#qtopics .chip[data-k="'+k+'"]');if(c){c.click();const q=c.parentElement;q.scrollLeft=c.offsetLeft-q.offsetLeft-12}window.scrollTo({top:0,behavior:'instant'})});
@@ -1934,7 +2375,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='31',busy=false;
+(function(){var V='32',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
