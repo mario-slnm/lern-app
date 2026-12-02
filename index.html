@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="30">
+<meta name="app-version" content="31">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -781,13 +781,19 @@ body.s-mathe .msoon h2,body.s-mathe .msoon2 h2{color:var(--cu)!important}
 .eseg.mark{border-color:#e0a100;background:color-mix(in srgb,#e0a100 25%,transparent)}
 .eseg.found{border-color:var(--ok);background:var(--okS);text-decoration:line-through}.eseg.miss{border-color:var(--no);background:var(--noS);text-decoration:line-through}.eseg.wrongm{border-color:var(--no);background:var(--noS)}
 .efix{font-weight:700;color:var(--ok)}
+/* Nur noch Mathe: Fachwechsel und Lernplan ausblenden */
+.subj i,body.s-mathe .subj i,body.s-mathe:not(.s-wiso) .subj i{display:none!important}
+.subj{pointer-events:none}
+.sr:has(#sfach){display:none}
+nav.tabbar button[data-t=lernplan]{display:none!important}
+nav.tabbar,html.ios nav.tabbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=({wiso:'WiSo',mathe:'Mathe'}[o.s]||'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
 if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,30)})}catch(e){}})();</script>
-<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="aorg"><b>AOrg</b><small>Abläufe im Betrieb</small><em>✓</em></button><button type="button" data-s="wiso"><b>WiSo</b><small>Wirtschaft und Soziales</small><em>✓</em></button><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button></div>
+<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button></div>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><div class="setp" id="setp" hidden><h4>⚙️ Einstellungen<button type="button" id="setx" aria-label="Schließen">✕</button></h4>
-<div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="aorg">AOrg</button><button type="button" data-v="wiso">WiSo</button><button type="button" data-v="mathe">Mathe</button></div></div>
+<div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="mathe">Mathe</button></div></div>
 <div class="sr"><span>Aussehen</span><div class="seg" id="sthem"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Hell</button><button type="button" data-v="dark">Dunkel</button></div></div>
 <div class="sr"><span>Schriftgröße</span><div class="seg" id="sfont"><button type="button" data-d="-1" aria-label="Schrift kleiner">A−</button><button type="button" data-d="0" id="sfval" aria-label="Normale Größe">100 %</button><button type="button" data-d="1" aria-label="Schrift größer">A+</button></div></div>
 <div class="sr"><span>Ton bei richtig/falsch</span><button type="button" class="sw" id="ssnd" aria-label="Ton an oder aus"></button></div>
@@ -1115,7 +1121,7 @@ window.__L=[];[window,document].forEach(function(t){var o=t.addEventListener.bin
 window.__reinit=function(){if(!window.__RUN)throw new Error('no run');window.__L.forEach(function(l){l[0].removeEventListener(l[1],l[2],l[3])});window.__L.length=0;var H=document.documentElement;H.classList.remove('homefix','rovopen','pfix');H.style.removeProperty('--th');var B=document.body;B.className='';B.dataset.tab='start';B.innerHTML=window.__PRISTINE;window.scrollTo(0,0);window.__RUN.forEach(function(code){var e=document.createElement('script');e.textContent=code;B.appendChild(e)})}})();</script>
 <script>
 {
-const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';if(!v&&/mathe/.test(location.hash))v='mathe';return v==='wiso'?'wiso':v==='mathe'?'mathe':'aorg'})();
+const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';if(!v&&/mathe/.test(location.hash))v='mathe';return 'mathe'})();
 const W=SUB==='wiso',M=SUB==='mathe';window.WISO=W;window.MATHE=M;
 if(W){document.body.classList.add('s-wiso');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('wregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('wspick').innerHTML;
  document.getElementById('gintro').innerHTML='Fälle aus deinen Blättern: Sam, Kim und die Prüf-Tabelle. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
@@ -1703,7 +1709,7 @@ const PLAN=[
 const pad=n=>String(n).padStart(2,'0');const td=new Date(),TODAY=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const getJ=(k,d)=>{try{return JSON.parse(LS.get(k,'')||'null')||d}catch(e){return d}};
-let TESTDAY=LS.get('aorg_testday','2026-12-02');
+let TESTDAY=LS.get('mathe_testday','2026-12-04');
 function planGo(a){const [_,k,v,sj]=a;
  if(sj&&sj!==SUB){LS.set('aorg_after',JSON.stringify(a));goSubj(sj);return}
  if(k==='r'){show('regeln');const t=document.querySelector(`#regeln .tile[data-r="${v}"]`);if(t)t.click()}
@@ -1750,7 +1756,7 @@ function goSubj(x,back){LS.set('aorg_subj',x);LS.set('aorg_tab','start');try{his
 let LASTP=null;addEventListener('pointerdown',e=>{LASTP=[e.clientX,e.clientY]},true);
 /* Wischen auf der Kopfzeile wechselt das Fach */
 (function(){const h=document.querySelector('header');let x0=null,y0=0;h.addEventListener('touchstart',e=>{if(e.target.closest('.setp,.subjmenu'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
- h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const L=['aorg','wiso','mathe'],i=L.indexOf(SUB);if(dx<0&&i<L.length-1)goSubj(L[i+1],false);else if(dx>0&&i>0)goSubj(L[i-1],true)}},{passive:true})})();
+ h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const L=['mathe'],i=L.indexOf(SUB);if(dx<0&&i<L.length-1)goSubj(L[i+1],false);else if(dx>0&&i>0)goSubj(L[i-1],true)}},{passive:true})})();
 function setSubj(x,go){if(x!==SUB){goSubj(x);return}$('#subjt').textContent=SUBJ[x][0];$('#subjp').textContent=SUBJ[x][1]+' · '+countdown();document.body.classList.toggle('s-wiso',x==='wiso');document.body.classList.toggle('s-mathe',x==='mathe');
  sm.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===x));document.querySelectorAll('#sfach button').forEach(b=>b.classList.toggle('on',b.dataset.v===x));if(go!==false)show('start')}
 function menu(o){sm.hidden=!o;sb.setAttribute('aria-expanded',o);if(o)setp(false)}
@@ -1780,7 +1786,7 @@ applyFont(LS.get('aorg_font','1'));
 let SND=LS.get('aorg_snd','1')==='1';const sw=$('#ssnd');sw.classList.toggle('on',SND);
 sw.onclick=()=>{SND=!SND;LS.set('aorg_snd',SND?'1':'0');sw.classList.toggle('on',SND);if(SND)snd(true)};
 let AC=null;function snd(ok){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.18,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.16);o.connect(g).connect(AC.destination);o.start(t+i*.11);o.stop(t+i*.11+.18)})}catch(e){}}
-const sd=$('#sdate');sd.value=TESTDAY;sd.onchange=()=>{if(!sd.value)return;TESTDAY=sd.value;LS.set('aorg_testday',TESTDAY);setSubj(SUB,false);$('#smsg').textContent='Testtag gespeichert.'};
+const sd=$('#sdate');sd.value=TESTDAY;sd.onchange=()=>{if(!sd.value)return;TESTDAY=sd.value;LS.set('mathe_testday',TESTDAY);setSubj(SUB,false);$('#smsg').textContent='Testtag gespeichert.'};
 let sureB=null;function sure(b){document.querySelectorAll('.setp .act.dz').forEach(x=>{x.classList.remove('sure');x.firstChild.textContent=x.dataset.t||x.firstChild.textContent});sureB=b;if(b){b.dataset.t=b.dataset.t||b.firstChild.textContent;b.classList.add('sure');b.firstChild.textContent='Wirklich? Nochmal tippen'}}
 ['#sstat','#shak'].forEach(id=>{const b=$(id);b.dataset.t=b.firstChild.textContent});
 $('#sstat').onclick=()=>{const b=$('#sstat');if(sureB!==b){sure(b);return}sure(null);ST={};DN={};LS.del(SK+'stats');LS.del(SK+'done');drawStats();drawQTiles();$('#smsg').textContent='Statistik für '+(M?'Mathe':W?'WiSo':'AOrg')+' gelöscht.'};
@@ -1928,7 +1934,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='30',busy=false;
+(function(){var V='31',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
