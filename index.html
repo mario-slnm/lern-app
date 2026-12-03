@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="32">
+<meta name="app-version" content="33">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -803,18 +803,22 @@ body.s-mathe .msoon h2,body.s-mathe .msoon2 h2{color:var(--cu)!important}
 .eseg.found{border-color:var(--ok);background:var(--okS);text-decoration:line-through}.eseg.miss{border-color:var(--no);background:var(--noS);text-decoration:line-through}.eseg.wrongm{border-color:var(--no);background:var(--noS)}
 .efix{font-weight:700;color:var(--ok)}
 /* Nur noch Mathe: Fachwechsel und Lernplan ausblenden */
-.subj i,body.s-mathe .subj i,body.s-mathe:not(.s-wiso) .subj i{display:none!important}
-.subj{pointer-events:none}
-.sr:has(#sfach){display:none}
 nav.tabbar button[data-t=lernplan]{display:none!important}
+body.s-etech{--cu:light-dark(#434190,#a3a8f0);--cuS:light-dark(#e6e8fb,#22244a)}
+body.s-etech .subj i{background:#4c51bf!important;color:#fff!important}
+.swp.etech{background:#4c51bf}
+.subjmenu button[data-s=etech] b{color:light-dark(#434190,#a3a8f0)}.subjmenu button[data-s=etech].on{background:light-dark(#e6e8fb,#22244a)}
+svg.ckt{width:100%;max-width:360px;display:block;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+svg.ckt path{fill:none;stroke:var(--ink);stroke-width:2}svg.ckt rect{fill:var(--cuS);stroke:var(--ink);stroke-width:2}
+svg.ckt text{font:600 13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
 nav.tabbar,html.ios nav.tabbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=({wiso:'WiSo',mathe:'Mathe'}[o.s]||'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
 if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,30)})}catch(e){}})();</script>
-<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button></div>
+<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button><button type="button" data-s="etech"><b>E-Technik</b><small>Elektrotechnik</small><em>✓</em></button></div>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><div class="setp" id="setp" hidden><h4>⚙️ Einstellungen<button type="button" id="setx" aria-label="Schließen">✕</button></h4>
-<div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="mathe">Mathe</button></div></div>
+<div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="mathe">Mathe</button><button type="button" data-v="etech">E-Technik</button></div></div>
 <div class="sr"><span>Aussehen</span><div class="seg" id="sthem"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Hell</button><button type="button" data-v="dark">Dunkel</button></div></div>
 <div class="sr"><span>Schriftgröße</span><div class="seg" id="sfont"><button type="button" data-d="-1" aria-label="Schrift kleiner">A−</button><button type="button" data-d="0" id="sfval" aria-label="Normale Größe">100 %</button><button type="button" data-d="1" aria-label="Schrift größer">A+</button></div></div>
 <div class="sr"><span>Ton bei richtig/falsch</span><button type="button" class="sw" id="ssnd" aria-label="Ton an oder aus"></button></div>
@@ -1091,6 +1095,122 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 <tr><th>Geld wert</th><td>Kosten (Bauteil + Dienstleistung) gegen Nutzen (Beratung, Gerät, Montage, Material, Gewährleistung)</td></tr>
 <tr><th>Fall 3</th><td>ehrlich, entschuldigen, Grund zeigen, realistische Zeit, Kosten offen sagen</td></tr></table></div>
 </section>
+<template id="eregeln"><div id="sabot"></div><div id="jump" class="home"><p class="hint">Wähle ein Thema aus:</p><div class="tiles">
+<button class="tile" data-r="r1" style="--tc:#c53030"><span class="tn">1</span><span class="tt"><b>Sicherheit und Erste Hilfe</b><small>5 Sicherheitsregeln, Unfall, Notruf</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r2" style="--tc:#2b6cb0"><span class="tn">2</span><span class="tt"><b>Werkzeug</b><small>Zangen, Abisolieren, VDE-Zeichen</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r3" style="--tc:#0987a0"><span class="tn">3</span><span class="tt"><b>Prüf- und Messgeräte</b><small>Phasenprüfer, Duspol, Multimeter</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r4" style="--tc:#4c51bf"><span class="tn">4</span><span class="tt"><b>Grundlagen und Ohmsches Gesetz</b><small>U, I, R, P und U = R · I</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r5" style="--tc:#2f855a"><span class="tn">5</span><span class="tt"><b>Reihenschaltung</b><small>Strom gleich, U und R addieren</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r6" style="--tc:#6b46c1"><span class="tn">6</span><span class="tt"><b>Parallelschaltung</b><small>Spannung gleich, Kehrwerte addieren</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r7" style="--tc:#c05621"><span class="tn">7</span><span class="tt"><b>Gemischte Schaltungen</b><small>Zerlegen und zusammenfassen</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r8" style="--tc:#b7791f"><span class="tn">8</span><span class="tt"><b>Leistung und Arbeit</b><small>P = U · I, W = P · t, kWh</small></span><span class="tgo">›</span></button>
+</div></div><div class="rnav" id="rnavTop"><button class="btn ghost" data-home>← Alle Themen</button></div>
+
+<h2 id="r1" class="rh">1. Sicherheit und Erste Hilfe</h2>
+<div class="mb"><h2><i>1</i><span>Die Grundregel</span></h2>
+<div class="box r"><b>Nach DIN VDE 0105 ist es verboten, an unter Spannung stehenden Teilen zu arbeiten.</b> Außerdem gelten die Unfallverhütungsvorschriften.</div>
+<h2><i>2</i><span>Die 5 Sicherheitsregeln</span></h2>
+<table class="qs"><tr><th>1.</th><td><b>Freischalten</b>: alle Teile, an denen gearbeitet wird, abschalten</td></tr><tr><th>2.</th><td><b>Gegen Wiedereinschalten sichern</b>: Schaltgerät mit Schloss sichern, Schild dran</td></tr><tr><th>3.</th><td><b>Spannungsfreiheit feststellen</b>: mit dem zweipoligen Spannungsprüfer</td></tr><tr><th>4.</th><td><b>Erden und kurzschließen</b>: zuerst erden, dann mit den aktiven Teilen verbinden</td></tr><tr><th>5.</th><td><b>Benachbarte, unter Spannung stehende Teile abdecken oder abschranken</b>: Abdeckungen, Absperrtafeln, Seile, Warntafeln</td></tr></table>
+<div class="box g" style="margin-top:10px">Eselsbrücke: <b>F</b>rei · <b>S</b>ichern · <b>P</b>rüfen · <b>E</b>rden · <b>A</b>bdecken</div>
+<h2><i>3</i><span>Gefährliche Spannungen</span></h2>
+<div class="two"><div class="box o"><h3>Wechselspannung (AC, ~)</h3>gefährlich über <b>50 V</b></div><div class="box b"><h3>Gleichspannung (DC, ═)</h3>gefährlich über <b>120 V</b></div></div>
+<div class="box b" style="margin-top:10px"><b>Niederspannung</b>: bis 1000 V AC (1500 V DC), z. B. Haus mit 230 V, durch Stecker ziehen oder Sicherung abschaltbar.<br><b>Hochspannung</b>: über 1000 V, mit Schild gekennzeichnet.</div>
+<h2><i>4</i><span>Wirkung des Stroms auf den Menschen</span></h2>
+<div class="two"><div class="box o"><h3>physikalisch</h3>Verbrennungen · Strommarken · Verkochungen · Blendungen · Flüssigkeitsverlust</div><div class="box r"><h3>physiologisch</h3>Muskelverkrampfung · Zuckungen · Herzrhythmusstörung · Herzkammerflimmern · Blutdrucksteigerung</div></div>
+<div class="box g" style="margin-top:10px">Körperstrom bei Erdschluss: R<sub>K</sub> = 1000 Ω, U = 230 V → I = 230 V / 1000 Ω = <b>0,23 A = 230 mA</b>. Lebensgefährlich!</div>
+<h2><i>5</i><span>Erste Hilfe und Notruf</span></h2>
+<div class="box b"><b>Erste Hilfe</b> = Hilfe vor Ort, bis Rettungsdienst oder Arzt eintreffen.</div>
+<ol class="steps"><li><b>Eigenschutz!</b> Strom unterbrechen: Not-Aus, Sicherung, Stecker</li><li>Geht das nicht (Niederspannung): auf isolierende Unterlage stellen, Person mit <b>nichtleitendem Gegenstand</b> (trockenes Holz) wegziehen</li><li><b>Notruf 112</b>: Wo? Was ist passiert? Wie viele Verletzte? Welche Verletzungen? Warten auf Rückfragen!</li><li>Erste Hilfe leisten, bis der Rettungsdienst da ist</li></ol>
+</div>
+
+<h2 id="r2" class="rh">2. Werkzeug</h2>
+<div class="mb"><h2><i>1</i><span>Die Werkzeuge</span></h2>
+<table class="qs"><tr><th>Seitenschneider</th><td>schneidet Drähte und einzelne Adern</td></tr><tr><th>Flachrundzange (Telefonzange)</th><td>präzise und gefühlvoll greifen und halten</td></tr><tr><th>Wasserpumpenzange</th><td>Rohre und eckige Profile greifen, verstellbares Gelenk</td></tr><tr><th>Schraubendreher</th><td>Schrauben ein- und ausdrehen</td></tr><tr><th>Crimpzange (selbsteinstellend)</th><td>Aderendhülsen auf die Ader pressen</td></tr><tr><th>Abisolierzange</th><td>Isolierung der einzelnen Ader entfernen</td></tr><tr><th>Entmantler</th><td>äußeren Mantel des Kabels entfernen</td></tr></table>
+<div class="box g" style="margin-top:10px">Reihenfolge beim Anschließen: <b>entmanteln → abisolieren → Aderendhülse → crimpen</b></div>
+<h2><i>2</i><span>Das VDE-Zeichen</span></h2>
+<div class="box r"><b>VDE</b> = Verband der Elektrotechnik. Geprüfte, isolierte Werkzeuge sind zugelassen bis <b>1000 V AC</b> (Wechselspannung) und <b>1500 V DC</b> (Gleichspannung). Wichtig für deine Sicherheit!</div>
+</div>
+
+<h2 id="r3" class="rh">3. Prüf- und Messgeräte</h2>
+<div class="mb"><h2><i>1</i><span>Die vier Geräte</span></h2>
+<table class="qs"><tr><th></th><td><b>Funktion</b></td><td><b>zugelassen?</b></td><td><b>Vorteil / Nachteil</b></td></tr>
+<tr><th>Phasenprüfer</th><td>zeigt die Phase (Glimmlampe)</td><td>nein</td><td>+ handlich<br>− einpolig, Strom durch den Körper</td></tr>
+<tr><th>Berührungsloser Prüfer</th><td>erkennt elektrische Felder</td><td>nein</td><td>+ ohne Kontakt<br>− braucht eigene Batterie</td></tr>
+<tr><th>Zweipoliger Spannungsprüfer (Duspol)</th><td>Spannung feststellen</td><td><b>ja</b></td><td>+ zeigt, wie hoch die Spannung ist<br>− braucht Batterie</td></tr>
+<tr><th>Multimeter</th><td>misst Spannung, Strom, Widerstand</td><td>nein</td><td>+ viele Messgrößen<br>− Sicherung kann auslösen</td></tr></table>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Für die Spannungsfreiheit (Regel 3) ist <b>nur der zweipolige Spannungsprüfer</b> zugelassen.</div>
+<h2><i>2</i><span>Richtig messen</span></h2>
+<div class="two"><div class="box b"><h3>Spannung U</h3>Messgerät <b>parallel</b> zum Verbraucher</div><div class="box o"><h3>Strom I</h3>Messgerät <b>in Reihe</b>, Stromkreis auftrennen</div></div>
+<div class="box g" style="margin-top:10px"><b>AC</b> = Wechselspannung (~) · <b>DC</b> = Gleichspannung (═)</div>
+</div>
+
+<h2 id="r4" class="rh">4. Grundlagen und Ohmsches Gesetz</h2>
+<div class="mb"><h2><i>1</i><span>Die Größen</span></h2>
+<table class="qs"><tr><th>Spannung</th><td><b>U</b> in Volt (V): „Elektronendruck“ zwischen zwei Punkten</td></tr><tr><th>Stromstärke</th><td><b>I</b> in Ampere (A): wie viele Elektronen pro Zeit durch die Leitung fließen</td></tr><tr><th>Widerstand</th><td><b>R</b> in Ohm (Ω): wie stark der Strom gehemmt wird</td></tr><tr><th>Leistung</th><td><b>P</b> in Watt (W)</td></tr></table>
+<div class="box o" style="margin-top:10px"><b>Wasser-Vergleich:</b> Generator = Pumpe · Spannung = Wasserdruck · Strom = Wassermenge pro Zeit · Widerstand = enges Rohr</div>
+<h2><i>2</i><span>Das Ohmsche Gesetz</span></h2>
+<div class="box b" style="text-align:center;font-size:20px"><b>U = R · I</b> &nbsp;·&nbsp; <b>I = U / R</b> &nbsp;·&nbsp; <b>R = U / I</b></div>
+<div class="box g" style="margin-top:10px">Glühlampe 1200 Ω an 230 V: I = 230 / 1200 ≈ <b>0,19 A</b><br>Bügeleisen 48 Ω an 230 V: I ≈ <b>4,79 A</b><br>250 Ω mit 0,4 A: U = 250 · 0,4 = <b>100 V</b><br>Lötkolben 230 V, 0,36 A: R = 230 / 0,36 ≈ <b>639 Ω</b><br>Kurzschluss 12 V, 0,06 Ω: I = <b>200 A</b></div>
+<h2><i>3</i><span>Widerstandskennlinie</span></h2>
+<div class="kfig" data-r="0,6,0,6" data-ax="U,I" data-fx="x|x/4" data-leg="<b style='color:#c05621'>kleiner R</b> steil · <b style='color:#2b6cb0'>großer R</b> flach"></div>
+<div class="box b">Die Kennlinie eines festen Widerstands ist eine <b>Gerade durch den Ursprung</b>, weil U und I proportional sind (R bleibt gleich). Kleine „Ausrutscher“ kommen von Messungenauigkeit, Ablesefehlern, Toleranzen und Erwärmung.</div>
+<h2><i>4</i><span>Im Haus</span></h2>
+<div class="box o">Vom Kraftwerk kommt <b>Wechselspannung</b>. An der Steckdose liegen <b>230 V</b>. Die Geräte sind <b>parallel</b> geschaltet: Jedes bekommt 230 V, und fällt eins aus, laufen die anderen weiter.</div>
+</div>
+
+<h2 id="r5" class="rh">5. Reihenschaltung</h2>
+<div class="mb"><h2><i>1</i><span>Die drei Regeln</span></h2>
+<div class="kfig ckt"><svg viewBox="0 0 320 120" class="ckt"><path d="M30 30H60M100 30H130M170 30H200M240 30H290V100H30V30"/><rect x="60" y="20" width="40" height="20"/><rect x="130" y="20" width="40" height="20"/><rect x="200" y="20" width="40" height="20"/><text x="80" y="15">R1</text><text x="150" y="15">R2</text><text x="220" y="15">R3</text><text x="80" y="58">U1</text><text x="150" y="58">U2</text><text x="220" y="58">U3</text><text x="160" y="115">Uges</text><text x="270" y="22">I →</text></svg></div>
+<table class="qs"><tr><th>Strom</th><td><b>Iges = I1 = I2 = I3</b> (nur ein Weg, überall gleich)</td></tr><tr><th>Spannung</th><td><b>Uges = U1 + U2 + U3</b></td></tr><tr><th>Widerstand</th><td><b>Rges = R1 + R2 + R3</b></td></tr></table>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Am größten Widerstand liegt die größte Spannung. Fällt ein Teil aus, ist alles aus.</div>
+<h2><i>2</i><span>Übung aus dem Heft</span></h2>
+<div class="box g">R1 = 10 Ω, R2 = 20 Ω, R3 = 70 Ω, Uges = 10 V<br>Rges = 10 + 20 + 70 = <b>100 Ω</b><br>Iges = Uges / Rges = 10 V / 100 Ω = <b>0,1 A</b><br>U1 = R1 · I = <b>1 V</b> · U2 = <b>2 V</b> · U3 = <b>7 V</b> → Probe: 1 + 2 + 7 = 10 V ✓</div>
+<h2><i>3</i><span>Aufgabenblatt</span></h2>
+<div class="box o">1. U = 170 V, U1 = 80 V, R2 = 100 Ω → U2 = 90 V, I = 0,9 A, R1 ≈ 88,9 Ω, Rges ≈ 188,9 Ω<br>2. R = 50 / 150 / 200 Ω, U2 = 75 V → I = 0,5 A, U1 = 25 V, U3 = 100 V, U = 200 V, Rges = 400 Ω<br>3. U = 380 V, I = 0,5 A, U1 = 10 V, R3 = 380 Ω → U3 = 190 V, U2 = 180 V, R1 = 20 Ω, R2 = 360 Ω</div>
+</div>
+
+<h2 id="r6" class="rh">6. Parallelschaltung</h2>
+<div class="mb"><h2><i>1</i><span>Die drei Regeln</span></h2>
+<div class="kfig ckt"><svg viewBox="0 0 320 130" class="ckt"><path d="M30 20H270M30 110H270M30 20V110M90 20V45M90 85V110M180 20V45M180 85V110M270 20V45M270 85V110"/><rect x="80" y="45" width="20" height="40"/><rect x="170" y="45" width="20" height="40"/><rect x="260" y="45" width="20" height="40"/><text x="115" y="70">R1</text><text x="205" y="70">R2</text><text x="300" y="70">R3</text><text x="14" y="70">U</text><text x="60" y="14">Iges →</text></svg></div>
+<table class="qs"><tr><th>Spannung</th><td><b>Uges = U1 = U2 = U3</b> (jeder an der vollen Spannung)</td></tr><tr><th>Strom</th><td><b>Iges = I1 + I2 + I3</b></td></tr><tr><th>Widerstand</th><td><b>1/Rges = 1/R1 + 1/R2 + 1/R3</b></td></tr></table>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Der Gesamtwiderstand ist <b>immer kleiner als der kleinste</b> Einzelwiderstand. Zwei gleiche: Rges = R / 2. Am Ende den <b>Kehrwert</b> nicht vergessen!</div>
+<h2><i>2</i><span>Übung aus dem Heft</span></h2>
+<div class="box g">R1 = 1 Ω, R2 = 2 Ω, R3 = 3 Ω, U = 10 V<br>I1 = 10 / 1 = <b>10 A</b> · I2 = 10 / 2 = <b>5 A</b> · I3 = 10 / 3 ≈ <b>3,33 A</b> → Iges ≈ <b>18,3 A</b><br>1/Rges = 1/1 + 1/2 + 1/3 ≈ 1,83 → Rges ≈ <b>0,55 Ω</b></div>
+<h2><i>3</i><span>Aufgabenblatt</span></h2>
+<div class="box o">1. 9 Ω, 15 Ω, 6 Ω → 1/Rges ≈ 0,344 → Rges ≈ <b>2,9 Ω</b> · 10, 20, 30, 40 kΩ → Rges ≈ <b>4,8 kΩ</b><br>2. U = 220 V, I = 5 A, R1 = 120 Ω → I1 ≈ 1,83 A, I2 ≈ 3,17 A, R2 ≈ 69,4 Ω, Rges = 44 Ω</div>
+</div>
+
+<h2 id="r7" class="rh">7. Gemischte Schaltungen</h2>
+<div class="mb"><h2><i>1</i><span>So gehst du vor</span></h2>
+<ol class="steps"><li>Schaltung sauber umzeichnen: alle Widerstände waagrecht oder senkrecht</li><li>Einen Teil suchen, der eindeutig in Reihe oder parallel ist</li><li>Durch einen Ersatzwiderstand ersetzen (z. B. R23)</li><li>Neu zeichnen und wiederholen, bis nur Rges übrig ist</li></ol>
+<h2><i>2</i><span>Beispiele (alle R = 1 Ω)</span></h2>
+<table class="qs"><tr><th>R1 + R2</th><td>1 + 1 = <b>2 Ω</b></td></tr><tr><th>R1 ∥ R2</th><td>1 / (1 + 1) = <b>0,5 Ω</b></td></tr><tr><th>R1 + (R2 ∥ R3)</th><td>1 + 0,5 = <b>1,5 Ω</b></td></tr><tr><th>(R1 + R2) ∥ R3</th><td>1 / (1/2 + 1/1) ≈ <b>0,67 Ω</b></td></tr><tr><th>R1 ∥ R2 ∥ R3</th><td>1 / 3 ≈ <b>0,33 Ω</b></td></tr><tr><th>(R1 ∥ R2) + (R3 ∥ R4)</th><td>0,5 + 0,5 = <b>1 Ω</b></td></tr></table>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Batterie-Symbol: langer Strich = Plus, kurzer Strich = Minus. „Immer von Plus“.</div>
+</div>
+
+<h2 id="r8" class="rh">8. Leistung und Arbeit</h2>
+<div class="mb"><h2><i>1</i><span>Leistung</span></h2>
+<div class="box b" style="text-align:center;font-size:20px"><b>P = U · I</b> in Watt (W)</div>
+<div class="box o" style="margin-top:10px">Wasser-Vergleich: Druck (Spannung) mal Volumenstrom (Strom) = Leistung.<br>5 V · 3 A = <b>15 W</b> · 6 V · 0,4 A = <b>2,4 W</b> · 9 V · 2 A = <b>18 W</b></div>
+<h2><i>2</i><span>Arbeit (Energie)</span></h2>
+<div class="box b" style="text-align:center;font-size:20px"><b>W = P · t</b> in Wh oder kWh (1 kWh = 1000 Wh)</div>
+<div class="box g" style="margin-top:10px">3,5 kW · 8 h = <b>28 kWh</b><br>1000 Wh / 60 W ≈ <b>16,7 h</b> · 1000 Wh / 11 W ≈ <b>90,9 h</b><br>1 l Heizöl ≈ 1 m³ Gas ≈ <b>10 kWh</b></div>
+<h2><i>3</i><span>Akku und Laden</span></h2>
+<div class="box o">Autobatterie: 12 V · 80 Ah = 960 Wh = <b>0,96 kWh</b><br>Steckdose: P = 230 V · 10 A = <b>2,3 kW</b><br>E-Golf mit 32 kWh: t = W / P = 32 kWh / 2,3 kW ≈ <b>14 h</b></div>
+<div class="row"><button class="btn" data-go="quiz">Weiter zum Training →</button></div>
+</div>
+</template>
+<template id="espick"><table class="qs">
+<tr><th>5 Regeln</th><td>Freischalten · gegen Wiedereinschalten sichern · Spannungsfreiheit feststellen (zweipolig) · erden, dann kurzschließen · abdecken/abschranken</td></tr>
+<tr><th>Gefahr</th><td>AC über 50 V · DC über 120 V · Unfall: Eigenschutz, Strom weg, 112</td></tr>
+<tr><th>Werkzeug</th><td>VDE-Zeichen: bis 1000 V AC / 1500 V DC · Entmantler = Mantel, Abisolierzange = Ader</td></tr>
+<tr><th>Messen</th><td>nur zweipoliger Prüfer zugelassen · U parallel, I in Reihe</td></tr>
+<tr><th>Ohm</th><td>U = R · I · I = U / R · R = U / I</td></tr>
+<tr><th>Reihe</th><td>I gleich · Uges = U1 + U2 + … · Rges = R1 + R2 + …</td></tr>
+<tr><th>Parallel</th><td>U gleich · Iges = I1 + I2 + … · 1/Rges = 1/R1 + 1/R2 + … · Rges &lt; kleinster R</td></tr>
+<tr><th>Leistung</th><td>P = U · I (W) · W = P · t (kWh) · t = W / P</td></tr>
+</table></template>
+
 <template id="mregeln"><div id="sabot"></div><div id="jump" class="home"><p class="hint">Wähle ein Thema aus:</p><div class="tiles">
 <button class="tile" data-r="r1" style="--tc:#2b6cb0"><span class="tn">1</span><span class="tt"><b>Funktionen und Schreibweise</b><small>Funktionsmaschine, f(x), Stelle, Funktionswert</small></span><span class="tgo">›</span></button>
 <button class="tile" data-r="r2" style="--tc:#0987a0"><span class="tn">2</span><span class="tt"><b>Definitions- und Wertemenge</b><small>Welche x rein, welche y raus?</small></span><span class="tgo">›</span></button>
@@ -1261,8 +1381,8 @@ window.__L=[];[window,document].forEach(function(t){var o=t.addEventListener.bin
 window.__reinit=function(){if(!window.__RUN)throw new Error('no run');window.__L.forEach(function(l){l[0].removeEventListener(l[1],l[2],l[3])});window.__L.length=0;var H=document.documentElement;H.classList.remove('homefix','rovopen','pfix');H.style.removeProperty('--th');var B=document.body;B.className='';B.dataset.tab='start';B.innerHTML=window.__PRISTINE;window.scrollTo(0,0);window.__RUN.forEach(function(code){var e=document.createElement('script');e.textContent=code;B.appendChild(e)})}})();</script>
 <script>
 {
-const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';if(!v&&/mathe/.test(location.hash))v='mathe';return 'mathe'})();
-const W=SUB==='wiso',M=SUB==='mathe';window.WISO=W;window.MATHE=M;
+const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';if(!v&&/mathe/.test(location.hash))v='mathe';if(/etech/.test(location.hash))v='etech';return v==='etech'?'etech':'mathe'})();
+const W=SUB==='wiso',M=SUB==='mathe',E=SUB==='etech';window.WISO=W;window.MATHE=M;window.ETECH=E;
 if(W){document.body.classList.add('s-wiso');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('wregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('wspick').innerHTML;
  document.getElementById('gintro').innerHTML='Fälle aus deinen Blättern: Sam, Kim und die Prüf-Tabelle. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
  document.getElementById('gtile').innerHTML='Fälle<small><br>Sam, Kim, Prüf-Tabelle</small>';
@@ -1272,7 +1392,12 @@ if(M){document.body.classList.add('s-mathe');const R=document.getElementById('re
  document.getElementById('gtile').innerHTML='Fälle<small><br>Schritt für Schritt</small>';
  document.getElementById('qintro').innerHTML='Gemischte Aufgaben: Auswahl, Richtig/Falsch, Zuordnen, Schaubilder und <b>Koordinatensystem zum Eintragen</b>. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';
  setTimeout(()=>{try{ksFigs(document)}catch(e){console.error(e)}},0);}
-const SK=M?'mathe_':W?'wiso_':'aorg_';
+if(E){document.body.classList.add('s-etech');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('eregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('espick').innerHTML;
+ document.getElementById('gintro').innerHTML='Situationen aus Werkstatt und Unterricht. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
+ document.getElementById('gtile').innerHTML='Fälle<small><br>Schritt für Schritt</small>';
+ document.getElementById('qintro').innerHTML='Gemischte Aufgaben: Auswahl, Richtig/Falsch, Zuordnen, Rechnen und Kennlinien. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';
+ setTimeout(()=>{try{ksFigs(document)}catch(e){console.error(e)}},0);}
+const SK=E?'etech_':M?'mathe_':W?'wiso_':'aorg_';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1918,7 +2043,223 @@ I_W.push(
 {k:'end',t:'tfr',q:'Eine Kündigung als Foto im Chat ist gültig.',a:false,r:['Es fehlt die eigenhändige Unterschrift auf Papier.','Fotos sind gültig, wenn sie scharf sind.','Im Chat gilt sie nach 2 Wochen.'],e:'Nur schriftlich mit Originalunterschrift.'},
 {k:'bet',t:'tfr',q:'Die Berufsschule stellt das Kammerzeugnis aus.',a:false,r:['Das Kammerzeugnis kommt von der Kammer. Die Schule gibt das Abschlusszeugnis.','Das macht der Betrieb.','Das macht die ÜBA.'],e:'Zwei Zeugnisse, zwei Stellen.'},
 {k:'doku',t:'tfr',q:'Der Bildungsplan legt fest, was in der Berufsschule gelernt wird.',a:true,r:['Bildungsplan = Themen der Berufsschule, Pflicht.','Er gilt nur für den Betrieb.','Ihn schreibt der Azubi selbst.'],e:'Bildungsplan = Schule.'});
-const TOP=M?TOP_M:W?TOP_W:TOP_A,I=M?I_M:W?I_W:I_A,WHY=M?WHY_M:W?WHY_W:WHY_A;
+const TOP_E={
+ sich:{n:'Sicherheit und Erste Hilfe',r:'r1',s:'Grundregel: Arbeiten unter Spannung sind verboten (DIN VDE 0105).\n5 Sicherheitsregeln: 1. Freischalten, 2. Gegen Wiedereinschalten sichern, 3. Spannungsfreiheit feststellen, 4. Erden und kurzschließen, 5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken.\nGefährlich: Gleichspannung über 120 V, Wechselspannung über 50 V.\nUnfall: Strom unterbrechen, auf Eigenschutz achten, Notruf 112.',f:'Die Reihenfolge der 5 Regeln vertauschen. Erst erden, dann kurzschließen.'},
+ werk:{n:'Werkzeug',r:'r2',s:'Seitenschneider: Drähte und Adern abschneiden. Flachrundzange (Telefonzange): präzise greifen. Wasserpumpenzange: Rohre greifen, verstellbares Gelenk. Schraubendreher. Crimpzange: Aderendhülsen aufpressen. Abisolierzange: Isolierung der Ader entfernen. Entmantler: Mantel des Kabels entfernen.\nVDE-Prüfzeichen (Verband der Elektrotechnik): geprüfte Werkzeuge bis 1000 V AC und 1500 V DC.',f:'Abisolierzange und Entmantler verwechseln: Entmantler = Kabelmantel, Abisolierzange = Isolierung der einzelnen Ader.'},
+ mess:{n:'Prüf- und Messgeräte',r:'r3',s:'Phasenprüfer: einpolig, Strom fließt durch den Körper, nicht zugelassen.\nBerührungsloser Prüfer: erkennt elektrische Felder, braucht Batterie, nicht zugelassen.\nZweipoliger Spannungsprüfer (Duspol): zugelassen zum Feststellen der Spannungsfreiheit, zeigt die Höhe der Spannung.\nMultimeter: misst Spannung, Strom und Widerstand, nicht zugelassen.\nSpannung parallel messen, Strom in Reihe messen.',f:'Mit dem Phasenprüfer die Spannungsfreiheit feststellen. Dafür ist nur der zweipolige Spannungsprüfer zugelassen.'},
+ grund:{n:'Grundlagen und Ohmsches Gesetz',r:'r4',s:'Spannung U in Volt (V): „Elektronendruck“ zwischen zwei Punkten.\nStrom I in Ampere (A): wie viele Elektronen pro Zeit fließen.\nWiderstand R in Ohm (Ω): wie stark der Strom gehemmt wird.\nLeistung P in Watt (W).\nOhmsches Gesetz: U = R · I, I = U / R, R = U / I.\nHaus: Wechselspannung, Steckdose 230 V, Parallelschaltung.',f:'Die Formel falsch umstellen. Merke das Dreieck: U oben, R und I unten.'},
+ reihe:{n:'Reihenschaltung',r:'r5',s:'Ein Weg für den Strom: Iges = I1 = I2 = I3 (überall gleich).\nUges = U1 + U2 + U3.\nRges = R1 + R2 + R3.\nAm größten Widerstand liegt die größte Spannung.',f:'Glauben, der Strom wird kleiner, wenn er durch mehrere Widerstände fließt. In Reihe ist er überall gleich.'},
+ para:{n:'Parallelschaltung',r:'r6',s:'Jeder Widerstand liegt an der gleichen Spannung: Uges = U1 = U2 = U3.\nIges = I1 + I2 + I3.\n1/Rges = 1/R1 + 1/R2 + 1/R3.\nDer Gesamtwiderstand ist immer kleiner als der kleinste Einzelwiderstand.\nZwei gleiche Widerstände: Rges = R / 2.',f:'Bei Parallel die Widerstände einfach addieren. Das gilt nur in Reihe.'},
+ gem:{n:'Gemischte Schaltungen',r:'r7',s:'Schaltung in Teile zerlegen. Erst innen die Reihen- oder Parallelteile zusammenfassen, dann Schritt für Schritt nach außen.\nAlle R = 1 Ω: R1 + (R2 ∥ R3) = 1,5 Ω. (R1 + R2) ∥ R3 ≈ 0,67 Ω. Drei parallel ≈ 0,33 Ω.',f:'Alles auf einmal rechnen wollen. Immer erst den inneren Teil zusammenfassen.'},
+ leist:{n:'Leistung und Arbeit',r:'r8',s:'Leistung P = U · I in Watt (W).\nArbeit (Energie) W = P · t in Wattstunden (Wh) oder Kilowattstunden (kWh). 1 kWh = 1000 Wh.\nAkku: 12 V · 80 Ah = 960 Wh = 0,96 kWh.\nLadezeit t = W / P.',f:'Leistung (W) und Arbeit (kWh) verwechseln. Die Arbeit hat immer die Zeit mit drin.'}
+};
+const WHY_E={sich:'Sicherheit geht vor: Arbeiten nur im spannungsfreien Zustand, mit den 5 Regeln in der richtigen Reihenfolge.',werk:'Jedes Werkzeug hat eine Aufgabe. VDE-geprüftes Werkzeug schützt dich bis 1000 V AC.',mess:'Nur der zweipolige Spannungsprüfer ist zugelassen, um die Spannungsfreiheit festzustellen.',grund:'U = R · I. Schreib erst auf, was gegeben ist, dann stell die Formel nach dem Gesuchten um.',reihe:'In Reihe: Strom gleich, Spannungen und Widerstände addieren.',para:'Parallel: Spannung gleich, Ströme addieren, Kehrwerte der Widerstände addieren.',gem:'Zerlege die Schaltung und fasse Schritt für Schritt zusammen.',leist:'P = U · I für die Leistung, W = P · t für die Arbeit.'};
+const I_E=[
+// ---- Sicherheit
+{k:'sich',t:'mc',q:'Was ist die Grundregel nach DIN VDE 0105?',o:['Arbeiten an unter Spannung stehenden Teilen sind verboten.','Unter Spannung darf man arbeiten, wenn man vorsichtig ist.','Man muss immer zu zweit arbeiten.','Unter 1000 V darf man unter Spannung arbeiten.'],e:'Grundsätzlich nie unter Spannung arbeiten.'},
+{k:'sich',t:'mc',q:'Was ist die 1. Sicherheitsregel?',o:['Freischalten','Erden und kurzschließen','Spannungsfreiheit feststellen','Abdecken'],e:'Zuerst werden alle Teile, an denen gearbeitet wird, freigeschaltet.'},
+{k:'sich',t:'mc',q:'Was ist die 3. Sicherheitsregel?',o:['Spannungsfreiheit feststellen','Freischalten','Gegen Wiedereinschalten sichern','Erden und kurzschließen'],e:'Mit dem zweipoligen Spannungsprüfer prüfen.'},
+{k:'sich',t:'mc',q:'Wie sichert man gegen Wiedereinschalten?',o:['Schaltgerät mit einem Schloss sichern und ein Schild anbringen','Den Kollegen fragen','Die Lampe herausdrehen','Mit dem Multimeter messen'],e:'Betätigungsmechanismus abschließen, Warnschild dran.'},
+{k:'sich',t:'mc',q:'Womit stellt man die Spannungsfreiheit fest?',o:['mit einem zweipoligen Spannungsprüfer','mit einem Phasenprüfer','mit dem Finger','mit einem Multimeter'],e:'Nur der zweipolige Spannungsprüfer ist dafür zugelassen.'},
+{k:'sich',t:'mc',q:'Bei Regel 4: Was kommt zuerst?',o:['Erst erden, dann kurzschließen','Erst kurzschließen, dann erden','Beides gleichzeitig','Nur kurzschließen'],e:'Zuerst erden, dann mit den aktiven Teilen kurzschließen.'},
+{k:'sich',t:'mc',q:'Ab welcher Wechselspannung wird es gefährlich?',o:['über 50 V','über 12 V','über 230 V','über 1000 V'],e:'Wechselspannung über 50 V, Gleichspannung über 120 V.'},
+{k:'sich',t:'mc',q:'Ab welcher Gleichspannung wird es gefährlich?',o:['über 120 V','über 50 V','über 12 V','über 1500 V'],e:'Gleichspannung über 120 V.'},
+{k:'sich',t:'mc',q:'Was macht man zuerst bei einem Stromunfall?',o:['Strom unterbrechen (Not-Aus, Sicherung, Stecker) und auf Eigenschutz achten','Die Person sofort anfassen und wegziehen','Erst ein Foto machen','Warten, bis es aufhört'],e:'Erst Strom weg, dann helfen. Nie selbst zum Opfer werden.'},
+{k:'sich',t:'mc',q:'Der Stromkreis lässt sich nicht unterbrechen (Niederspannung). Wie hilfst du?',o:['Auf einer isolierenden Unterlage stehen und die Person mit einem nichtleitenden Gegenstand, z. B. trockenem Holz, wegziehen','Die Person mit beiden Händen packen','Mit Wasser löschen','Mit einer Metallstange wegschieben'],e:'Isolieren und nichtleitende Gegenstände benutzen.'},
+{k:'sich',t:'mc',q:'Was versteht man unter Erster Hilfe?',o:['Hilfe vor Ort, bis der Rettungsdienst oder Arzt eintrifft','Die Behandlung im Krankenhaus','Nur den Notruf wählen','Das Aufräumen nach dem Unfall'],e:'Erste Hilfe überbrückt die Zeit bis zum Rettungsdienst.'},
+{k:'sich',t:'mc',q:'Welche Nummer hat der Notruf?',o:['112','110','118','911'],e:'112 = Rettungsdienst und Feuerwehr.'},
+{k:'sich',t:'mc',q:'Ein menschlicher Körper hat 1000 Ω. Welcher Strom fließt bei 230 V?',o:['0,23 A (230 mA)','2,3 A','23 A','0,023 A'],e:'I = U / R = 230 V / 1000 Ω = 0,23 A. Das ist lebensgefährlich.'},
+{k:'sich',t:'tf',q:'Niederspannung geht bis 1000 V Wechselspannung.',a:true,e:'Darüber ist Hochspannung. Hochspannungsanlagen sind mit einem Schild gekennzeichnet.'},
+{k:'sich',t:'tf',q:'Gleichstrom ist ab 50 V gefährlich.',a:false,e:'Gleichspannung ab 120 V, Wechselspannung ab 50 V.'},
+{k:'sich',t:'tf',q:'Muskelverkrampfung ist eine physiologische Wirkung des Stroms.',a:true,e:'Physiologisch = Wirkung auf Muskeln, Herz, Nerven.'},
+{k:'sich',t:'tf',q:'Verbrennungen sind eine physiologische Wirkung des Stroms.',a:false,e:'Verbrennungen sind physikalisch (Wärme).'},
+{k:'sich',t:'order',q:'Bring die 5 Sicherheitsregeln in die richtige Reihenfolge.',s:['Freischalten','Gegen Wiedereinschalten sichern','Spannungsfreiheit feststellen','Erden und kurzschließen','Benachbarte, unter Spannung stehende Teile abdecken oder abschranken'],e:'Freischalten, sichern, prüfen, erden, abdecken.'},
+{k:'sich',t:'match',q:'Ordne jeder Regel die Anwendung zu.',p:[['Freischalten','alle Teile, an denen gearbeitet wird, abschalten'],['Gegen Wiedereinschalten sichern','Schaltgerät mit Schloss sichern'],['Spannungsfreiheit feststellen','mit zweipoligem Spannungsprüfer prüfen'],['Erden und kurzschließen','erst erden, dann mit aktiven Teilen verbinden'],['Abdecken und abschranken','Absperrtafeln, Seile, Warntafeln']],e:'Jede Regel hat ihre feste Handlung.'},
+{k:'sich',t:'pyr',cols:1,ln:['physikalisch','physiologisch'],q:'Sortiere die Wirkungen des Stroms auf den Menschen.',lv:[['Verbrennungen','Strommarken','Verkochungen','Blendungen'],['Muskelverkrampfung','Zuckungen','Herzrhythmusstörung','Herzkammerflimmern','Blutdrucksteigerung']],e:'Physikalisch = Hitze und Licht. Physiologisch = Muskeln, Herz, Kreislauf.'},
+{k:'sich',t:'fill',q:'Nach DIN VDE ___ ist es verboten, an unter Spannung stehenden Teilen zu arbeiten.',a:[['0105']],e:'DIN VDE 0105.'},
+{k:'sich',t:'fill',q:'Regel 4: Erst ___, dann ___.',a:[['erden'],['kurzschließen','kurzschliessen']],e:'Erst erden, dann kurzschließen.'},
+{k:'sich',t:'recall',q:'Schreib die 5 Sicherheitsregeln aus dem Kopf auf.',l:[['Freischalten',['freischalt']],['Gegen Wiedereinschalten sichern',['wiedereinschalt','sichern']],['Spannungsfreiheit feststellen',['spannungsfrei']],['Erden und kurzschließen',['erden','kurzschl']],['Abdecken oder abschranken',['abdeck','abschrank']]],e:'Freischalten, sichern, prüfen, erden, abdecken.'},
+{k:'sich',t:'recall',q:'Welche Angaben machst du beim Notruf? Schreib sie auf.',l:[['Wo ist es passiert?',['wo']],['Was ist passiert?',['was']],['Wie viele Verletzte?',['wie viele','anzahl','verletzte']],['Welche Verletzungen?',['welche','verletzung']],['Warten auf Rückfragen',['warten','rueckfrage']]],e:'Die W-Fragen: Wo? Was? Wie viele? Welche Verletzungen? Warten!'},
+{k:'sich',t:'err',q:'Finde die Fehler und tippe sie an.',p:['Bevor ich am Verteiler arbeite, schalte ich ',['frei',0],', sichere gegen Wiedereinschalten und stelle die Spannungsfreiheit mit dem ',['Phasenprüfer',1,'zweipoligen Spannungsprüfer'],' fest. Dann ',['kurzschließen und erden',1,'erden und kurzschließen'],' und ',['benachbarte Teile abdecken',0],'.'],e:'Nur der zweipolige Spannungsprüfer ist zugelassen. Erst erden, dann kurzschließen.'},
+{k:'sich',t:'tfr',q:'Bei einem Stromunfall fasst man die Person sofort an und zieht sie weg.',a:false,r:['Erst Strom unterbrechen, sonst fließt der Strom auch durch den Helfer.','Man darf Verletzte nie bewegen.','Man muss erst den Chef fragen.'],e:'Eigenschutz geht vor.'},
+{k:'sich',t:'case',sit:'Dein Kollege will an einer Unterverteilung arbeiten. Er sagt: „Ich hab die Sicherung rausgemacht, das reicht.“',q:'Was sagst du?',o:['„Wir müssen noch gegen Wiedereinschalten sichern, die Spannungsfreiheit zweipolig prüfen, erden, kurzschließen und abdecken.“','„Passt, dann los.“','„Prüf kurz mit dem Phasenprüfer, dann reicht es.“','„Am besten arbeitet man schnell, dann passiert nichts.“'],e:'Freischalten ist nur die 1. von 5 Regeln.'},
+{k:'sich',t:'explain',q:'Erkläre, was du bei einem Unfall durch elektrischen Strom tust.',m:'Zuerst achte ich auf meinen eigenen Schutz. Ich unterbreche den Strom, zum Beispiel mit Not-Aus, Sicherung oder Stecker. Geht das nicht, stelle ich mich auf eine isolierende Unterlage und ziehe die Person mit einem nichtleitenden Gegenstand weg. Dann rufe ich 112 an (Wo? Was? Wie viele? Welche Verletzungen? Warten!) und leiste Erste Hilfe, bis der Rettungsdienst kommt.',e:'Eigenschutz, Strom weg, Notruf, Erste Hilfe.'},
+// ---- Werkzeug
+{k:'werk',t:'mc',q:'Womit schneidet man Drähte oder einzelne Adern ab?',o:['Seitenschneider','Wasserpumpenzange','Crimpzange','Entmantler'],e:'Der Seitenschneider schneidet.'},
+{k:'werk',t:'mc',q:'Welche Zange greift präzise und gefühlvoll und heißt auch Telefonzange?',o:['Flachrundzange','Wasserpumpenzange','Seitenschneider','Abisolierzange'],e:'Flachrundzange = Telefonzange.'},
+{k:'werk',t:'mc',q:'Welche Zange hat ein verstellbares Gelenk und greift Rohre?',o:['Wasserpumpenzange','Flachrundzange','Crimpzange','Seitenschneider'],e:'Wasserpumpenzange: verstellbares Gelenk für Rohre und eckige Profile.'},
+{k:'werk',t:'mc',q:'Womit befestigt man Aderendhülsen an der Ader?',o:['Crimpzange (selbsteinstellend)','Seitenschneider','Abisolierzange','Schraubendreher'],e:'Die Crimpzange presst die Aderendhülse auf.'},
+{k:'werk',t:'mc',q:'Womit entfernt man den äußeren Mantel eines Kabels?',o:['Entmantler','Abisolierzange','Crimpzange','Wasserpumpenzange'],e:'Entmantler = Mantel. Abisolierzange = Isolierung der Ader.'},
+{k:'werk',t:'mc',q:'Womit entfernt man die Isolierung einer einzelnen Ader?',o:['Abisolierzange','Entmantler','Seitenschneider','Crimpzange'],e:'Die Abisolierzange.'},
+{k:'werk',t:'mc',q:'Welches Prüfzeichen tragen geprüfte Elektrowerkzeuge?',o:['VDE-Zeichen','TÜV-Plakette','CE allein','DIN A4'],e:'VDE = Verband der Elektrotechnik.'},
+{k:'werk',t:'mc',q:'Bis zu welcher Spannung sind VDE-geprüfte Werkzeuge zugelassen?',o:['1000 V AC und 1500 V DC','230 V AC','400 V AC und 600 V DC','50 V AC und 120 V DC'],e:'1000 V Wechselspannung, 1500 V Gleichspannung.'},
+{k:'werk',t:'tf',q:'VDE steht für „Verband der Elektrotechnik“.',a:true,e:'Der VDE prüft und vergibt das Prüfzeichen.'},
+{k:'werk',t:'tf',q:'VDE-Werkzeug ist wichtig für die eigene Sicherheit.',a:true,e:'Die Isolierung schützt bei Fehlern vor gefährlicher Spannung.'},
+{k:'werk',t:'match',q:'Ordne jedem Werkzeug seine Funktion zu.',p:[['Seitenschneider','Drähte und Adern abschneiden'],['Flachrundzange','präzise greifen und halten'],['Wasserpumpenzange','Rohre greifen, verstellbares Gelenk'],['Crimpzange','Aderendhülsen aufpressen'],['Abisolierzange','Isolierung der Ader entfernen'],['Entmantler','Kabelmantel entfernen']],e:'Jedes Werkzeug hat seine Aufgabe.'},
+{k:'werk',t:'order',q:'Bring die Arbeitsschritte beim Anschließen einer Ader in die Reihenfolge.',s:['Kabel mit dem Entmantler abmanteln','Ader mit der Abisolierzange abisolieren','Aderendhülse aufstecken','Mit der Crimpzange verpressen'],e:'Mantel ab, Isolierung ab, Hülse drauf, crimpen.'},
+{k:'werk',t:'fill',q:'Geprüfte Werkzeuge tragen das ___-Zeichen und sind bis ___ V Wechselspannung zugelassen.',a:[['VDE'],['1000']],e:'VDE, 1000 V AC.'},
+{k:'werk',t:'tfr',q:'Mit dem Entmantler entfernt man die Isolierung einer einzelnen Ader.',a:false,r:['Der Entmantler ist für den Kabelmantel, für die Ader nimmt man die Abisolierzange.','Der Entmantler schneidet Kabel ab.','Den Entmantler gibt es nicht.'],e:'Mantel ≠ Aderisolierung.'},
+{k:'werk',t:'case',sit:'Ein neuer Azubi will einen Draht mit der Flachrundzange abzwicken, weil der Seitenschneider fehlt.',q:'Was sagst du?',o:['„Zum Schneiden nimmt man den Seitenschneider. Die Flachrundzange ist zum Greifen da.“','„Passt schon.“','„Nimm die Wasserpumpenzange.“','„Nimm die Crimpzange.“'],e:'Die Flachrundzange kann zwar auch schneiden, ist aber zum präzisen Greifen gedacht.'},
+// ---- Messgeräte
+{k:'mess',t:'mc',q:'Welches Gerät ist zugelassen, um die Spannungsfreiheit festzustellen?',o:['zweipoliger Spannungsprüfer','Phasenprüfer','Multimeter','berührungsloser Spannungsprüfer'],e:'Nur der zweipolige Spannungsprüfer (z. B. Duspol).'},
+{k:'mess',t:'mc',q:'Was ist der Nachteil des Phasenprüfers?',o:['Er ist einpolig, der Strom fließt durch den Körper.','Er ist zu schwer.','Er braucht ein Netzteil.','Er misst nur Widerstände.'],e:'Darum ist er nicht zugelassen.'},
+{k:'mess',t:'mc',q:'Was misst ein Multimeter?',o:['Spannung, Strom und Widerstand','nur die Phase','nur Magnetfelder','nur die Temperatur'],e:'Multi = viele Messgrößen.'},
+{k:'mess',t:'mc',q:'Was ist der Vorteil des zweipoligen Spannungsprüfers?',o:['Man sieht, wie hoch die Spannung ist, und er ist zugelassen.','Er braucht keine Prüfspitzen.','Er misst den Widerstand.','Er ist der billigste.'],e:'Anzeige der Höhe der Spannung, zugelassen nach VDE.'},
+{k:'mess',t:'mc',q:'Wie schließt man ein Messgerät zur Spannungsmessung an?',o:['parallel zum Verbraucher','in Reihe zum Verbraucher','gar nicht, man schätzt','nur an die Erde'],e:'Spannung wird zwischen zwei Punkten gemessen: parallel.'},
+{k:'mess',t:'mc',q:'Wie schließt man ein Messgerät zur Strommessung an?',o:['in Reihe (der Stromkreis wird aufgetrennt)','parallel zum Verbraucher','an beide Pole der Steckdose','gar nicht'],e:'Der Strom muss durch das Messgerät fließen: in Reihe.'},
+{k:'mess',t:'mc',q:'Was bedeutet AC?',o:['Wechselspannung/Wechselstrom','Gleichspannung/Gleichstrom','Ampere','Ausschalter'],e:'AC = alternating current = Wechsel. DC = direct current = Gleich.'},
+{k:'mess',t:'tf',q:'Der berührungslose Spannungsprüfer braucht eine eigene Energiequelle (Batterie).',a:true,e:'Und er ist nicht zugelassen.'},
+{k:'mess',t:'tf',q:'Mit dem Multimeter darf man die Spannungsfreiheit nach den 5 Regeln feststellen.',a:false,e:'Dafür ist nur der zweipolige Spannungsprüfer zugelassen.'},
+{k:'mess',t:'tf',q:'DC steht für Gleichspannung.',a:true,e:'DC = Gleich, AC = Wechsel.'},
+{k:'mess',t:'match',q:'Ordne jedem Gerät seinen Nachteil zu.',p:[['Phasenprüfer','einpolig, Strom durch den Körper'],['Berührungsloser Prüfer','braucht Batterie, nicht zugelassen'],['Zweipoliger Spannungsprüfer','braucht eine Batterie'],['Multimeter','Sicherung kann auslösen, nicht zugelassen']],e:'Nur der zweipolige Prüfer ist zugelassen.'},
+{k:'mess',t:'pyr',cols:1,ln:['zugelassen','nicht zugelassen'],q:'Welche Geräte sind zum Feststellen der Spannungsfreiheit zugelassen?',lv:[['Zweipoliger Spannungsprüfer (Duspol)'],['Phasenprüfer','Berührungsloser Prüfer','Multimeter']],e:'Nur zweipolig.'},
+{k:'mess',t:'fill',q:'Spannung misst man ___ zum Verbraucher, Strom misst man in ___.',a:[['parallel'],['Reihe','Serie']],e:'Spannung parallel, Strom in Reihe.'},
+{k:'mess',t:'tfr',q:'Der Phasenprüfer ist zugelassen, weil er so handlich ist.',a:false,r:['Er ist einpolig, der Strom fließt über den Körper, darum ist er nicht zugelassen.','Er ist zugelassen, weil er eine Glimmlampe hat.','Er ist nur bei Gleichspannung zugelassen.'],e:'Handlich ja, zugelassen nein.'},
+{k:'mess',t:'case',sit:'Du sollst prüfen, ob eine Leitung spannungsfrei ist. Im Koffer liegen Phasenprüfer, Multimeter und ein Duspol.',q:'Was nimmst du?',o:['Den Duspol (zweipoliger Spannungsprüfer).','Den Phasenprüfer, der geht am schnellsten.','Das Multimeter.','Ich fasse kurz an.'],e:'Nur der zweipolige Spannungsprüfer ist zugelassen.'},
+{k:'mess',t:'explain',q:'Erkläre den Unterschied zwischen Phasenprüfer und zweipoligem Spannungsprüfer.',m:'Der Phasenprüfer ist ein Schraubendreher mit Glimmlampe. Er ist einpolig, der Strom fließt über meinen Körper zur Erde. Er ist handlich, aber nicht zugelassen. Der zweipolige Spannungsprüfer hat zwei Prüfspitzen und zeigt die Höhe der Spannung an. Er ist nach VDE zugelassen, um die Spannungsfreiheit festzustellen (Regel 3).',e:'Einpolig = nicht zugelassen. Zweipolig = zugelassen.'},
+// ---- Grundlagen
+{k:'grund',t:'mc',q:'Welche Einheit hat die Spannung?',o:['Volt (V)','Ampere (A)','Ohm (Ω)','Watt (W)'],e:'U in Volt.'},
+{k:'grund',t:'mc',q:'Welches Formelzeichen hat die Stromstärke?',o:['I','U','R','P'],e:'I in Ampere.'},
+{k:'grund',t:'mc',q:'Was gibt der Widerstand R an?',o:['wie stark der Strom gehemmt wird','wie viele Elektronen fließen','den Elektronendruck','die Leistung'],e:'R in Ohm: Hemmung des Stroms.'},
+{k:'grund',t:'mc',q:'Was ist die elektrische Spannung im Wasser-Vergleich?',o:['der Druck (Elektronendruck zwischen zwei Punkten)','die Wassermenge pro Zeit','das enge Rohr','die Pumpenleistung'],e:'Generator = Pumpe, Spannung = Druck, Strom = Wasserfluss, Widerstand = enges Rohr.'},
+{k:'grund',t:'mc',q:'Wie lautet das Ohmsche Gesetz?',o:['U = R · I','U = R + I','P = R · I','I = U · R'],e:'U = R · I, umgestellt I = U / R und R = U / I.'},
+{k:'grund',t:'mc',q:'Welche Spannung liegt an einer Steckdose im Haus?',o:['230 V','12 V','110 V','1000 V'],e:'230 V Wechselspannung.'},
+{k:'grund',t:'mc',q:'Welche Stromart kommt vom Kraftwerk ins Haus?',o:['Wechselstrom (AC)','Gleichstrom (DC)','Batteriestrom','Drehstrom gibt es nicht'],e:'Wechselspannung.'},
+{k:'grund',t:'mc',q:'Welche Schaltung nutzt man in der Hausinstallation?',o:['Parallelschaltung, weil jedes Gerät 230 V bekommt und die anderen weiterlaufen, wenn eins ausfällt','Reihenschaltung, weil es billiger ist','Reihenschaltung, weil der Strom überall gleich ist','gemischt, weil es Vorschrift ist'],e:'Parallel: gleiche Spannung an jedem Gerät, unabhängig voneinander.'},
+{k:'grund',t:'mc',q:'Eine Glühlampe hat 1200 Ω und liegt an 230 V. Welcher Strom fließt?',o:['0,19 A','5,2 A','276 A','1,9 A'],e:'I = U / R = 230 V / 1200 Ω ≈ 0,19 A.'},
+{k:'grund',t:'mc',q:'Ein Bügeleisen hat 48 Ω und liegt an 230 V. Wie groß ist der Strom?',o:['4,79 A','0,21 A','11 040 A','47,9 A'],e:'230 V / 48 Ω ≈ 4,79 A.'},
+{k:'grund',t:'mc',q:'Ein Widerstand von 250 Ω soll 0,4 A führen. Welche Spannung braucht man?',o:['100 V','625 V','0,0016 V','250,4 V'],e:'U = R · I = 250 Ω · 0,4 A = 100 V.'},
+{k:'grund',t:'mc',q:'Ein Lötkolben nimmt an 230 V einen Strom von 0,36 A auf. Wie groß ist sein Widerstand?',o:['639 Ω','82,8 Ω','0,0016 Ω','230,36 Ω'],e:'R = U / I = 230 V / 0,36 A ≈ 639 Ω.'},
+{k:'grund',t:'mc',q:'12-V-Batterie mit 0,06 Ω Innenwiderstand wird kurzgeschlossen. Kurzschlussstrom?',o:['200 A','0,72 A','12 A','2 A'],e:'I = 12 V / 0,06 Ω = 200 A. Darum sind Kurzschlüsse so gefährlich.'},
+{k:'grund',t:'mc',q:'Wie sieht die Kennlinie eines festen Widerstands (U-I-Diagramm) aus?',o:['eine Gerade durch den Ursprung','eine Parabel','eine waagrechte Linie','eine Kurve nach unten'],e:'U und I sind proportional, R bleibt gleich.'},
+{k:'grund',t:'mc',q:'Welche Kennlinie gehört zum größeren Widerstand?',fx:[[x=>x,'#c05621'],[x=>x/4,'#2b6cb0']],r:[0,6,0,6],ax:['U','I'],o:['die flache blaue','die steile orange','beide gleich','man kann es nicht sehen'],e:'Großer Widerstand → bei gleicher Spannung weniger Strom → flachere Linie.'},
+{k:'grund',t:'tf',q:'Verdoppelt man die Spannung an einem festen Widerstand, verdoppelt sich der Strom.',a:true,e:'I = U / R: proportional.'},
+{k:'grund',t:'tf',q:'Leistung hat das Formelzeichen W.',a:false,e:'Leistung P in Watt (W). W ist die Einheit, P das Formelzeichen.'},
+{k:'grund',t:'tf',q:'Die kleinen „Ausrutscher“ in einer gemessenen Kennlinie kommen von Messungenauigkeiten.',a:true,e:'Ablesefehler, Toleranzen der Bauteile und Erwärmung.'},
+{k:'grund',t:'match',q:'Ordne Größe, Formelzeichen und Einheit zu.',p:[['Spannung','U in Volt (V)'],['Stromstärke','I in Ampere (A)'],['Widerstand','R in Ohm (Ω)'],['Leistung','P in Watt (W)']],e:'U-V, I-A, R-Ω, P-W.'},
+{k:'grund',t:'match',q:'Ordne den Wasser-Vergleich zu.',p:[['Generator','Pumpe'],['Spannung','Wasserdruck'],['Strom','Wassermenge pro Zeit'],['Widerstand','enges Rohr']],e:'Der Generator pumpt Elektronen wie die Pumpe Wasser.'},
+{k:'grund',t:'fill',num:1,h:'Rechne mit dem Ohmschen Gesetz.',q:'Scheibenwischermotor 2,5 Ω an 12 V: I = ___ A',a:[['4,8','4.8']],e:'12 V / 2,5 Ω = 4,8 A.'},
+{k:'grund',t:'fill',num:1,h:'Rechne mit dem Ohmschen Gesetz.',q:'Signallampe 150 Ω, höchstens 0,32 A: U = ___ V',a:[['48']],e:'150 Ω · 0,32 A = 48 V.'},
+{k:'grund',t:'fill',num:1,h:'Rechne mit dem Ohmschen Gesetz. Auf eine Stelle runden.',q:'Kammerofen an 400 V braucht 14,2 A: R = ___ Ω',a:[['28,2','28.2','28,17']],e:'400 V / 14,2 A ≈ 28,2 Ω.'},
+{k:'grund',t:'fill',q:'Spannung U in ___, Strom I in ___, Widerstand R in ___.',a:[['Volt','V'],['Ampere','A'],['Ohm']],e:'Volt, Ampere, Ohm.'},
+{k:'grund',t:'err',q:'Finde die Fehler und tippe sie an.',p:['Der Strom I wird in ',['Volt',1,'Ampere'],' gemessen. Das Ohmsche Gesetz lautet ',['U = R · I',0],'. Ein Bügeleisen mit 48 Ω an 230 V zieht ',['11 040 A',1,'4,79 A'],'. Im Haus nutzt man die ',['Parallelschaltung',0],'.'],e:'I in Ampere. I = U / R = 4,79 A.'},
+{k:'grund',t:'tfr',q:'Je größer der Widerstand, desto größer der Strom (bei gleicher Spannung).',a:false,r:['I = U / R: größerer Widerstand → kleinerer Strom.','Der Widerstand hat mit dem Strom nichts zu tun.','Nur bei Wechselstrom.'],e:'Widerstand hemmt den Strom.'},
+{k:'grund',t:'case',sit:'Ein Kunde fragt: „Warum sind bei mir alle Steckdosen parallel geschaltet und nicht hintereinander?“',q:'Was sagst du?',o:['„So bekommt jedes Gerät die vollen 230 V, und wenn eins ausfällt, laufen die anderen weiter.“','„Das ist billiger.“','„Hintereinander wäre zu gefährlich, weil dann 1000 V anliegen.“','„Das ist halt so.“'],e:'Parallel: gleiche Spannung, unabhängige Geräte.'},
+{k:'grund',t:'explain',q:'Erkläre Spannung, Strom und Widerstand mit dem Wasser-Vergleich.',m:'Der Generator ist wie eine Pumpe. Die Spannung U (Volt) ist wie der Wasserdruck, also der Elektronendruck zwischen zwei Punkten. Der Strom I (Ampere) ist, wie viel Wasser pro Zeit fließt, also wie viele Elektronen pro Zeit durch die Leitung fließen. Der Widerstand R (Ohm) ist wie ein enges Rohr: Er hemmt den Strom. Es gilt U = R · I.',e:'Druck, Menge, Engstelle.'},
+{k:'grund',t:'ks',q:'Rechne für R = 2 Ω den Strom aus und trage die Messpunkte der Kennlinie ein.',r:[0,8,0,5],ax:['U','I'],tab:'I in A',f:'x/2',pts:[[2,1],[4,2],[6,3],[8,4]],e:'I = U / R: 1 A, 2 A, 3 A, 4 A. Es ergibt eine Gerade durch den Ursprung.'},
+// ---- Reihenschaltung
+{k:'reihe',t:'mc',q:'Wie verhält sich der Strom in einer Reihenschaltung?',o:['Er ist überall gleich groß.','Er teilt sich auf.','Er wird nach jedem Widerstand kleiner.','Er ist am größten Widerstand am größten.'],e:'Iges = I1 = I2 = I3.'},
+{k:'reihe',t:'mc',q:'Wie berechnet man Uges in der Reihenschaltung?',o:['Uges = U1 + U2 + U3','Uges = U1 = U2 = U3','1/Uges = 1/U1 + 1/U2','Uges = U1 · U2'],e:'Die Teilspannungen addieren sich.'},
+{k:'reihe',t:'mc',q:'Wie berechnet man Rges in der Reihenschaltung?',o:['Rges = R1 + R2 + R3','1/Rges = 1/R1 + 1/R2 + 1/R3','Rges = R1 · R2 · R3','Rges = R1 = R2 = R3'],e:'Widerstände in Reihe addieren.'},
+{k:'reihe',t:'mc',q:'R1 = 10 Ω, R2 = 20 Ω, R3 = 70 Ω. Wie groß ist Rges?',o:['100 Ω','6,4 Ω','14 000 Ω','70 Ω'],e:'10 + 20 + 70 = 100 Ω.'},
+{k:'reihe',t:'mc',q:'Rges = 100 Ω, Uges = 10 V. Wie groß ist I?',o:['0,1 A','10 A','1000 A','1 A'],e:'I = 10 V / 100 Ω = 0,1 A.'},
+{k:'reihe',t:'mc',q:'I = 0,1 A, R3 = 70 Ω. Wie groß ist U3?',o:['7 V','700 V','0,7 V','70 V'],e:'U3 = R3 · I = 70 Ω · 0,1 A = 7 V.'},
+{k:'reihe',t:'mc',q:'U = 170 V, U1 = 80 V. Wie groß ist U2?',o:['90 V','250 V','80 V','170 V'],e:'U2 = Uges − U1 = 170 V − 80 V = 90 V.'},
+{k:'reihe',t:'mc',q:'An welchem Widerstand liegt in Reihe die größte Spannung?',o:['am größten Widerstand','am kleinsten Widerstand','an allen gleich','am ersten'],e:'U = R · I und I ist überall gleich.'},
+{k:'reihe',t:'tf',q:'In der Reihenschaltung ist der Gesamtwiderstand größer als jeder Einzelwiderstand.',a:true,e:'Man addiert alle Widerstände.'},
+{k:'reihe',t:'tf',q:'Fällt in der Reihenschaltung eine Lampe aus, leuchten die anderen weiter.',a:false,e:'Der Stromkreis ist unterbrochen, alle gehen aus.'},
+{k:'reihe',t:'match',q:'Ordne zu: Reihenschaltung',p:[['Strom','überall gleich'],['Spannung','Teilspannungen addieren'],['Widerstand','Einzelwiderstände addieren']],e:'I gleich, U und R addieren.'},
+{k:'reihe',t:'order',q:'Bring den Rechenweg bei R1 = 10 Ω, R2 = 20 Ω, R3 = 70 Ω, U = 10 V in die Reihenfolge.',s:['Rges = R1 + R2 + R3 = 100 Ω','I = Uges / Rges = 0,1 A','U1 = R1 · I = 1 V, U2 = 2 V, U3 = 7 V','Probe: 1 V + 2 V + 7 V = 10 V'],e:'Erst Rges, dann I, dann die Teilspannungen, dann Probe.'},
+{k:'reihe',t:'fill',num:1,h:'Aufgabenblatt Nr. 1: U = 170 V, U1 = 80 V, R2 = 100 Ω.',q:'U2 = ___ V, I = ___ A',a:[['90'],['0,9','0.9']],e:'U2 = 170 − 80 = 90 V. I = 90 V / 100 Ω = 0,9 A.'},
+{k:'reihe',t:'fill',num:1,h:'Aufgabenblatt Nr. 2: R1 = 50 Ω, R2 = 150 Ω, R3 = 200 Ω, U2 = 75 V.',q:'I = ___ A, U1 = ___ V, U3 = ___ V, U = ___ V',a:[['0,5','0.5'],['25'],['100'],['200']],e:'I = 75 / 150 = 0,5 A. U1 = 25 V, U3 = 100 V, U = 200 V.'},
+{k:'reihe',t:'fill',num:1,h:'Aufgabenblatt Nr. 2 weiter.',q:'Rges = ___ Ω',a:[['400']],e:'50 + 150 + 200 = 400 Ω (oder 200 V / 0,5 A).'},
+{k:'reihe',t:'fill',num:1,h:'Aufgabenblatt Nr. 3: U = 380 V, I = 0,5 A, U1 = 10 V, R3 = 380 Ω.',q:'U3 = ___ V, U2 = ___ V, R1 = ___ Ω, R2 = ___ Ω',a:[['190'],['180'],['20'],['360']],e:'U3 = 380 · 0,5 = 190 V. U2 = 380 − 10 − 190 = 180 V. R1 = 10 / 0,5 = 20 Ω. R2 = 180 / 0,5 = 360 Ω.'},
+{k:'reihe',t:'err',q:'Finde die Fehler und tippe sie an.',p:['In der Reihenschaltung ist der Strom ',['überall gleich',0],'. Die Spannungen ',['sind überall gleich',1,'addieren sich'],'. Bei R1 = 10 Ω und R2 = 30 Ω ist Rges = ',['7,5 Ω',1,'40 Ω'],'.'],e:'In Reihe addieren sich U und R.'},
+{k:'reihe',t:'tfr',q:'In der Reihenschaltung wird der Strom nach jedem Widerstand kleiner.',a:false,r:['Es gibt nur einen Weg, darum ist der Strom überall gleich.','Der Strom wird größer.','Nur bei Gleichstrom.'],e:'Iges = I1 = I2 = I3.'},
+{k:'reihe',t:'case',sit:'Eine alte Lichterkette hat 10 Lämpchen in Reihe an 230 V. Ein Lämpchen ist kaputt, alle sind aus.',q:'Warum?',o:['In Reihe gibt es nur einen Stromweg. Ist er unterbrochen, fließt nirgends Strom.','Die Spannung ist zu hoch geworden.','Die anderen Lämpchen sind auch kaputt.','Die Sicherung hat ausgelöst.'],e:'Ein Weg → eine Unterbrechung stoppt alles.'},
+{k:'reihe',t:'explain',q:'Erkläre die drei Regeln der Reihenschaltung.',m:'In der Reihenschaltung gibt es nur einen Weg für den Strom. Darum ist der Strom überall gleich: Iges = I1 = I2 = I3. Die Spannung teilt sich auf, die Teilspannungen addieren sich: Uges = U1 + U2 + U3. Die Widerstände addieren sich auch: Rges = R1 + R2 + R3. Am größten Widerstand fällt die größte Spannung ab.',e:'I gleich, U und R addieren.'},
+// ---- Parallelschaltung
+{k:'para',t:'mc',q:'Wie verhält sich die Spannung in einer Parallelschaltung?',o:['An jedem Widerstand liegt die gleiche Spannung.','Sie teilt sich auf.','Sie addiert sich.','Sie ist am kleinsten Widerstand am größten.'],e:'Uges = U1 = U2 = U3.'},
+{k:'para',t:'mc',q:'Wie berechnet man Iges in der Parallelschaltung?',o:['Iges = I1 + I2 + I3','Iges = I1 = I2 = I3','1/Iges = 1/I1 + 1/I2','Iges = I1 · I2'],e:'Die Teilströme addieren sich.'},
+{k:'para',t:'mc',q:'Wie berechnet man Rges in der Parallelschaltung?',o:['1/Rges = 1/R1 + 1/R2 + 1/R3','Rges = R1 + R2 + R3','Rges = R1 · R2 · R3','Rges = R1 = R2'],e:'Die Kehrwerte addieren sich.'},
+{k:'para',t:'mc',q:'Was gilt für den Gesamtwiderstand bei Parallelschaltung?',o:['Er ist immer kleiner als der kleinste Einzelwiderstand.','Er ist immer größer als der größte.','Er ist der Mittelwert.','Er ist gleich dem größten.'],e:'Jeder neue Zweig ist ein zusätzlicher Weg für den Strom.'},
+{k:'para',t:'mc',q:'Zwei Widerstände mit je 100 Ω parallel. Wie groß ist Rges?',o:['50 Ω','200 Ω','100 Ω','10 000 Ω'],e:'Zwei gleiche: R / 2 = 50 Ω.'},
+{k:'para',t:'mc',q:'R1 = 1 Ω, R2 = 2 Ω, R3 = 3 Ω parallel an 10 V. Wie groß ist I2?',o:['5 A','10 A','3,33 A','20 A'],e:'I2 = U / R2 = 10 V / 2 Ω = 5 A.'},
+{k:'para',t:'mc',q:'R1 = 9 Ω, R2 = 15 Ω, R3 = 6 Ω parallel. Wie groß ist Rges?',o:['ca. 2,9 Ω','30 Ω','10 Ω','0,34 Ω'],e:'1/Rges = 1/9 + 1/15 + 1/6 ≈ 0,344 → Rges ≈ 2,9 Ω. Achtung: 0,344 ist erst 1/Rges!'},
+{k:'para',t:'mc',q:'10 kΩ, 20 kΩ, 30 kΩ und 40 kΩ parallel. Wie groß ist Rges?',o:['ca. 4,8 kΩ','100 kΩ','10 kΩ','25 kΩ'],e:'1/Rges ≈ 0,208 1/kΩ → Rges ≈ 4,8 kΩ. Kleiner als 10 kΩ!'},
+{k:'para',t:'tf',q:'Fällt in der Parallelschaltung ein Gerät aus, laufen die anderen weiter.',a:true,e:'Jedes hat seinen eigenen Zweig.'},
+{k:'para',t:'tf',q:'Am kleinsten Widerstand fließt in der Parallelschaltung der größte Strom.',a:true,e:'I = U / R, U ist überall gleich.'},
+{k:'para',t:'tf',q:'Schaltet man einen weiteren Widerstand parallel dazu, wird Rges größer.',a:false,e:'Er wird kleiner, weil ein weiterer Weg dazukommt.'},
+{k:'para',t:'match',q:'Ordne zu: Parallelschaltung',p:[['Spannung','überall gleich'],['Strom','Teilströme addieren'],['Widerstand','Kehrwerte addieren']],e:'U gleich, I addieren, 1/R addieren.'},
+{k:'para',t:'pyr',cols:1,ln:['Reihenschaltung','Parallelschaltung'],q:'Sortiere die Regeln.',lv:[['Strom überall gleich','Uges = U1 + U2','Rges = R1 + R2','Rges größer als jeder Einzelwiderstand'],['Spannung überall gleich','Iges = I1 + I2','1/Rges = 1/R1 + 1/R2','Rges kleiner als der kleinste']],e:'Gegenteile: Was in Reihe gleich ist, addiert sich parallel und umgekehrt.'},
+{k:'para',t:'dia',grid:1,q:'Zieh die Formel zur passenden Schaltung und Größe.',g:[[{a:'Iges = I1 = I2',h:'Reihe: Strom'},{a:'Uges = U1 + U2',h:'Reihe: Spannung'}],[{a:'Uges = U1 = U2',h:'Parallel: Spannung'},{a:'Iges = I1 + I2',h:'Parallel: Strom'}]],x:['Rges = R1 · R2'],e:'Reihe: I gleich. Parallel: U gleich.'},
+{k:'para',t:'fill',num:1,h:'Beispiel aus dem Heft: R1 = 1 Ω, R2 = 2 Ω, R3 = 3 Ω, U = 10 V. Runde auf 2 Stellen.',q:'I1 = ___ A, I2 = ___ A, I3 = ___ A, Iges = ___ A',a:[['10'],['5'],['3,33','3,3','3.33'],['18,33','18,3','18.33']],e:'10/1 = 10 A, 10/2 = 5 A, 10/3 ≈ 3,33 A. Zusammen ≈ 18,33 A.'},
+{k:'para',t:'fill',num:1,h:'Aufgabenblatt Nr. 2: U = 220 V, I = 5 A, R1 = 120 Ω. Runde auf 2 Stellen.',q:'I1 = ___ A, I2 = ___ A, Rges = ___ Ω',a:[['1,83','1.83'],['3,17','3.17'],['44']],e:'I1 = 220/120 ≈ 1,83 A. I2 = 5 − 1,83 = 3,17 A. Rges = 220/5 = 44 Ω.'},
+{k:'para',t:'fill',num:1,h:'Aufgabenblatt Nr. 2 weiter. Auf eine Stelle runden.',q:'R2 = ___ Ω',a:[['69,4','69.4','69,5','69']],e:'R2 = 220 V / 3,17 A ≈ 69,4 Ω.'},
+{k:'para',t:'err',q:'Finde die Fehler und tippe sie an.',p:['R1 = 9 Ω, R2 = 15 Ω, R3 = 6 Ω parallel: ',['1/Rges = 1/9 + 1/15 + 1/6',0],' = 0,344. Also ist ',['Rges = 0,344 Ω',1,'Rges = 1 / 0,344 ≈ 2,9 Ω'],'. Das ist ',['größer als 6 Ω',1,'kleiner als 6 Ω'],'.'],e:'Am Ende noch den Kehrwert nehmen! Und Rges ist kleiner als der kleinste.'},
+{k:'para',t:'tfr',q:'In der Parallelschaltung addiert man die Widerstände einfach.',a:false,r:['Man addiert die Kehrwerte: 1/Rges = 1/R1 + 1/R2 + …','Man multipliziert sie.','Man nimmt den größten.'],e:'Einfach addieren nur in Reihe.'},
+{k:'para',t:'case',sit:'Dein Kollege rechnet 1/Rges = 1/9 + 1/15 + 1/6 = 0,344 und schreibt „Rges = 0,344 Ω“.',q:'Was sagst du?',o:['„Das ist erst 1/Rges. Du musst noch 1 durch 0,344 rechnen, also ca. 2,9 Ω.“','„Stimmt genau.“','„Du musst die Widerstände addieren: 30 Ω.“','„Du musst mal 3 rechnen.“'],e:'Kehrwert nicht vergessen.'},
+{k:'para',t:'explain',q:'Erkläre die drei Regeln der Parallelschaltung.',m:'In der Parallelschaltung liegt jeder Widerstand direkt an der Spannungsquelle. Darum ist die Spannung überall gleich: Uges = U1 = U2 = U3. Der Strom teilt sich auf, die Teilströme addieren sich: Iges = I1 + I2 + I3. Für den Widerstand addiert man die Kehrwerte: 1/Rges = 1/R1 + 1/R2 + 1/R3. Der Gesamtwiderstand ist immer kleiner als der kleinste Einzelwiderstand.',e:'U gleich, I addieren, Kehrwerte addieren.'},
+// ---- Gemischt
+{k:'gem',t:'mc',q:'Wie rechnet man eine gemischte Schaltung?',o:['In Teile zerlegen und Schritt für Schritt von innen nach außen zusammenfassen','Alle Widerstände addieren','Alle Kehrwerte addieren','Den größten Widerstand nehmen'],e:'Erst die inneren Reihen- oder Parallelteile ersetzen.'},
+{k:'gem',t:'mc',q:'Alle R = 1 Ω. R1 in Reihe mit (R2 parallel R3). Rges?',o:['1,5 Ω','3 Ω','0,33 Ω','0,67 Ω'],e:'R2 ∥ R3 = 0,5 Ω, plus R1 = 1,5 Ω.'},
+{k:'gem',t:'mc',q:'Alle R = 1 Ω. (R1 in Reihe mit R2) parallel zu R3. Rges?',o:['ca. 0,67 Ω','1,5 Ω','3 Ω','2 Ω'],e:'R1 + R2 = 2 Ω. 2 Ω ∥ 1 Ω: 1/Rges = 1/2 + 1/1 = 1,5 → Rges ≈ 0,67 Ω.'},
+{k:'gem',t:'mc',q:'Alle R = 1 Ω. R1, R2 und R3 parallel. Rges?',o:['ca. 0,33 Ω','3 Ω','1 Ω','0,5 Ω'],e:'1/Rges = 1 + 1 + 1 = 3 → Rges ≈ 0,33 Ω.'},
+{k:'gem',t:'mc',q:'Alle R = 1 Ω. (R1 ∥ R2) in Reihe mit (R3 ∥ R4). Rges?',o:['1 Ω','4 Ω','0,25 Ω','2 Ω'],e:'0,5 Ω + 0,5 Ω = 1 Ω.'},
+{k:'gem',t:'mc',q:'Wie nennt man R2 und R3 zusammengefasst, z. B. bei R2 ∥ R3?',o:['Ersatzwiderstand R23','Gesamtstrom','Teilspannung','Leitwert'],e:'R23 ersetzt die beiden.'},
+{k:'gem',t:'tf',q:'In einer gemischten Schaltung kommen Reihen- und Parallelschaltungen zusammen vor.',a:true,e:'Darum zerlegt man sie in Teile.'},
+{k:'gem',t:'tf',q:'Bei einer Spannungsquelle ist der lange Strich der Pluspol.',a:true,e:'Lang = Plus, kurz = Minus. Im Heft: „Immer von Plus“.'},
+{k:'gem',t:'order',q:'Alle R = 1 Ω: R1 + (R2 ∥ R3). Bring die Schritte in die Reihenfolge.',s:['Parallelteil erkennen: R2 ∥ R3','R23 = 1 / (1/1 + 1/1) = 0,5 Ω','Schaltung neu zeichnen: R1 in Reihe mit R23','Rges = R1 + R23 = 1,5 Ω'],e:'Erkennen, ersetzen, neu zeichnen, weiterrechnen.'},
+{k:'gem',t:'fill',num:1,h:'Alle Widerstände haben 1 Ω. Runde auf 2 Stellen.',q:'R1 + (R2 ∥ R3) = ___ Ω und (R1 + R2) ∥ R3 = ___ Ω',a:[['1,5','1.5','1,50'],['0,67','0.67','0,7','0,66']],e:'1 + 0,5 = 1,5 Ω. 2 ∥ 1 ≈ 0,67 Ω.'},
+{k:'gem',t:'fill',num:1,h:'Alle Widerstände haben 1 Ω.',q:'R1 ∥ (R2 + R3 + R4): Rges = ___ Ω',a:[['0,75','0.75']],e:'R234 = 3 Ω. 1 ∥ 3: 1/Rges = 1 + 1/3 = 4/3 → Rges = 0,75 Ω.'},
+{k:'gem',t:'err',q:'Finde den Fehler.',p:['Alle R = 1 Ω. R1 in Reihe mit (R2 ∥ R3): Zuerst ',['R23 = 0,5 Ω',0],', dann ',['Rges = R1 · R23 = 0,5 Ω',1,'Rges = R1 + R23 = 1,5 Ω'],'.'],e:'In Reihe addieren.'},
+{k:'gem',t:'case',sit:'Du sollst eine schief gezeichnete Schaltung (Dreieck mit Widerständen) ausrechnen.',q:'Was ist der beste erste Schritt?',o:['Die Schaltung so umzeichnen, dass alle Widerstände senkrecht oder waagrecht sind und man Reihen- und Parallelteile erkennt.','Alle Widerstände addieren.','Die Schaltung abschätzen.','Mit dem Multimeter messen.'],e:'Wie im Aufgabenblatt „Gemischte Schaltungen“: erst sauber umzeichnen.'},
+{k:'gem',t:'explain',q:'Erkläre, wie du den Gesamtwiderstand einer gemischten Schaltung berechnest.',m:'Ich zeichne die Schaltung sauber um, sodass alle Widerstände waagrecht oder senkrecht sind. Dann suche ich einen Teil, der eindeutig in Reihe oder parallel ist, und ersetze ihn durch einen Ersatzwiderstand, z. B. R23. In Reihe addiere ich, parallel addiere ich die Kehrwerte. Das wiederhole ich von innen nach außen, bis nur noch Rges übrig ist.',e:'Umzeichnen, zusammenfassen, wiederholen.'},
+// ---- Leistung und Arbeit
+{k:'leist',t:'mc',q:'Wie berechnet man die elektrische Leistung?',o:['P = U · I','P = U / I','P = R · I','P = U + I'],e:'Leistung = Spannung mal Strom.'},
+{k:'leist',t:'mc',q:'Welche Einheit hat die Leistung?',o:['Watt (W)','Kilowattstunde (kWh)','Volt (V)','Ampere (A)'],e:'P in Watt. 1 W = 1 V · 1 A.'},
+{k:'leist',t:'mc',q:'5 V und 3 A. Wie groß ist die Leistung?',o:['15 W','8 W','1,67 W','2 W'],e:'5 V · 3 A = 15 W.'},
+{k:'leist',t:'mc',q:'6 V und 0,4 A. Wie groß ist die Leistung?',o:['2,4 W','15 W','6,4 W','24 W'],e:'6 V · 0,4 A = 2,4 W.'},
+{k:'leist',t:'mc',q:'Wie berechnet man die elektrische Arbeit?',o:['W = P · t','W = P / t','W = U · R','W = U + I'],e:'Arbeit = Leistung mal Zeit.'},
+{k:'leist',t:'mc',q:'Ein Gerät mit 3,5 kW läuft 8 h. Wie viel Arbeit ist das?',o:['28 kWh','11,5 kWh','0,44 kWh','28 kW'],e:'3,5 kW · 8 h = 28 kWh.'},
+{k:'leist',t:'mc',q:'Wie lange kann eine 60-W-Lampe mit 1 kWh leuchten?',o:['ca. 16,7 h','60 h','0,06 h','1000 h'],e:'t = W / P = 1000 Wh / 60 W ≈ 16,7 h.'},
+{k:'leist',t:'mc',q:'Eine Autobatterie hat 12 V und 80 Ah. Wie viel Energie speichert sie?',o:['960 Wh = 0,96 kWh','92 Wh','6,7 Wh','960 kWh'],e:'12 V · 80 Ah = 960 Wh.'},
+{k:'leist',t:'mc',q:'Laden an der Steckdose: 230 V und 10 A. Welche Ladeleistung?',o:['2,3 kW','23 kW','240 W','0,23 kW'],e:'230 V · 10 A = 2300 W = 2,3 kW.'},
+{k:'leist',t:'mc',q:'Ein E-Auto hat 32 kWh Akku. Laden mit 2,3 kW. Wie lange ungefähr?',o:['ca. 14 h','ca. 74 h','ca. 1,4 h','ca. 34 h'],e:'t = 32 kWh / 2,3 kW ≈ 14 h.'},
+{k:'leist',t:'mc',q:'1 Liter Heizöl oder 1 m³ Gas entspricht ungefähr …',o:['10 kWh','1 kWh','100 kWh','0,1 kWh'],e:'So stand es im Heft: ca. 10 kWh.'},
+{k:'leist',t:'tf',q:'1 kWh sind 1000 Wh.',a:true,e:'Kilo = 1000.'},
+{k:'leist',t:'tf',q:'Die Leistung gibt an, wie viel Energie insgesamt verbraucht wurde.',a:false,e:'Das ist die Arbeit W = P · t. Die Leistung ist, wie viel pro Zeit.'},
+{k:'leist',t:'match',q:'Ordne zu.',p:[['Leistung','P = U · I in Watt'],['Arbeit','W = P · t in kWh'],['Ladezeit','t = W / P'],['Akku-Energie','U · Ah = Wh']],e:'Leistung ohne Zeit, Arbeit mit Zeit.'},
+{k:'leist',t:'match',q:'Wasser-Vergleich für die Leistung: Ordne zu.',p:[['Spannung','Druck'],['Strom','Volumenstrom'],['Leistung','Druck mal Volumenstrom']],e:'P = U · I wie Druck mal Durchfluss.'},
+{k:'leist',t:'fill',num:1,q:'9 V und 2 A: P = ___ W',a:[['18']],e:'9 · 2 = 18 W.'},
+{k:'leist',t:'fill',num:1,h:'Runde auf eine Stelle.',q:'1 kWh reicht für eine 11-W-LED ___ Stunden.',a:[['90,9','90.9','91']],e:'1000 Wh / 11 W ≈ 90,9 h.'},
+{k:'leist',t:'fill',num:1,h:'Rechne in kWh.',q:'Autobatterie 12 V · 80 Ah = ___ kWh',a:[['0,96','0.96']],e:'960 Wh = 0,96 kWh.'},
+{k:'leist',t:'fill',num:1,h:'Runde auf eine Stelle.',q:'Wasserkocher 2000 W an 230 V: I = ___ A',a:[['8,7','8.7']],e:'I = P / U = 2000 W / 230 V ≈ 8,7 A.'},
+{k:'leist',t:'err',q:'Finde die Fehler.',p:['Ein Heizlüfter mit 2 kW läuft 3 h. Die Leistung ist ',['2 kW',0],', die Arbeit ist ',['2 kWh',1,'6 kWh'],'. Bei 230 V fließen etwa ',['460 A',1,'8,7 A'],'.'],e:'W = 2 kW · 3 h = 6 kWh. I = 2000 W / 230 V ≈ 8,7 A.'},
+{k:'leist',t:'tfr',q:'Ein Gerät mit großer Leistung verbraucht immer mehr Energie als eines mit kleiner Leistung.',a:false,r:['Es kommt auch auf die Zeit an: W = P · t.','Leistung und Energie sind dasselbe.','Nur bei Gleichstrom.'],e:'Ein Föhn mit 2 kW für 5 min braucht weniger als eine 60-W-Lampe den ganzen Tag.'},
+{k:'leist',t:'case',sit:'Ein Kunde fragt: „Wie lange lädt mein E-Golf mit 32 kWh Akku an der normalen Steckdose mit 10 A?“',q:'Was antwortest du?',o:['„230 V · 10 A = 2,3 kW. 32 kWh / 2,3 kW ≈ 14 Stunden.“','„Etwa 3 Stunden.“','„32 / 10 = 3,2 Stunden.“','„Das kann man nicht ausrechnen.“'],e:'Erst die Leistung, dann t = W / P.'},
+{k:'leist',t:'explain',q:'Erkläre den Unterschied zwischen Leistung und Arbeit.',m:'Die Leistung P = U · I in Watt sagt, wie viel Energie ein Gerät pro Zeit braucht. Die Arbeit W = P · t in Wattstunden oder Kilowattstunden sagt, wie viel Energie insgesamt verbraucht wurde. Beispiel: 3,5 kW für 8 h sind 28 kWh. Bezahlt wird beim Stromanbieter die Arbeit in kWh.',e:'Leistung pro Zeit, Arbeit insgesamt.'}
+];
+const D_E=[
+{n:'Arbeiten am Verteiler',w:'Meister',sit:'Du sollst mit deinem Meister einen Stromkreis in der Unterverteilung erweitern.',st:[
+ {q:'„Was machen wir als Erstes?“',o:['Freischalten: den Stromkreis abschalten.','Spannungsfreiheit prüfen.','Erden und kurzschließen.'],e:'Regel 1: Freischalten.'},
+ {q:'„Und dann?“',o:['Gegen Wiedereinschalten sichern, z. B. mit Schloss und Schild.','Gleich loslegen.','Abdecken.'],e:'Regel 2.'},
+ {q:'„Womit prüfst du, ob es wirklich spannungsfrei ist?“',o:['Mit dem zweipoligen Spannungsprüfer.','Mit dem Phasenprüfer.','Mit dem Multimeter.'],e:'Regel 3, nur zweipolig zugelassen.'},
+ {q:'„Was kommt nach dem Prüfen?“',o:['Erden und kurzschließen, zuerst erden.','Erst kurzschließen, dann erden.','Nichts mehr.'],e:'Regel 4.'},
+ {q:'„Daneben ist noch ein Teil unter Spannung. Was tun?“',o:['Abdecken oder abschranken.','Vorsichtig daran vorbeiarbeiten.','Ignorieren.'],e:'Regel 5.'}]},
+{n:'Stromunfall auf der Baustelle',w:'Kollege',sit:'Ein Kollege hängt an einer Leitung fest und kann nicht loslassen.',st:[
+ {q:'(Was machst du zuerst?)',o:['Auf meinen Eigenschutz achten und den Strom unterbrechen (Not-Aus, Sicherung, Stecker).','Ihn sofort mit den Händen wegziehen.','Ein Foto machen.'],e:'Erst Strom weg, sonst wirst du selbst Opfer.'},
+ {q:'(Die Sicherung ist nicht zu finden. Was jetzt?)',o:['Auf eine isolierende Unterlage stellen und ihn mit trockenem Holz wegziehen.','Mit einer Metallstange wegschieben.','Wasser drüberschütten.'],e:'Nur nichtleitende Gegenstände.'},
+ {q:'(Du rufst den Notruf. Welche Nummer?)',o:['112','110','115'],e:'112.'},
+ {q:'(Was sagst du am Telefon?)',o:['Wo, was passiert ist, wie viele Verletzte, welche Verletzungen, und dann auf Rückfragen warten.','Nur „Schnell kommen!“','Meinen Namen und auflegen.'],e:'Die W-Fragen.'}]},
+{n:'Reihenschaltung rechnen',w:'Lehrer',sit:'R1 = 10 Ω, R2 = 20 Ω, R3 = 70 Ω in Reihe an 10 V.',st:[
+ {q:'„Wie groß ist Rges?“',o:['100 Ω','6,4 Ω','70 Ω'],e:'10 + 20 + 70.'},
+ {q:'„Und der Strom?“',o:['0,1 A','10 A','1 A'],e:'10 V / 100 Ω.'},
+ {q:'„Wie groß ist U2?“',o:['2 V','20 V','0,2 V'],e:'20 Ω · 0,1 A.'},
+ {q:'„Wie machst du die Probe?“',o:['1 V + 2 V + 7 V = 10 V = Uges','Alle Ströme addieren.','R1 · R2 · R3.'],e:'Teilspannungen addieren.'}]},
+{n:'Parallelschaltung rechnen',w:'Lehrer',sit:'R1 = 1 Ω, R2 = 2 Ω, R3 = 3 Ω parallel an 10 V.',st:[
+ {q:'„Welche Spannung liegt an R3?“',o:['10 V, wie an allen.','3,33 V','30 V'],e:'Parallel: U überall gleich.'},
+ {q:'„Wie groß ist I1?“',o:['10 A','1 A','0,1 A'],e:'10 V / 1 Ω.'},
+ {q:'„Und Iges?“',o:['ca. 18,3 A','10 A','6 A'],e:'10 + 5 + 3,33.'},
+ {q:'„Ist Rges größer oder kleiner als 1 Ω?“',o:['Kleiner, ca. 0,55 Ω.','Größer, 6 Ω.','Genau 1 Ω.'],e:'Immer kleiner als der kleinste.'}]},
+{n:'Kunde mit E-Auto',w:'Kunde',sit:'Ein Kunde will sein E-Auto (32 kWh Akku) an der Steckdose in der Garage laden (230 V, 10 A).',st:[
+ {q:'„Mit welcher Leistung lädt das?“',o:['230 V · 10 A = 2,3 kW.','23 kW.','240 W.'],e:'P = U · I.'},
+ {q:'„Wie lange dauert eine volle Ladung?“',o:['Etwa 14 Stunden.','Etwa 3 Stunden.','Etwa 1 Stunde.'],e:'32 kWh / 2,3 kW ≈ 14 h.'},
+ {q:'„Was bezahle ich beim Stromanbieter, Watt oder Kilowattstunden?“',o:['Kilowattstunden, also die Arbeit W = P · t.','Watt.','Ampere.'],e:'Abgerechnet wird die Energie.'},
+ {q:'„Wie viele Kilowattstunden sind ungefähr ein Liter Heizöl?“',o:['Ungefähr 10 kWh.','Ungefähr 1 kWh.','Ungefähr 100 kWh.'],e:'1 l Öl ≈ 1 m³ Gas ≈ 10 kWh.'}]}
+];
+const QC_E={all:'#1f4e79',sich:'#c53030',werk:'#2b6cb0',mess:'#0987a0',grund:'#4c51bf',reihe:'#2f855a',para:'#6b46c1',gem:'#c05621',leist:'#b7791f',ksys:'#4c51bf'},QI_E={all:'★',sich:'1',werk:'2',mess:'3',grund:'4',reihe:'5',para:'6',gem:'7',leist:'8',ksys:'📍',rep:'🔁',fill:'✍'},SN_E={sich:'Sicherheit',werk:'Werkzeug',mess:'Messgeräte',grund:'Ohm',reihe:'Reihe',para:'Parallel',gem:'Gemischt',leist:'Leistung'};
+const TOP=E?TOP_E:M?TOP_M:W?TOP_W:TOP_A,I=E?I_E:M?I_M:W?I_W:I_A,WHY=E?WHY_E:M?WHY_M:W?WHY_W:WHY_A;
 
 /* ---------- Statistik ---------- */
 let ST={};try{ST=JSON.parse(localStorage.getItem(SK+'stats')||'{}')}catch(e){}
@@ -2047,8 +2388,8 @@ function ksSvg(it){const [x0,x1,y0,y1]=it.r||[-5,5,-5,5];const u=34,P=20,W=(x1-x
  let s=`<svg class="ks" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="max-width:${Math.min(460,W*1.25)}px">`;
  for(let x=Math.ceil(x0);x<=x1;x++)s+=`<line class="kg" x1="${X(x)}" y1="${Y(y1)}" x2="${X(x)}" y2="${Y(y0)}"/>`;
  for(let y=Math.ceil(y0);y<=y1;y++)s+=`<line class="kg" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`;
- if(y0<=0&&y1>=0)s+=`<line class="ka" x1="${X(x0)-6}" y1="${Y(0)}" x2="${X(x1)+12}" y2="${Y(0)}"/><path class="kar" d="M${X(x1)+14} ${Y(0)}l-8 -4v8z"/><text class="kt kl" x="${X(x1)+8}" y="${Y(0)-8}">x</text>`;
- if(x0<=0&&x1>=0)s+=`<line class="ka" x1="${X(0)}" y1="${Y(y0)+6}" x2="${X(0)}" y2="${Y(y1)-12}"/><path class="kar" d="M${X(0)} ${Y(y1)-14}l-4 8h8z"/><text class="kt kl" x="${X(0)+8}" y="${Y(y1)-6}">y</text>`;
+ if(y0<=0&&y1>=0)s+=`<line class="ka" x1="${X(x0)-6}" y1="${Y(0)}" x2="${X(x1)+12}" y2="${Y(0)}"/><path class="kar" d="M${X(x1)+14} ${Y(0)}l-8 -4v8z"/><text class="kt kl" x="${X(x1)+8}" y="${Y(0)-8}">${it.ax?it.ax[0]:'x'}</text>`;
+ if(x0<=0&&x1>=0)s+=`<line class="ka" x1="${X(0)}" y1="${Y(y0)+6}" x2="${X(0)}" y2="${Y(y1)-12}"/><path class="kar" d="M${X(0)} ${Y(y1)-14}l-4 8h8z"/><text class="kt kl" x="${X(0)+8}" y="${Y(y1)-6}">${it.ax?it.ax[1]:'y'}</text>`;
  for(let x=Math.ceil(x0);x<=x1;x++)if(x)s+=`<text class="kt" x="${X(x)}" y="${Y(0)+14}" text-anchor="middle">${fmtN(x)}</text>`;
  for(let y=Math.ceil(y0);y<=y1;y++)if(y)s+=`<text class="kt" x="${X(0)-5}" y="${Y(y)+4}" text-anchor="end">${fmtN(y)}</text>`;
  if(it.qd)[[1,1,'I'],[-1,1,'II'],[-1,-1,'III'],[1,-1,'IV']].forEach(([a,b,l])=>s+=`<text class="kq" x="${X(a>0?x1/2:x0/2)}" y="${Y(b>0?y1/2:y0/2)+6}" text-anchor="middle">${l}</text>`);
@@ -2095,20 +2436,20 @@ function ksRender(it,b,end,isFin){b.className='';
   if(it.tab){const tds=b.querySelectorAll('.ktab tr:last-child td');T.forEach((t,i)=>tds[i].textContent=fmtN(t.y))}
   end(ok,(ok?'':T.some(t=>t.c)?'Schau dir die roten Punkte an. ':'Die grünen Ringe zeigen, wo die Punkte hingehören. ')+it.e)};
  b.append(chips,hint,chk);draw()}
-function ksFigs(root){root.querySelectorAll('.kfig').forEach(d=>{if(d.firstChild)return;const r=d.dataset.r.split(',').map(Number),fx=(d.dataset.fx||'').split('|').filter(Boolean).map((f,i)=>[f,['#c05621','#2b6cb0','#2f855a','#6b46c1'][i]]),show=(d.dataset.p||'').split(';').filter(Boolean).map(t=>{const a=t.split(',');return[+a[0],+a[1],a[2]||'']});d.appendChild(ksSvg({r,fx,show,qd:d.dataset.qd?1:0}));if(d.dataset.leg){const l=document.createElement('p');l.className='small kleg';l.innerHTML=d.dataset.leg;d.appendChild(l)}})}
+function ksFigs(root){root.querySelectorAll('.kfig').forEach(d=>{if(d.firstChild)return;const r=d.dataset.r.split(',').map(Number),fx=(d.dataset.fx||'').split('|').filter(Boolean).map((f,i)=>[f,['#c05621','#2b6cb0','#2f855a','#6b46c1'][i]]),show=(d.dataset.p||'').split(';').filter(Boolean).map(t=>{const a=t.split(',');return[+a[0],+a[1],a[2]||'']});d.appendChild(ksSvg({r,fx,show,qd:d.dataset.qd?1:0,ax:d.dataset.ax?d.dataset.ax.split(','):null}));if(d.dataset.leg){const l=document.createElement('p');l.className='small kleg';l.innerHTML=d.dataset.leg;d.appendChild(l)}})}
 function head(it,extra){return`<div><span class="badge">${esc(TOP[it.k].n)}</span><span class="badge">${TYP[it.t]}</span>${extra?'<span class="badge x">Extra-Aufgabe</span>':''}</div><button class="rulebtn" type="button" data-k="${it.k}">📖 Regel ansehen</button><p class="q"></p><div class="body"></div><div class="fb"></div>`}
 function feedback(box,ok,msg){const fb=box.querySelector('.fb');fb.className='fb '+(ok?'r':'w');fb.innerHTML='';const p=document.createElement('div');p.className='weg';p.textContent=(ok?'Richtig! ':'Leider falsch. ')+msg;fb.appendChild(p);return fb}
 
 /* ---------- Training ---------- */
 let filter='all',order=[],qi=0,qr=0,qt=0,answered=false,cur=null,qstreak=0;
 const qt_=$('#qtopics');
-qt_.innerHTML=`<button class="chip on" data-k="all">Alles gemischt</button><button class="chip" data-k="fill">✍️ Selber ausfüllen</button><button class="chip" data-k="rep">🔁 Wiederholen</button>`+(M?`<button class="chip" data-k="ksys">📍 Koordinatensystem</button>`:'')+Object.entries(TOP).map(([k,t])=>`<button class="chip" data-k="${k}">${esc(t.n)}</button>`).join('');
+qt_.innerHTML=`<button class="chip on" data-k="all">Alles gemischt</button><button class="chip" data-k="fill">✍️ Selber ausfüllen</button><button class="chip" data-k="rep">🔁 Wiederholen</button>`+(I.some(x=>x.t==='ks'||x.fx)?`<button class="chip" data-k="ksys">📍 Koordinatensystem</button>`:'')+Object.entries(TOP).map(([k,t])=>`<button class="chip" data-k="${k}">${esc(t.n)}</button>`).join('');
 const qchips=[...qt_.querySelectorAll('.chip')];
 function setFilter(k){filter=k;qchips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));qStart();$('#qtitle').textContent=k==='ksys'?'Koordinatensystem':k==='all'?'Alles gemischt':k==='fill'?'Selber ausfüllen':k==='rep'?'Wiederholen':TOP[k].n;$('#quiz').classList.add('run');scrollTo(0,0)}
-const QC=M?QC_M:W?QC_W:{all:'#1f4e79',org:'#c53030',eind:'#2b6cb0',besch:'#0987a0',umg:'#2f855a',arb:'#6b46c1',geld:'#c05621',arg:'#b7791f',fall:'#4a5568'};
-const QI=M?QI_M:W?QI_W:{all:'★',org:'1',eind:'2',besch:'2',umg:'3',arb:'4',geld:'5',arg:'6',fall:'7'};
+const QC=E?QC_E:M?QC_M:W?QC_W:{all:'#1f4e79',org:'#c53030',eind:'#2b6cb0',besch:'#0987a0',umg:'#2f855a',arb:'#6b46c1',geld:'#c05621',arg:'#b7791f',fall:'#4a5568'};
+const QI=E?QI_E:M?QI_M:W?QI_W:{all:'★',org:'1',eind:'2',besch:'2',umg:'3',arb:'4',geld:'5',arg:'6',fall:'7'};
 function qHome(){$('#quiz').classList.remove('run');drawQTiles();scrollTo(0,0)}
-function drawQTiles(){const it=[['all','Alles gemischt','15 Aufgaben aus allen Themen'],['fill','✍️ Selber ausfüllen',I.filter(x=>['fill','recall','explain'].includes(x.t)).length+' Aufgaben: Lücken, aus dem Kopf, erklären'],['rep','🔁 Wiederholen',repInfo()]].concat(M?[['ksys','📍 Koordinatensystem',I.filter(x=>x.t==='ks'||x.fx).length+' Aufgaben: Punkte eintragen, ablesen, Schaubilder']]:[]).concat(Object.keys(TOP).map(k=>{const n=I.filter(x=>x.k===k&&!['fill','recall','explain'].includes(x.t)).length,s=ST[k]||{r:0,f:0},t=s.r+s.f;return[k,TOP[k].n,`${n} Aufgaben`+(t?` · <b>${Math.round(s.r/t*100)}% richtig</b>`:'')]}));
+function drawQTiles(){const it=[['all','Alles gemischt','15 Aufgaben aus allen Themen'],['fill','✍️ Selber ausfüllen',I.filter(x=>['fill','recall','explain'].includes(x.t)).length+' Aufgaben: Lücken, aus dem Kopf, erklären'],['rep','🔁 Wiederholen',repInfo()]].concat(I.some(x=>x.t==='ks'||x.fx)?[['ksys','📍 Koordinatensystem',I.filter(x=>x.t==='ks'||x.fx).length+' Aufgaben: Punkte eintragen, ablesen, Schaubilder']]:[]).concat(Object.keys(TOP).map(k=>{const n=I.filter(x=>x.k===k&&!['fill','recall','explain'].includes(x.t)).length,s=ST[k]||{r:0,f:0},t=s.r+s.f;return[k,TOP[k].n,`${n} Aufgaben`+(t?` · <b>${Math.round(s.r/t*100)}% richtig</b>`:'')]}));
  $('#qtiles').innerHTML=it.map(([k,n,d])=>`<button class="tile" data-k="${k}" style="--tc:${QC[k]||'#0f766e'}"><span class="tn">${QI[k]||'✍'}</span><span class="tt"><b>${esc(n)}</b><small>${d}</small></span><span class="tgo">›</span></button>`).join('');
  $('#qtiles').querySelectorAll('.tile').forEach(t=>t.onclick=()=>setFilter(t.dataset.k))}
 $('#qback').onclick=qHome;
@@ -2131,7 +2472,7 @@ $('#weak').onclick=()=>{const w=weakest();setFilter(w||'all')};
 $('#sreset').onclick=()=>{ST={};DN={};try{localStorage.removeItem(SK+'stats');localStorage.removeItem(SK+'done')}catch(e){}drawStats()};
 drawStats();qStart();drawQTiles();
 function drawStart(){let R=0,F=0;const all={},per={};I.forEach(it=>{const id=qid(it);if(all[id])return;all[id]=1;const t=per[it.k]||(per[it.k]={n:0,d:0});t.n++;if(DN[id])t.d++});
- const rows=Object.keys(TOP).map(k=>{const s=ST[k]||{r:0,f:0};R+=s.r;F+=s.f;const c=per[k]||{n:0,d:0};const p=c.n?Math.round(c.d/c.n*100):0;const SN=M?SN_M:W?SN_W:{org:'Organisation',eind:'Eindruck',besch:'Beschwerde',umg:'Kunden',arb:'Gute Arbeit',geld:'Geld wert',arg:'Argumente',fall:'Fall 3'};return`<div><span>${esc(SN[k]||TOP[k].n)}</span><i><b style="width:${p}%"></b></i><span>${c.d?p+'%':'–'}</span></div>`}).join('');
+ const rows=Object.keys(TOP).map(k=>{const s=ST[k]||{r:0,f:0};R+=s.r;F+=s.f;const c=per[k]||{n:0,d:0};const p=c.n?Math.round(c.d/c.n*100):0;const SN=E?SN_E:M?SN_M:W?SN_W:{org:'Organisation',eind:'Eindruck',besch:'Beschwerde',umg:'Kunden',arb:'Gute Arbeit',geld:'Geld wert',arg:'Argumente',fall:'Fall 3'};return`<div><span>${esc(SN[k]||TOP[k].n)}</span><i><b style="width:${p}%"></b></i><span>${c.d?p+'%':'–'}</span></div>`}).join('');
  let N=0,D=0;for(const k in per){N+=per[k].n;D+=per[k].d}const T=R+F,P=N?Math.floor(D/N*100):0;$('#mini').innerHTML=rows;$('#ring').style.setProperty('--p',P);$('#ringp').textContent=P+'%';$('#ringt').textContent=T?`${D} von ${N} Aufgaben geschafft`:'Noch keine Aufgaben gemacht';
  const w=weakest();$('#goont').textContent=w?'Schwächstes Thema: '+TOP[w].n:'Training mit allen Themen starten'}
 $('#goon').onclick=()=>{const w=weakest();setFilter(w||'all');show('quiz');const c=document.querySelector('#qtopics .chip.on');if(c){const q=c.parentElement;q.scrollLeft=c.offsetLeft-q.offsetLeft-12}};
@@ -2150,7 +2491,7 @@ const PLAN=[
 const pad=n=>String(n).padStart(2,'0');const td=new Date(),TODAY=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const getJ=(k,d)=>{try{return JSON.parse(LS.get(k,'')||'null')||d}catch(e){return d}};
-let TESTDAY=LS.get('mathe_testday','2026-12-04');
+let TESTDAY=LS.get(SK+'testday',E?'2026-12-10':'2026-12-04');
 function planGo(a){const [_,k,v,sj]=a;
  if(sj&&sj!==SUB){LS.set('aorg_after',JSON.stringify(a));goSubj(sj);return}
  if(k==='r'){show('regeln');const t=document.querySelector(`#regeln .tile[data-r="${v}"]`);if(t)t.click()}
@@ -2183,7 +2524,7 @@ function drawPlan(){const di=PLAN.findIndex(x=>x.d===TODAY);const D=getJ('aorg_p
 drawPlan();
 
 /* ---------- Fach-Umschalter ---------- */
-const SUBJ={aorg:['AOrg üben','Abläufe im Betrieb'],wiso:['WiSo üben','Wirtschaft und Soziales'],mathe:['Mathe üben','Mathematik']};const SUBK={aorg:'AOrg',wiso:'WiSo',mathe:'Mathe'};
+const SUBJ={aorg:['AOrg üben','Abläufe im Betrieb'],wiso:['WiSo üben','Wirtschaft und Soziales'],mathe:['Mathe üben','Mathematik'],etech:['E-Technik üben','Elektrotechnik']};const SUBK={aorg:'AOrg',wiso:'WiSo',mathe:'Mathe',etech:'E-Technik'};
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 function countdown(){const t=new Date(TESTDAY+'T00:00:00'),n=new Date(TODAY+'T00:00:00'),d=Math.round((t-n)/864e5);const lab=`${WD[t.getDay()]} ${t.getDate()}.${t.getMonth()+1}.`;
  return d>1?`Test in ${d} Tagen (${lab})`:d===1?`Test morgen (${lab})`:d===0?'Heute ist der Test!':`Test war am ${lab}`}
@@ -2197,8 +2538,8 @@ function goSubj(x,back){LS.set('aorg_subj',x);LS.set('aorg_tab','start');try{his
 let LASTP=null;addEventListener('pointerdown',e=>{LASTP=[e.clientX,e.clientY]},true);
 /* Wischen auf der Kopfzeile wechselt das Fach */
 (function(){const h=document.querySelector('header');let x0=null,y0=0;h.addEventListener('touchstart',e=>{if(e.target.closest('.setp,.subjmenu'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
- h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const L=['mathe'],i=L.indexOf(SUB);if(dx<0&&i<L.length-1)goSubj(L[i+1],false);else if(dx>0&&i>0)goSubj(L[i-1],true)}},{passive:true})})();
-function setSubj(x,go){if(x!==SUB){goSubj(x);return}$('#subjt').textContent=SUBJ[x][0];$('#subjp').textContent=SUBJ[x][1]+' · '+countdown();document.body.classList.toggle('s-wiso',x==='wiso');document.body.classList.toggle('s-mathe',x==='mathe');
+ h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const L=['mathe','etech'],i=L.indexOf(SUB);if(dx<0&&i<L.length-1)goSubj(L[i+1],false);else if(dx>0&&i>0)goSubj(L[i-1],true)}},{passive:true})})();
+function setSubj(x,go){if(x!==SUB){goSubj(x);return}$('#subjt').textContent=SUBJ[x][0];$('#subjp').textContent=SUBJ[x][1]+' · '+countdown();document.body.classList.toggle('s-wiso',x==='wiso');document.body.classList.toggle('s-mathe',x==='mathe');document.body.classList.toggle('s-etech',x==='etech');
  sm.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===x));document.querySelectorAll('#sfach button').forEach(b=>b.classList.toggle('on',b.dataset.v===x));if(go!==false)show('start')}
 function menu(o){sm.hidden=!o;sb.setAttribute('aria-expanded',o);if(o)setp(false)}
 sb.onclick=e=>{e.stopPropagation();sb.classList.remove('hint');LS.set('aorg_subjseen','1');menu(sm.hidden)};
@@ -2227,7 +2568,7 @@ applyFont(LS.get('aorg_font','1'));
 let SND=LS.get('aorg_snd','1')==='1';const sw=$('#ssnd');sw.classList.toggle('on',SND);
 sw.onclick=()=>{SND=!SND;LS.set('aorg_snd',SND?'1':'0');sw.classList.toggle('on',SND);if(SND)snd(true)};
 let AC=null;function snd(ok){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.18,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.16);o.connect(g).connect(AC.destination);o.start(t+i*.11);o.stop(t+i*.11+.18)})}catch(e){}}
-const sd=$('#sdate');sd.value=TESTDAY;sd.onchange=()=>{if(!sd.value)return;TESTDAY=sd.value;LS.set('mathe_testday',TESTDAY);setSubj(SUB,false);$('#smsg').textContent='Testtag gespeichert.'};
+const sd=$('#sdate');sd.value=TESTDAY;sd.onchange=()=>{if(!sd.value)return;TESTDAY=sd.value;LS.set(SK+'testday',TESTDAY);setSubj(SUB,false);$('#smsg').textContent='Testtag gespeichert.'};
 let sureB=null;function sure(b){document.querySelectorAll('.setp .act.dz').forEach(x=>{x.classList.remove('sure');x.firstChild.textContent=x.dataset.t||x.firstChild.textContent});sureB=b;if(b){b.dataset.t=b.dataset.t||b.firstChild.textContent;b.classList.add('sure');b.firstChild.textContent='Wirklich? Nochmal tippen'}}
 ['#sstat','#shak'].forEach(id=>{const b=$(id);b.dataset.t=b.firstChild.textContent});
 $('#sstat').onclick=()=>{const b=$('#sstat');if(sureB!==b){sure(b);return}sure(null);ST={};DN={};LS.del(SK+'stats');LS.del(SK+'done');drawStats();drawQTiles();$('#smsg').textContent='Statistik für '+(M?'Mathe':W?'WiSo':'AOrg')+' gelöscht.'};
@@ -2269,7 +2610,7 @@ const D_A=[
  {q:'„Entschuldigen Sie die Unordnung im Schlafzimmer.“',o:['„Kein Problem. Ich bin nur hier im Bad.“','„Ja, sieht wirklich schlimm aus.“','„Bei meiner Oma ist es ordentlicher.“'],e:'Private Angelegenheiten nicht kommentieren oder bewerten. Nur die nötigen Räume betreten.'},
  {q:'(Am Abend fragt ein Freund: „Wie war es heute beim Kunden?“)',o:['„Gut, wir haben ein Bad gemacht.“ (ohne Details zum Kunden)','Alles über die Wohnung und die Fotos erzählen.','Den Namen und die Adresse vom Kunden sagen.'],e:'Informationen über Kunden und ihre Räume nicht an Dritte weitergeben.'}]}
 ];
-const D=M?D_M:W?D_W:D_A;
+const D=E?D_E:M?D_M:W?D_W:D_A;
 let gd=0,gs=0,gok=0;
 const gt=$('#gtopics');gt.innerHTML=D.map((d,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${esc(d.n)}</button>`).join('');
 gt.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{gt.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y===c));gStart(+c.dataset.i)});
@@ -2334,7 +2675,7 @@ const ids=Object.keys(secs);
 const bot=document.createElement('div');bot.className='rnav';bot.id='rnavBot';
 bot.innerHTML='<button class="btn ghost" data-home>← Alle Themen</button><button class="btn" id="rnext">Nächstes Thema →</button>';
 const row=R.querySelector(':scope>.row');(row?row:R.lastChild).before(bot);
-const TK=window.MATHE?{r1:['sw','Funktionen und Schreibweise'],r2:['dw','Definitions- und Wertemenge'],r3:['koo','Koordinatensystem'],r4:['pot','Potenzfunktionen'],r5:['poly','Polynomfunktionen'],r6:['sym','Symmetrie'],r7:['basis','Terme und Gleichungen']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
+const TK=window.ETECH?{r1:['sich','Sicherheit'],r2:['werk','Werkzeug'],r3:['mess','Messgeräte'],r4:['grund','Ohmsches Gesetz'],r5:['reihe','Reihenschaltung'],r6:['para','Parallelschaltung'],r7:['gem','Gemischte Schaltungen'],r8:['leist','Leistung und Arbeit']}:window.MATHE?{r1:['sw','Funktionen und Schreibweise'],r2:['dw','Definitions- und Wertemenge'],r3:['koo','Koordinatensystem'],r4:['pot','Potenzfunktionen'],r5:['poly','Polynomfunktionen'],r6:['sym','Symmetrie'],r7:['basis','Terme und Gleichungen']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
 const GB=R.querySelector(':scope>.row [data-go="quiz"]');
 function setTrain(id){if(!GB)return;const t=TK[id];GB.textContent=t?'Übungen zu '+t[1]+' →':'Weiter zum Training →';GB.dataset.k=t?t[0]:'all'}
 if(GB)GB.addEventListener('click',()=>{const k=GB.dataset.k||'all';const c=document.querySelector('#qtopics .chip[data-k="'+k+'"]');if(c){c.click();const q=c.parentElement;q.scrollLeft=c.offsetLeft-q.offsetLeft-12}window.scrollTo({top:0,behavior:'instant'})});
@@ -2375,7 +2716,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='32',busy=false;
+(function(){var V='33',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
