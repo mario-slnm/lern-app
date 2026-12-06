@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="41">
+<meta name="app-version" content="42">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -823,6 +823,50 @@ nav.tabbar button[data-t=lernplan]{display:none!important}
 body.s-etech{--cu:light-dark(#434190,#a3a8f0);--cuS:light-dark(#e6e8fb,#22244a)}
 body.s-etech .subj i{background:#4c51bf!important;color:#fff!important}
 .swp.etech{background:#4c51bf}
+.kv .k-dia{position:relative;border:2px dashed var(--line);border-radius:16px;padding:14px 10px 30px;margin:4px 0 10px}
+.kv .k-dia .k-ctx{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);font-style:italic}
+.kv .k-flow{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:6px}
+.kv .k-node{border:2px solid #2b6cb0;border-radius:14px;padding:10px 4px;text-align:center;font-weight:800;background:light-dark(#ebf4ff,#1c2a3d)}
+.kv .k-node span{display:block;font-size:26px;line-height:1.1}
+.kv .k-ar{text-align:center;font-size:13px;line-height:1.2;color:var(--mute)}
+.kv .k-ar b{display:block;color:var(--ink);font-size:13px}
+.kv .k-ar i{font-style:normal;font-size:20px;color:#2b6cb0;display:block}
+.kv .k-merk{border-radius:14px;padding:10px 12px;background:light-dark(#fff3c4,#3a3214);border:2px solid #d69e2e;margin-top:10px}
+.kv .k-merk b:first-child{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#b7791f}
+.kv .k-c2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv .k-c4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv .k-big{font-size:30px;line-height:1;display:block;margin-bottom:4px}
+.kv .k-lv{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:70px;margin:6px 0}
+.kv .k-p{font-size:34px;line-height:1}
+.kv .k-step{display:inline-block;background:light-dark(#e2e8f0,#2d3748);border-radius:6px;width:34px}
+.kv .k-sq{display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:stretch;margin:8px 0}
+.kv .k-sq .k-mid{grid-column:2;grid-row:2;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;text-align:center;font-weight:800;padding:10px 6px;font-size:16px}
+.kv .k-side{border-radius:12px;padding:8px;font-size:13px;line-height:1.3;text-align:center}
+.kv .k-side b{display:block;font-size:14px;margin-bottom:2px}
+.kv .k-t{grid-column:1/4;grid-row:1;background:light-dark(#ebf4ff,#1c2a3d);border:2px solid #2b6cb0}
+.kv .k-l{grid-column:1;grid-row:2;background:light-dark(#fff6e5,#3a2d14);border:2px solid #e6a23c}
+.kv .k-r{grid-column:3;grid-row:2;background:light-dark(#faf0ff,#2d1f3d);border:2px solid #6b46c1}
+.kv .k-b{grid-column:1/4;grid-row:3;background:light-dark(#e6f4ea,#16301f);border:2px solid #2f855a}
+.kv .k-ear{display:grid;grid-template-columns:42px 1fr;gap:8px;align-items:center;border:2px solid var(--kc);border-radius:14px;padding:8px 10px;margin-bottom:8px;background:var(--card)}
+.kv .k-ear .k-big{margin:0;text-align:center}
+.kv .k-ear b{color:var(--kc)}
+.kv .k-ear.k-warn{background:light-dark(#fff5f5,#3b1d1d)}
+.kv .k-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.kv .k-no,.kv .k-yes{border-radius:12px;padding:8px 10px;font-size:14px}
+.kv .k-no{background:light-dark(#fff5f5,#3b1d1d);border:2px solid #c53030}
+.kv .k-yes{background:light-dark(#e6f4ea,#16301f);border:2px solid #2f855a}
+.kv .k-no b,.kv .k-yes b{display:block;font-size:13px}
+.kv .k-chk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kv .k-chk li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px}
+.kv .k-pers{border:2px solid var(--kc);border-radius:14px;padding:10px;text-align:center;background:var(--card)}
+.kv .k-pers b{display:block}.kv .k-pers small{color:var(--mute);font-size:13px}
+.kv .k-tl{border-left:3px solid var(--line);margin-left:12px;padding-left:14px}
+.kv .k-tl div{position:relative;margin:0 0 8px;font-size:14px}
+.kv .k-tl div:before{content:"";position:absolute;left:-21px;top:4px;width:11px;height:11px;border-radius:50%;background:#b7791f}
+.kv .k-chain{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.kv .k-chain>div{border-radius:12px;padding:8px 10px;text-align:center;font-weight:700}
+.kv .k-chain .k-arw{padding:0;font-size:20px;color:var(--mute)}
+.k-det{margin:18px 0 6px;font:700 15px Barlow,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--line);padding-top:12px}
 body.s-deutsch #regeln table.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;border:0;background:none;width:100%;margin:6px 0}
 body.s-deutsch #regeln table.qs>tbody{display:contents}
 body.s-deutsch #regeln table.qs.k1{grid-template-columns:1fr}
@@ -1179,7 +1223,13 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r2" class="rh">2. Sender-Empfänger-Modell</h2>
-<div class="mb"><h2><i>1</i><span>Das Modell</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Das Schaubild</h4>
+<div class="k-dia"><div class="k-flow"><div class="k-node"><span>🙋</span>Sender</div><div class="k-ar"><b>Nachricht</b><i>──▶</i>verbal / nonverbal<i>◀──</i><b>Reaktion / Feedback</b></div><div class="k-node"><span>🙆</span>Empfänger</div></div><div class="k-ctx">situativer Kontext: Ort, Zeit, Stimmung</div></div>
+<h4>Verbal oder nonverbal?</h4>
+<div class="k-c2"><div class="k-cd"><span class="k-big">💬</span><b>verbal</b><small>mit Worten: Satz, Frage, Begrüßung</small></div><div class="k-cd" style="border-color:#0987a0"><span class="k-big">👀✋</span><b>nonverbal</b><small>Mimik, Gestik, Augenkontakt, Körperhaltung</small></div></div>
+<div class="k-merk"><b>Merksatz</b>„Man kann nicht nicht kommunizieren.“ (Watzlawick) Auch Schweigen oder Kaugummi kauen sagt etwas.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Das Modell</span></h2>
 <div class="box b" style="text-align:center"><b>Sender</b> ── Nachricht (verbal / nonverbal) ──▶ <b>Empfänger</b><br><b>Sender</b> ◀── Reaktion / Feedback ── <b>Empfänger</b><br><i>alles im situativen Kontext</i></div>
 <h2><i>2</i><span>Verbal und nonverbal</span></h2>
 <div class="two"><div class="box o"><h3>verbal</h3>mit Worten: Sätze, Fragen, Begrüßung</div><div class="box g"><h3>nonverbal</h3>ohne Worte: Mimik, Gestik, Augenkontakt, Handbewegung, Körpersprache</div></div>
@@ -1187,13 +1237,22 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r3" class="rh">3. Schwierigkeiten beim Kommunizieren</h2>
-<div class="mb"><h2><i>1</i><span>Die 4 Gründe</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>4 Gründe, warum ein Gespräch schwierig wird</h4>
+<div class="k-c4"><div class="k-cd"><span class="k-big">👥</span><b>Partner</b><small>Mimik falsch gedeutet, falscher Ton</small><div class="k-bub">„Warum guckst du so?“</div></div><div class="k-cd" style="border-color:#0987a0"><span class="k-big">💸</span><b>Thema</b><small>Privates am Arbeitsplatz, Geldnot</small><div class="k-bub">„Chef, ich brauch einen Vorschuss …“</div></div><div class="k-cd" style="border-color:#2f855a"><span class="k-big">😴</span><b>Verfassung</b><small>morgens müde, schon wichtige Themen</small><div class="k-bub">„Jetzt nicht, ich bin noch nicht wach.“</div></div><div class="k-cd" style="border-color:#6b46c1"><span class="k-big">⏱️</span><b>Situation</b><small>in Eile</small><div class="k-bub">„Ich muss los, schnell!“</div></div></div>
+<div class="k-merk"><b>Eselsbrücke</b><b style="font-size:18px;display:inline">P</b>artner · <b style="font-size:18px;display:inline">T</b>hema · <b style="font-size:18px;display:inline">V</b>erfassung · <b style="font-size:18px;display:inline">S</b>ituation: „Peter trinkt viel Saft.“</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Die 4 Gründe</span></h2>
 <table class="qs"><tr><th>1. Partner</th><td>Probleme mit dem Kommunikationspartner, z. B. Mimik und Gestik falsch gedeutet, falscher Ton</td></tr><tr><th>2. Thema</th><td>unangenehme oder schwierige Themen, z. B. Privates am Arbeitsplatz, Geldnot</td></tr><tr><th>3. Verfassung</th><td>eigene Verfassung, z. B. morgens schon wichtige Themen</td></tr><tr><th>4. Situation</th><td>z. B. in Eile</td></tr></table>
 <div class="box g" style="margin-top:10px">Eselsbrücke: <b>P</b>artner · <b>T</b>hema · <b>V</b>erfassung · <b>S</b>ituation</div>
 </div>
 
 <h2 id="r4" class="rh">4. Symmetrisch und komplementär</h2>
-<div class="mb"><h2><i>1</i><span>Die beiden Arten</span></h2>
+<div class="mb"><div class="kv" lang="de"><div class="k-c2"><div class="k-cd" style="border-color:#2b6cb0;text-align:center"><b>symmetrisch</b><div class="k-lv"><span class="k-p">🧑</span><b style="font-size:26px">=</b><span class="k-p">🧑</span></div><small>auf Augenhöhe, gleichrangig, ausgewogen</small><div class="k-bub">Kollege zu Kollege</div></div><div class="k-cd" style="text-align:center"><b>komplementär</b><div class="k-lv"><span style="display:flex;flex-direction:column;align-items:center"><span class="k-p">🧑‍🏫</span><span class="k-step" style="height:22px"></span></span><span class="k-p">🧑</span></div><small>oben und unten, Primär- und Sekundärposition</small><div class="k-bub">Chef zu Azubi</div></div></div>
+<div class="k-merk"><b>Wichtig</b>Komplementär ist <b style="display:inline;font-size:inherit;text-transform:none;letter-spacing:0;color:inherit">keine Wertung</b>: nicht „stark“ und „schwach“, nur verschiedene Rollen.</div>
+<h4>⚡ Wann wird es zum Konflikt?</h4>
+<div class="k-c2"><div class="k-tm"><b>symmetrisch</b><small>Einer will mehr sein, der andere holt auf → <b style="display:inline">Eskalation</b></small></div><div class="k-tm" style="border-color:#c05621"><b>komplementär</b><small>Einer stellt die Position des „Oberen“ infrage</small></div></div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Die beiden Arten</span></h2>
 <div class="two"><div class="box b"><h3>symmetrisch</h3>gleichrangige Position · Streben nach Gleichheit, ebenbürtig · Verhältnis ausgewogen · beide lenken das Gespräch gleich<br><i>Arbeitskollegen, gleichaltrige Geschwister, Ärzte unter sich</i></div><div class="box o"><h3>komplementär</h3>Primär- und Sekundärposition · Akzeptanz der Verschiedenheit · Hierarchie (Status, Wissen, Position)<br><i>Mutter/Kind, Arzt/Patient, Lehrer/Schüler, Chef/Mitarbeiter</i></div></div>
 <div class="box g" style="margin-top:10px">Komplementär ist <b>keine Wertung</b>: nicht „stark“ oder „schwach“, nur unterschiedliche Positionen, die akzeptiert werden.</div>
 <h2><i>2</i><span>Konflikte</span></h2>
@@ -1203,7 +1262,13 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r5" class="rh">5. Kommunikationsquadrat</h2>
-<div class="mb"><h2><i>1</i><span>Schulz von Thun</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Das Quadrat zum Ausfüllen</h4>
+<div class="k-sq"><div class="k-side k-t"><b>📄 Sachinhalt</b>Die Ampel ist grün.</div><div class="k-side k-l"><b>🙋 Selbst­kundgabe</b>Ich bin in Eile.</div><div class="k-mid">„Du, da vorne ist grün!“</div><div class="k-side k-r"><b>👉 Appell</b>Gib Gas!</div><div class="k-side k-b"><b>🤝 Beziehungshinweis</b>Ich zweifle an deinem Fahren.</div></div>
+<h4>Die 4 Prüffragen</h4>
+<div class="k-c4"><div class="k-cd" style="border-color:#2b6cb0"><b>📄 Sache</b><small>Worüber informiere ich?</small></div><div class="k-cd"><b>🙋 Selbst</b><small>Was zeige ich von mir?</small></div><div class="k-cd" style="border-color:#2f855a"><b>🤝 Beziehung</b><small>Was halte ich von dir?</small></div><div class="k-cd" style="border-color:#6b46c1"><b>👉 Appell</b><small>Was sollst du tun?</small></div></div>
+<div class="k-merk"><b>Merksatz</b>Der Sender spricht mit <b style="display:inline;font-size:inherit;text-transform:none;letter-spacing:0;color:inherit">vier Schnäbeln</b>, jede Nachricht hat alle 4 Seiten gleichzeitig.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Schulz von Thun</span></h2>
 <div class="box b">Friedemann Schulz von Thun (1981) hat den <b>Beziehungsaspekt von Watzlawick</b> feiner unterteilt. Jede Äußerung enthält <b>gleichzeitig vier Botschaften</b>, der Sender spricht <b>„mit vier Schnäbeln“</b>.</div>
 <table class="qs" style="margin-top:10px"><tr><th>Sachinhalt</th><td>Welche sachlichen Inhalte werden übermittelt? · <i>Wahrheit</i></td></tr><tr><th>Selbstkundgabe</th><td>Was teile ich über mich selbst mit? · <i>Wahrhaftigkeit, Authentizität</i> · früher „Selbstoffenbarung“</td></tr><tr><th>Beziehungshinweis</th><td>Was halte ich von meinem Partner, wie stehe ich zu ihm? · <i>Akzeptanz</i></td></tr><tr><th>Appell</th><td>Wozu möchte ich meinen Partner veranlassen? · <i>Wirksamkeit</i></td></tr></table>
 <h2><i>2</i><span>Beispiel: „Du, da vorne ist grün!“</span></h2>
@@ -1213,7 +1278,14 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r6" class="rh">6. Mit vier Ohren hören</h2>
-<div class="mb"><h2><i>1</i><span>Der Empfänger entscheidet</span></h2>
+<div class="mb"><div class="kv" lang="de"><div class="k-bub" style="font-size:15px;margin:0 0 10px">Frau: „So selten, wie du zu Hause bist, da leiden die Kinder auch schon darunter!“</div>
+<div class="k-ear" style="--kc:#2b6cb0"><span class="k-big">📄</span><div><b>Sach-Ohr</b><br>„Woran machst du fest, dass die Kinder leiden?“</div></div>
+<div class="k-ear" style="--kc:#e6a23c"><span class="k-big">🙋</span><div><b>Selbstkundgabe-Ohr</b><br>„Fühlst du dich allein gelassen?“</div></div>
+<div class="k-ear k-warn" style="--kc:#c53030"><span class="k-big">⚡</span><div><b>Beziehungs-Ohr · Streitgefahr!</b><br>hört „Du bist ein schlechter Vater!“ → „Meinst du, Überstunden machen mir Spaß?“</div></div>
+<div class="k-ear" style="--kc:#6b46c1"><span class="k-big">👉</span><div><b>Appell-Ohr</b><br>„Lass uns am Wochenende eine Fahrradtour machen!“</div></div>
+<div class="k-merk"><b>Merksatz</b>Der <b style="display:inline;font-size:inherit;text-transform:none;letter-spacing:0;color:inherit">Empfänger</b> entscheidet, welches Ohr anspringt. Er „kann nicht nicht auswählen“.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Der Empfänger entscheidet</span></h2>
 <div class="box b">Der Empfänger hört <b>„mit vier Ohren“</b> und entscheidet selbst, auf welche Botschaft er reagiert. Eine Botschaft dominiert, aber er erkennt sie oft nicht → <b>Fehlinterpretationen</b>.<br>„Er kann nicht nicht auswählen.“ Er reagiert immer auf eine Seite, bewusst oder unbewusst.</div>
 <h2><i>2</i><span>„So selten, wie du zu Hause bist, da leiden die Kinder auch schon darunter!“</span></h2>
 <table class="qs"><tr><th>Sach-Ohr</th><td>„Woran machst du fest, dass die Kinder leiden?“</td></tr><tr><th>Selbstkundgabe-Ohr</th><td>„Fühlst du dich sehr allein gelassen mit den Kindern?“</td></tr><tr><th>Beziehungs-Ohr</th><td>hört „Du bist ein schlechter Vater!“ → „Meinst du, Überstunden machen mir Spaß?“ <b>Gefahr: Streit</b></td></tr><tr><th>Appell-Ohr</th><td>hört „Kümmere dich mehr!“ → „Lass uns am Wochenende eine Fahrradtour machen!“</td></tr></table>
@@ -1222,13 +1294,26 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r7" class="rh">7. Höflich kommunizieren</h2>
-<div class="mb"><h2><i>1</i><span>Ton, Wortwahl, Ich-Botschaften</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Vorher ✗ und nachher ✓</h4>
+<div class="k-vs"><div class="k-no"><b>✗ Du-Botschaft</b>„Du legst nie das Werkzeug zurück!“</div><div class="k-yes"><b>✓ Ich-Botschaft</b>„Mich ärgert es, wenn ich es suchen muss.“</div></div>
+<div class="k-vs"><div class="k-no"><b>✗ Gegen-Vorwurf</b>„Das war bestimmt der Praktikant.“</div><div class="k-yes"><b>✓ sachlich</b>„Danke, ich räume die Akte gleich ein.“</div></div>
+<div class="k-vs"><div class="k-no"><b>✗ genervt</b>„Was wollen Sie denn schon wieder?“</div><div class="k-yes"><b>✓ freundlich</b>„Wie kann ich Ihnen helfen?“</div></div>
+<h4>Checkliste</h4>
+<ul class="k-chk"><li>✅ ruhiger Ton</li><li>✅ passende Wortwahl</li><li>✅ ausreden lassen</li><li>✅ Blickkontakt</li><li>❌ Kaugummi kauen</li><li>❌ unterbrechen</li></ul></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Ton, Wortwahl, Ich-Botschaften</span></h2>
 <div class="two"><div class="box r"><h3>Du-Botschaft ✗</h3>„Du legst nie das Werkzeug zurück!“</div><div class="box g"><h3>Ich-Botschaft ✓</h3>„Mich ärgert es, wenn ich das Werkzeug suchen muss.“</div></div>
 <div class="box b" style="margin-top:10px"><b>Höflich:</b> ruhiger Ton, passende Wortwahl, zuhören, ausreden lassen, Blickkontakt, nachfragen.<br><b>Unhöflich:</b> Kaugummi kauen, unterbrechen, Vorwürfe, genervter Ton.<br><b>Tipp:</b> Auf einen Vorwurf mit dem Sach- oder Appell-Ohr antworten, nicht mit einem Gegen-Vorwurf.</div>
 </div>
 
 <h2 id="r8" class="rh">8. Textauszug „Der Vorleser“</h2>
-<div class="mb"><h2><i>1</i><span>Worum geht es?</span></h2>
+<div class="mb"><div class="kv" lang="de"><div class="k-c2"><div class="k-pers" style="--kc:#c05621"><span class="k-big">🧑‍✈️</span><b>Hanna</b><small>36, Straßenbahnschaffnerin</small></div><div class="k-pers" style="--kc:#2b6cb0"><span class="k-big">🧑‍🎓</span><b>Michael</b><small>Schüler, wird nicht versetzt</small></div></div>
+<h4>Was passiert?</h4>
+<div class="k-tl"><div>Michael nennt das Lernen „blöd“.</div><div>Hanna: „Raus aus meinem Bett!“</div><div>Sie <b>spielt nonverbal die Schaffnerin vor</b>: abreißen, knipsen, Wechselgeld.</div><div>Michael ist wie betäubt und entschuldigt sich.</div><div>Er darf wiederkommen, wenn er vorher lernt.</div></div>
+<h4>Die Beurteilung als Kette</h4>
+<div class="k-chain"><div style="background:light-dark(#ebf4ff,#1c2a3d)">Liebespaar → eigentlich symmetrisch</div><div class="k-arw">↓</div><div style="background:light-dark(#fff6e5,#3a2d14)">Alter + Hanna wie Erziehungsberechtigte → komplementär</div><div class="k-arw">↓</div><div style="background:light-dark(#fff5f5,#3b1d1d)">Michael akzeptiert das nicht → Konflikt</div></div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Worum geht es?</span></h2>
 <div class="box b">Roman von <b>Bernhard Schlink</b>. Der Schüler <b>Michael</b> hat eine Beziehung mit <b>Hanna</b> (36, Straßenbahnschaffnerin). Er gesteht, dass er nicht versetzt wird, und nennt das Lernen „blöd“.</div>
 <h2><i>2</i><span>Die Fragen und Antworten</span></h2>
 <table class="qs"><tr><th>a) Was will Hanna sagen?</th><td>Seine Schularbeit ist nicht blöd, ihre eintönige Arbeit ist viel „blöder“. Er soll lernen. Sie <b>spielt nonverbal die Schaffnerin vor</b> (Fahrscheine abreißen, knipsen, Wechselgeld), weil das anschaulicher und eindringlicher ist als Worte.</td></tr><tr><th>b) Michaels Reaktion</th><td>Er ist <b>wie betäubt</b>, entschuldigt sich, verspricht zu arbeiten, versteht die Situation aber nicht („War es ihr um mich zu tun? Oder um sich?“).</td></tr><tr><th>c) Beurteilung</th><td>Als Liebespaar eigentlich <b>symmetrisch</b>. Durch den <b>Altersunterschied</b> und Hannas <b>Rolle wie eine Erziehungsberechtigte</b> ist es aber <b>komplementär</b>. Michael <b>akzeptiert das nicht</b>: „Sie hatte kein Recht, von mir zu fordern …“ → Konflikt.</td></tr></table>
@@ -3150,7 +3235,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='41',busy=false;
+(function(){var V='42',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
