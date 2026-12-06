@@ -1,6 +1,6 @@
 /* Lern-App: offline verfügbar. Seite zuerst aus dem Netz (damit Updates
    ankommen), sonst aus dem Speicher. Bilder und Schriften aus dem Speicher. */
-var CACHE='lernen-v38';
+var CACHE='lernen-v39';
 var CORE=['./','index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}));
