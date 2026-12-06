@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="40">
+<meta name="app-version" content="41">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -823,6 +823,15 @@ nav.tabbar button[data-t=lernplan]{display:none!important}
 body.s-etech{--cu:light-dark(#434190,#a3a8f0);--cuS:light-dark(#e6e8fb,#22244a)}
 body.s-etech .subj i{background:#4c51bf!important;color:#fff!important}
 .swp.etech{background:#4c51bf}
+body.s-deutsch #regeln table.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;border:0;background:none;width:100%;margin:6px 0}
+body.s-deutsch #regeln table.qs>tbody{display:contents}
+body.s-deutsch #regeln table.qs.k1{grid-template-columns:1fr}
+body.s-deutsch #regeln table.qs tr{display:block;border:2px solid var(--kc,#e6a23c);border-radius:14px;padding:10px 12px;background:var(--card)}
+body.s-deutsch #regeln table.qs tr:nth-child(4n+2){--kc:#0987a0}body.s-deutsch #regeln table.qs tr:nth-child(4n+3){--kc:#2f855a}body.s-deutsch #regeln table.qs tr:nth-child(4n+4){--kc:#6b46c1}
+body.s-deutsch #regeln table.qs th,body.s-deutsch #regeln table.qs td{display:block;border:0!important;padding:0!important;background:none!important;text-align:left;width:auto!important;min-width:0!important;white-space:normal!important}
+body.s-deutsch #regeln table.qs th{color:var(--kc,#e6a23c);font:800 16px Barlow,sans-serif;margin-bottom:4px;hyphens:auto}
+body.s-deutsch #regeln table.qs td{font-size:15px;line-height:1.4;hyphens:auto;overflow-wrap:break-word}
+
 .kv{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;font:16px/1.4 Barlow,system-ui,sans-serif;color:var(--ink)}
 .kv .k-c3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kv .k-cd{border:2px solid #e6a23c;border-radius:14px;padding:10px 8px;background:var(--card)}
@@ -1539,7 +1548,7 @@ if(E){document.body.classList.add('s-etech');const R=document.getElementById('re
  document.getElementById('gtile').innerHTML='Fälle<small><br>Schritt für Schritt</small>';
  document.getElementById('qintro').innerHTML='Gemischte Aufgaben: Auswahl, Richtig/Falsch, Zuordnen, Rechnen und Kennlinien. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';
  setTimeout(()=>{try{ksFigs(document)}catch(e){console.error(e)}},0);}
-if(DE){document.body.classList.add('s-deutsch');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('dregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('dspick').innerHTML;
+if(DE){document.body.classList.add('s-deutsch');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('dregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('dspick').innerHTML;R.querySelectorAll('table.qs').forEach(t=>{if([...t.querySelectorAll('td')].some(td=>td.textContent.length>80))t.classList.add('k1')});
  document.getElementById('gintro').innerHTML='Die Beispiele aus deinen Blättern Schritt für Schritt: Ampel, Akte, Übersetzung, Vorleser. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
  document.getElementById('gtile').innerHTML='Fälle<small><br>Schritt für Schritt</small>';
  document.getElementById('qintro').innerHTML='Gemischte Aufgaben zu deinen Kommunikations-Blättern: Auswahl, Richtig/Falsch, Zuordnen, Einordnen und Erklären. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
@@ -3141,7 +3150,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='40',busy=false;
+(function(){var V='41',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
