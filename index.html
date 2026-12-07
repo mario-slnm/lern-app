@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="47">
+<meta name="app-version" content="48">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -29,6 +29,12 @@ body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 
 header{background:var(--cu);color:#fff;padding:22px max(5vw,16px) 0}
 header h1{font:700 clamp(32px,6vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px;text-wrap:balance}
 header p{margin:0 0 14px;opacity:.92}
+#subjp{display:none}
+body:not([data-tab=start]) .blkbar{display:none!important}
+.blkbar{display:flex;gap:8px;margin-right:64px!important;overflow-x:auto;margin:8px 0 14px;padding-bottom:2px;scrollbar-width:none}.blkbar::-webkit-scrollbar{display:none}
+.blk{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1.5px solid color-mix(in srgb,currentColor 22%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;border-radius:16px;padding:6px 14px;font:600 14px/1.25 Barlow,sans-serif;cursor:pointer;flex-wrap:wrap;row-gap:1px;text-align:left;max-width:100%}
+.blk b{font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--cu)}.blk small{opacity:.65;font-size:12.5px;flex-basis:100%}
+.blk.on{border-color:var(--cu);background:color-mix(in srgb,var(--cu) 12%,transparent)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav button{font:600 17px Barlow,sans-serif;border:0;border-radius:10px 10px 0 0;padding:12px 18px;min-height:48px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
 nav button[aria-selected=true]{background:var(--bg);color:var(--cu)}
@@ -909,19 +915,33 @@ svg.ckt{width:100%;max-width:360px;display:block;margin:0 auto;background:var(--
 svg.ckt path{fill:none;stroke:var(--ink);stroke-width:2}svg.ckt rect{fill:var(--cuS);stroke:var(--ink);stroke-width:2}
 svg.ckt text{font:600 13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
 nav.tabbar,html.ios nav.tabbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-</style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=({wiso:'WiSo',mathe:'Mathe',etech:'E-Technik',deutsch:'Deutsch'}[o.s]||'AOrg');document.body.appendChild(d);
+.subjmenu .hidtog{all:unset;cursor:pointer;padding:10px 16px;color:var(--mute);font:600 15px Barlow,sans-serif;border-top:1px solid var(--line);margin-top:2px}
+.subjmenu button.hid{display:none}.subjmenu.showhid button.hid{display:grid;opacity:.55}
+.subjmenu button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.subjmenu button.lp{transform:scale(.97);transition:transform .2s}
+.hpop{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:24px}
+.hpop>div{background:var(--card);color:var(--ink);border-radius:18px;min-width:260px;max-width:340px;width:100%;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.hpop h5{margin:0;padding:16px 18px 8px;font:700 20px Barlow,sans-serif}.hpop p{margin:0;padding:0 18px 10px;color:var(--mute);font-size:14px}
+.hpop button{all:unset;display:block;box-sizing:border-box;width:100%;padding:14px 18px;border-top:1px solid var(--line);font:600 17px Barlow,sans-serif;cursor:pointer}
+.hpop button.red{color:#d0302f}.hpop button.mute{color:var(--mute)}
+.fsw{padding:4px 2px 8px;border-top:1px solid var(--line)}.fsw>span{display:block;padding:8px 0 2px;font-weight:600}.fsw .sr{border:0;padding:6px 2px}.fsw small{display:block;color:var(--mute);font-size:12.5px}
+body.s-inst{--cu:light-dark(#0f766e,#5eead4);--cuS:light-dark(#dff5f1,#12302c)}
+body.s-inst .subj i{background:#0f766e!important;color:#fff!important}
+.swp.inst{background:#0f766e}
+.subjmenu button[data-s=inst] b{color:light-dark(#0f766e,#5eead4)}.subjmenu button[data-s=inst].on{background:light-dark(#dff5f1,#12302c)}
+</style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=({wiso:'WiSo',mathe:'Mathe',etech:'E-Technik',deutsch:'Deutsch',inst:'Installation'}[o.s]||'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
 if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,30)})}catch(e){}})();</script>
-<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button><button type="button" data-s="etech"><b>E-Technik</b><small>Elektrotechnik</small><em>✓</em></button><button type="button" data-s="deutsch"><b>Deutsch</b><small>Deutsch und Kommunikation</small><em>✓</em></button></div>
+<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="deutsch"><b>Deutsch</b><small>Deutsch und Kommunikation</small><em>✓</em></button><button type="button" data-s="etech"><b>E-Technik</b><small>Elektrotechnik</small><em>✓</em></button><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button><button type="button" data-s="aorg"><b>AOrg</b><small>Abläufe im Betrieb</small><em>✓</em></button><button type="button" data-s="wiso"><b>WiSo</b><small>Wirtschaft und Soziales</small><em>✓</em></button><button type="button" data-s="inst"><b>Installation</b><small>IT bei Herrn Steinle</small><em>✓</em></button></div>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><div class="setp" id="setp" hidden><h4>⚙️ Einstellungen<button type="button" id="setx" aria-label="Schließen">✕</button></h4>
-<div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="mathe">Mathe</button><button type="button" data-v="etech">E-Technik</button><button type="button" data-v="deutsch">Deutsch</button></div></div>
+<div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="deutsch">Deutsch</button><button type="button" data-v="etech">E-Tech</button><button type="button" data-v="mathe">Mathe</button><button type="button" data-v="aorg">AOrg</button><button type="button" data-v="wiso">WiSo</button><button type="button" data-v="inst">Inst.</button></div></div>
 <div class="sr"><span>Aussehen</span><div class="seg" id="sthem"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Hell</button><button type="button" data-v="dark">Dunkel</button></div></div>
 <div class="sr"><span>Schriftgröße</span><div class="seg" id="sfont"><button type="button" data-d="-1" aria-label="Schrift kleiner">A−</button><button type="button" data-d="0" id="sfval" aria-label="Normale Größe">100 %</button><button type="button" data-d="1" aria-label="Schrift größer">A+</button></div></div>
-<div class="sr"><span>Mathe anzeigen<small>ausgeschaltet: Mathe ist versteckt, dein Stand bleibt gespeichert</small></span><button type="button" class="sw" id="smathe" aria-label="Mathe ein- oder ausblenden"></button></div>
+<div class="sr" style="display:none"><span>Mathe anzeigen<small>ausgeschaltet: Mathe ist versteckt, dein Stand bleibt gespeichert</small></span><button type="button" class="sw" id="smathe" aria-label="Mathe ein- oder ausblenden"></button></div>
 <div class="sr"><span>Ton bei richtig/falsch</span><button type="button" class="sw" id="ssnd" aria-label="Ton an oder aus"></button></div>
 <div class="sr"><span>Testtag<small>für Lernplan und Countdown</small></span><input type="date" id="sdate"></div>
-<button type="button" class="act blue" id="sgcal">Testtag in Google Kalender eintragen<span>›</span></button>
+<button type="button" class="act blue" id="sgcal">Testtag in den Kalender eintragen<span>›</span></button>
 <button type="button" class="act blue" id="splan">↻ Lernplan neu verteilen<span>›</span></button>
 <p class="small" style="margin:0 2px 6px">Was an vergangenen Tagen nicht abgehakt ist, kommt auf die nächsten Tage bis zum Test.</p>
 <button type="button" class="act dz" id="sstat">Statistik löschen<span>›</span></button>
@@ -1193,6 +1213,18 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 <tr><th>Geld wert</th><td>Kosten (Bauteil + Dienstleistung) gegen Nutzen (Beratung, Gerät, Montage, Material, Gewährleistung)</td></tr>
 <tr><th>Fall 3</th><td>ehrlich, entschuldigen, Grund zeigen, realistische Zeit, Kosten offen sagen</td></tr></table></div>
 </section>
+<template id="iregeln"><div id="sabot"></div><div id="jump" class="home"><p class="hint">Wähle ein Thema aus:</p><div class="tiles">
+<button class="tile" data-r="r1" style="--tc:#0f766e"><span class="tn">1</span><span class="tt"><b>Erste Schritte</b><small>Platz für deine Blätter von Herrn Steinle</small></span><span class="tgo">›</span></button>
+</div></div><div class="rnav" id="rnavTop"><button class="btn ghost" data-home>← Alle Themen</button></div>
+
+<h2 id="r1" class="rh">1. Erste Schritte</h2>
+<div class="mb"><h2><i>1</i><span>Dein Fach</span></h2>
+<div class="box b"><h3>Installation bei Herrn Steinle</h3>Raum <b>W308</b><br>Montag 09:45–11:15 und 12:15–13:45<br>Freitag 14:00–15:30</div>
+<div class="box" style="margin-top:10px">Hier kommen die Regeln aus deinen Blättern rein. Schick ein Foto von deinem Blatt, dann werden daraus Regeln und Übungsfragen.</div></div>
+
+<div class="row"><button class="btn" data-go="quiz">Weiter zum Training →</button></div>
+</template>
+<template id="ispick"><table class="qs"><tr><th>Raum</th><td>W308</td></tr><tr><th>Zeiten</th><td>Mo 09:45–11:15 und 12:15–13:45 · Fr 14:00–15:30</td></tr><tr><th>Regeln</th><td>kommen mit deinen Blättern</td></tr></table></template>
 <template id="dregeln"><div id="sabot"></div><div id="jump" class="home"><p class="hint">Wähle ein Thema aus:</p><div class="tiles">
 <button class="tile" data-r="r1" style="--tc:#b83280"><span class="tn">1</span><span class="tt"><b>Kommunikationskompetenz</b><small>Wo nötig, was können, Teamarbeit</small></span><span class="tgo">›</span></button>
 <button class="tile" data-r="r2" style="--tc:#2b6cb0"><span class="tn">2</span><span class="tt"><b>Sender-Empfänger-Modell</b><small>Nachricht, Feedback, Kontext, nonverbal</small></span><span class="tgo">›</span></button>
@@ -1593,7 +1625,7 @@ var ok=true;try{var t='__t';localStorage.setItem(t,'1');localStorage.removeItem(
 if(!ok){try{var M={},mem={getItem:function(k){return k in M?M[k]:null},setItem:function(k,v){M[k]=String(v)},removeItem:function(k){delete M[k]},clear:function(){M={}},key:function(i){return Object.keys(M)[i]||null},get length(){return Object.keys(M).length}};Object.defineProperty(window,'localStorage',{value:mem,configurable:true})}catch(e){}}
 function rawS(k,v){try{(ok?Storage.prototype.__oS:localStorage.__ms).call(localStorage,k,v)}catch(e){}}function rawR(k){try{(ok?Storage.prototype.__oR:localStorage.__mr).call(localStorage,k)}catch(e){}}
 var SKIP={aorg_swipe:1,aorg_after:1,aorg_tab:1};
-function snap(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(aorg|wiso|mathe)_/.test(k)&&!SKIP[k])o[k]=localStorage.getItem(k)}}catch(e){}return o}
+function snap(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(aorg|wiso|mathe|inst)_/.test(k)&&!SKIP[k])o[k]=localStorage.getItem(k)}}catch(e){}return o}
 var ref=null,last=null,tm=null,busy=false,again=false;
 function push(){if(!ref)return;var s=JSON.stringify(snap());if(s===last)return;if(busy){again=true;return}busy=true;
  Promise.resolve(ref.set({s:s,t:Date.now()})).then(function(){last=s}).catch(function(){}).then(function(){busy=false;if(again){again=false;push()}})}
@@ -1616,15 +1648,15 @@ Promise.all([claude.use('db'),claude.use('user')]).then(function(a){var db=a[0],
 <script>window.__PRISTINE=document.body.innerHTML;(function(){var CAP=document.currentScript;document.addEventListener('DOMContentLoaded',function(){var all=[].slice.call(document.querySelectorAll('script')),i=all.indexOf(CAP);window.__RUN=all.slice(i+1).map(function(x){return x.textContent})});
 window.__L=[];[window,document].forEach(function(t){var o=t.addEventListener.bind(t);t.addEventListener=function(a,b,c){window.__L.push([t,a,b,c]);return o(a,b,c)}});
 window.__reinit=function(){if(!window.__RUN)throw new Error('no run');window.__L.forEach(function(l){l[0].removeEventListener(l[1],l[2],l[3])});window.__L.length=0;var H=document.documentElement;H.classList.remove('homefix','rovopen','pfix');H.style.removeProperty('--th');var B=document.body;B.className='';B.dataset.tab='start';B.innerHTML=window.__PRISTINE;window.scrollTo(0,0);window.__RUN.forEach(function(code){var e=document.createElement('script');e.textContent=code;B.appendChild(e)})}})();</script>
-<script>(function(){var S={mathe:['Mathe üben','Mathematik'],etech:['E-Technik üben','Elektrotechnik'],deutsch:['Deutsch üben','Deutsch und Kommunikation']};var v=null,mon=false;try{v=localStorage.getItem('aorg_subj');mon=localStorage.getItem('aorg_mathe_v40')==='1'}catch(e){}var h=location.hash;if(!v&&/mathe/.test(h))v='mathe';if(/etech/.test(h))v='etech';if(/deutsch/.test(h))v='deutsch';if(!(v==='etech'||v==='deutsch'))v=mon?'mathe':'etech';
+<script>(function(){var S={aorg:['AOrg üben','Abläufe im Betrieb'],wiso:['WiSo üben','Wirtschaft und Soziales'],mathe:['Mathe üben','Mathematik'],etech:['E-Technik üben','Elektrotechnik'],deutsch:['Deutsch üben','Deutsch und Kommunikation'],inst:['Installation üben','IT bei Herrn Steinle']};var v=null,mon=false;try{v=localStorage.getItem('aorg_subj');mon=true}catch(e){}var h=location.hash;if(!v&&/mathe/.test(h))v='mathe';if(/etech/.test(h))v='etech';if(/deutsch/.test(h))v='deutsch';if(/inst/.test(h))v='inst';if(!S[v])v='etech';
 var t=document.getElementById('subjt'),p=document.getElementById('subjp');if(t)t.textContent=S[v][0];if(p)p.textContent=S[v][1];document.body.classList.add('s-'+v);
 window.__subjOK=false;var sb=document.getElementById('subj'),sm=document.getElementById('subjmenu');if(!sb||!sm)return;
 sb.addEventListener('click',function(){if(window.__subjOK)return;sm.hidden=!sm.hidden});
 [].forEach.call(sm.querySelectorAll('button'),function(b){b.addEventListener('click',function(e){if(window.__subjOK)return;e.stopPropagation();try{localStorage.setItem('aorg_subj',b.dataset.s);localStorage.setItem('aorg_tab','start')}catch(x){}try{history.replaceState(null,'',location.pathname+location.search+'#'+b.dataset.s)}catch(x){}location.reload()})})})();</script>
 <script>
 {
-const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';if(!v&&/mathe/.test(location.hash))v='mathe';if(/etech/.test(location.hash))v='etech';if(/deutsch/.test(location.hash))v='deutsch';let mon=false;try{mon=localStorage.getItem('aorg_mathe_v40')==='1'}catch(e){}window.MATHE_ON=mon;if(v==='etech'||v==='deutsch')return v;return mon?'mathe':'etech'})();if(window.MATHE_ON)document.documentElement.classList.add('mon');
-const W=SUB==='wiso',M=SUB==='mathe',E=SUB==='etech',DE=SUB==='deutsch';window.WISO=W;window.MATHE=M;window.ETECH=E;window.DEUTSCH=DE;
+const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';if(!v&&/mathe/.test(location.hash))v='mathe';if(/etech/.test(location.hash))v='etech';if(/deutsch/.test(location.hash))v='deutsch';let mon=false;try{mon=true}catch(e){}window.MATHE_ON=mon;if(/aorg/.test(location.hash))v='aorg';if(/inst/.test(location.hash))v='inst';if(['etech','deutsch','mathe','aorg','wiso','inst'].indexOf(v)>=0)return v;return 'etech'})();if(window.MATHE_ON)document.documentElement.classList.add('mon');
+const W=SUB==='wiso',M=SUB==='mathe',E=SUB==='etech',DE=SUB==='deutsch',IN=SUB==='inst';window.INST=IN;window.WISO=W;window.MATHE=M;window.ETECH=E;window.DEUTSCH=DE;
 if(W){document.body.classList.add('s-wiso');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('wregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('wspick').innerHTML;
  document.getElementById('gintro').innerHTML='Fälle aus deinen Blättern: Sam, Kim und die Prüf-Tabelle. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
  document.getElementById('gtile').innerHTML='Fälle<small><br>Sam, Kim, Prüf-Tabelle</small>';
@@ -1643,7 +1675,11 @@ if(DE){document.body.classList.add('s-deutsch');const R=document.getElementById(
  document.getElementById('gintro').innerHTML='Die Beispiele aus deinen Blättern Schritt für Schritt: Ampel, Akte, Übersetzung, Vorleser. Jemand fragt dich, du wählst die <b>richtige Antwort</b>.';
  document.getElementById('gtile').innerHTML='Fälle<small><br>Schritt für Schritt</small>';
  document.getElementById('qintro').innerHTML='Gemischte Aufgaben zu deinen Kommunikations-Blättern: Auswahl, Richtig/Falsch, Zuordnen, Einordnen und Erklären. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
-const SK=DE?'deutsch_':E?'etech_':M?'mathe_':W?'wiso_':'aorg_';
+if(IN){document.body.classList.add('s-inst');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('iregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('ispick').innerHTML;
+ document.getElementById('gintro').innerHTML='Fälle aus deinen Blättern kommen hier rein, sobald du sie schickst.';
+ document.getElementById('gtile').innerHTML='Fälle<small><br>kommen mit deinen Blättern</small>';
+ document.getElementById('qintro').innerHTML='Fragen zu den Regeln aus deinen Blättern von Herrn Steinle. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
+const SK=IN?'inst_':DE?'deutsch_':E?'etech_':M?'mathe_':W?'wiso_':'aorg_';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2758,7 +2794,22 @@ const D_DE=[
  {q:'„Akzeptiert Michael das?“',o:['Nein, er findet, sie hat kein Recht, das zu fordern.','Ja, völlig.','Das steht nicht im Text.'],e:'Konflikt.'}]}
 ];
 const QC_DE={all:'#1f4e79',komp:'#b83280',modell:'#2b6cb0',schw:'#0987a0',sym:'#4c51bf',quad:'#2f855a',ohr:'#6b46c1',hoef:'#c05621',vorl:'#b7791f'},QI_DE={all:'★',komp:'1',modell:'2',schw:'3',sym:'4',quad:'5',ohr:'6',hoef:'7',vorl:'8',rep:'🔁',fill:'✍'},SN_DE={komp:'Kompetenz',modell:'Modell',schw:'Schwierigk.',sym:'Sym./Kompl.',quad:'Quadrat',ohr:'Vier Ohren',hoef:'Höflich',vorl:'Vorleser'};
-const TOP=DE?TOP_DE:E?TOP_E:M?TOP_M:W?TOP_W:TOP_A,I=DE?I_DE:E?I_E:M?I_M:W?I_W:I_A,WHY=DE?WHY_DE:E?WHY_E:M?WHY_M:W?WHY_W:WHY_A;
+/* ---------- Installation (IT bei Herrn Steinle) ---------- */
+const TOP_I={start:{n:'Erste Schritte',r:'r1',s:'Installation bei Herrn Steinle: Raum W308, Mo 09:45–11:15 und 12:15–13:45, Fr 14:00–15:30.\nDie Regeln kommen mit deinen Blättern.',f:'Noch keine Regeln da.'}};
+const I_I=[
+{k:'start',t:'mc',q:'In welchem Raum hast du Installation bei Herrn Steinle?',o:['W308','W208','W318','W380'],e:'Installation ist in Raum W308.'},
+{k:'start',t:'tf',q:'Installation bei Herrn Steinle hast du am Freitag von 14:00 bis 15:30.',a:true,e:'Freitag 14:00–15:30, dazu Montag 09:45–11:15 und 12:15–13:45.'},
+{k:'start',t:'mc',q:'Wann hast du am Montag Installation?',o:['09:45–11:15 und 12:15–13:45','Nur 08:00–09:30','Nur 14:00–15:30','Am Montag gar nicht'],e:'Montag zwei Blöcke: 09:45–11:15 und 12:15–13:45.'}
+];
+const WHY_I={start:'Das steht in deinem Stundenplan.'},D_I=[],QC_I={all:'#1f4e79',start:'#0f766e'},QI_I={all:'★',start:'1',rep:'🔁',fill:'✍'},SN_I={start:'Erste Schritte'};
+/* ---------- Blöcke: jedes Fach hat Blöcke, jeder Block ein eigenes Thema mit eigenem Test ---------- */
+const BLK={aorg:[{n:'Kunden und Betrieb',d:'2026-12-02',k:Object.keys(TOP_A)}],wiso:[{n:'Ausbildung',d:'2026-12-02',k:Object.keys(TOP_W)}],mathe:[{n:'Funktionen',d:'2026-12-04',k:Object.keys(TOP_M)}],etech:[{n:'Grundlagen und Schaltungen',d:'2026-12-10',k:Object.keys(TOP_E)}],deutsch:[{n:'Kommunikation',d:'2026-12-17',k:Object.keys(TOP_DE)}],inst:[{n:'Start',d:'',k:Object.keys(TOP_I)}]};
+const BL=BLK[SUB]||[];let BI=+(localStorage.getItem('aorg_block_'+SUB)||(BL.length-1));if(!(BI>=0&&BI<BL.length))BI=Math.max(0,BL.length-1);const CB=BL[BI];
+const TOP0=IN?TOP_I:DE?TOP_DE:E?TOP_E:M?TOP_M:W?TOP_W:TOP_A,I0=IN?I_I:DE?I_DE:E?I_E:M?I_M:W?I_W:I_A;
+const TOP=CB?Object.fromEntries(Object.entries(TOP0).filter(([k])=>CB.k.includes(k))):TOP0,I=CB?I0.filter(x=>!(x.k in TOP0)||x.k in TOP):I0,WHY=IN?WHY_I:DE?WHY_DE:E?WHY_E:M?WHY_M:W?WHY_W:WHY_A;
+(function(){if(!BL.length)return;const h=document.querySelector('header');if(!h)return;const b=document.createElement('div');b.className='blkbar';const f=d=>{const t=new Date(d+'T12:00:00');return ['So','Mo','Di','Mi','Do','Fr','Sa'][t.getDay()]+' '+t.getDate()+'.'+(t.getMonth()+1)+'.'};
+ b.innerHTML=BL.map((x,i)=>`<button type="button" class="blk${i===BI?' on':''}" data-i="${i}"><b>Block ${i+1}</b><span>${x.n}</span><small>${x.d?'Test am '+f(x.d):'Testtermin noch offen'}</small></button>`).join('');
+ b.querySelectorAll('button').forEach(x=>x.onclick=()=>{const i=+x.dataset.i;if(i===BI)return;try{localStorage.setItem('aorg_block_'+SUB,String(i))}catch(e){}try{window.__reinit()}catch(e){location.reload()}});h.appendChild(b)})();
 
 /* ---------- Statistik ---------- */
 const pad=n=>String(n).padStart(2,'0');const td=new Date(),TODAY=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
@@ -2968,8 +3019,8 @@ const qt_=$('#qtopics');
 qt_.innerHTML=`<button class="chip on" data-k="all">Alles gemischt</button><button class="chip" data-k="fill">✍️ Selber ausfüllen</button><button class="chip" data-k="rep">🔁 Wiederholen</button>`+(I.some(x=>x.tb)?`<button class="chip" data-k="tb">📄 Testblätter</button>`:'')+(I.some(x=>x.t==='ks'||x.fx)?`<button class="chip" data-k="ksys">📍 Koordinatensystem</button>`:'')+Object.entries(TOP).map(([k,t])=>`<button class="chip" data-k="${k}">${esc(t.n)}</button>`).join('');
 const qchips=[...qt_.querySelectorAll('.chip')];
 function setFilter(k){filter=k;qchips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));qStart();$('#qtitle').textContent=k==='tb'?'Testblätter':k==='ksys'?'Koordinatensystem':k==='all'?'Alles gemischt':k==='fill'?'Selber ausfüllen':k==='rep'?'Wiederholen':TOP[k].n;$('#quiz').classList.add('run');scrollTo(0,0)}
-const QC=DE?QC_DE:E?QC_E:M?QC_M:W?QC_W:{all:'#1f4e79',org:'#c53030',eind:'#2b6cb0',besch:'#0987a0',umg:'#2f855a',arb:'#6b46c1',geld:'#c05621',arg:'#b7791f',fall:'#4a5568'};
-const QI=DE?QI_DE:E?QI_E:M?QI_M:W?QI_W:{all:'★',org:'1',eind:'2',besch:'2',umg:'3',arb:'4',geld:'5',arg:'6',fall:'7'};
+const QC=IN?QC_I:DE?QC_DE:E?QC_E:M?QC_M:W?QC_W:{all:'#1f4e79',org:'#c53030',eind:'#2b6cb0',besch:'#0987a0',umg:'#2f855a',arb:'#6b46c1',geld:'#c05621',arg:'#b7791f',fall:'#4a5568'};
+const QI=IN?QI_I:DE?QI_DE:E?QI_E:M?QI_M:W?QI_W:{all:'★',org:'1',eind:'2',besch:'2',umg:'3',arb:'4',geld:'5',arg:'6',fall:'7'};
 function qHome(){$('#quiz').classList.remove('run');drawQTiles();scrollTo(0,0)}
 function drawQTiles(){const it=[['all','Alles gemischt','15 Aufgaben aus allen Themen']].concat(I.some(x=>x.tb)?[['tb','📄 Testblätter',I.filter(x=>x.tb).length+' Aufgaben genau wie auf deinen Blättern, mit Tabellen']]:[]).concat([['fill','✍️ Selber ausfüllen',I.filter(x=>['fill','recall','explain'].includes(x.t)).length+' Aufgaben: Lücken, aus dem Kopf, erklären'],['rep','🔁 Wiederholen',repInfo()]]).concat(I.some(x=>x.t==='ks'||x.fx)?[['ksys','📍 Koordinatensystem',I.filter(x=>x.t==='ks'||x.fx).length+' Aufgaben: Punkte eintragen, ablesen, Schaubilder']]:[]).concat(Object.keys(TOP).map(k=>{const n=I.filter(x=>x.k===k&&!['fill','recall','explain'].includes(x.t)).length,s=ST[k]||{r:0,f:0},t=s.r+s.f;return[k,TOP[k].n,`${n} Aufgaben`+(t?` · <b>${Math.round(s.r/t*100)}% richtig</b>`:'')]}));
  $('#qtiles').innerHTML=it.map(([k,n,d])=>`<button class="tile" data-k="${k}" style="--tc:${QC[k]||'#0f766e'}"><span class="tn">${QI[k]||'✍'}</span><span class="tt"><b>${esc(n)}</b><small>${d}</small></span><span class="tgo">›</span></button>`).join('');
@@ -2994,7 +3045,7 @@ $('#weak').onclick=()=>{const w=weakest();setFilter(w||'all')};
 $('#sreset').onclick=()=>{ST={};DN={};try{localStorage.removeItem(SK+'stats');localStorage.removeItem(SK+'done')}catch(e){}drawStats()};
 drawStats();qStart();drawQTiles();
 function drawStart(){let R=0,F=0;const all={},per={};I.forEach(it=>{const id=qid(it);if(all[id])return;all[id]=1;const t=per[it.k]||(per[it.k]={n:0,d:0});t.n++;if(DN[id])t.d++});
- const rows=Object.keys(TOP).map(k=>{const s=ST[k]||{r:0,f:0};R+=s.r;F+=s.f;const c=per[k]||{n:0,d:0};const p=c.n?Math.round(c.d/c.n*100):0;const SN=DE?SN_DE:E?SN_E:M?SN_M:W?SN_W:{org:'Organisation',eind:'Eindruck',besch:'Beschwerde',umg:'Kunden',arb:'Gute Arbeit',geld:'Geld wert',arg:'Argumente',fall:'Fall 3'};return`<div><span>${esc(SN[k]||TOP[k].n)}</span><i><b style="width:${p}%"></b></i><span>${c.d?p+'%':'–'}</span></div>`}).join('');
+ const rows=Object.keys(TOP).map(k=>{const s=ST[k]||{r:0,f:0};R+=s.r;F+=s.f;const c=per[k]||{n:0,d:0};const p=c.n?Math.round(c.d/c.n*100):0;const SN=IN?SN_I:DE?SN_DE:E?SN_E:M?SN_M:W?SN_W:{org:'Organisation',eind:'Eindruck',besch:'Beschwerde',umg:'Kunden',arb:'Gute Arbeit',geld:'Geld wert',arg:'Argumente',fall:'Fall 3'};return`<div><span>${esc(SN[k]||TOP[k].n)}</span><i><b style="width:${p}%"></b></i><span>${c.d?p+'%':'–'}</span></div>`}).join('');
  let N=0,D=0;for(const k in per){N+=per[k].n;D+=per[k].d}const T=R+F,P=N?Math.floor(D/N*100):0;$('#mini').innerHTML=rows;$('#ring').style.setProperty('--p',P);$('#ringp').textContent=P+'%';$('#ringt').textContent=T?`${D} von ${N} Aufgaben geschafft`:'Noch keine Aufgaben gemacht';
  const w=weakest();$('#goont').textContent=w?'Schwächstes Thema: '+TOP[w].n:'Training mit allen Themen starten'}
 $('#goon').onclick=()=>{const w=weakest();setFilter(w||'all');show('quiz');const c=document.querySelector('#qtopics .chip.on');if(c){const q=c.parentElement;q.scrollLeft=c.offsetLeft-q.offsetLeft-12}};
@@ -3013,7 +3064,7 @@ const PLAN=[
 
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const getJ=(k,d)=>{try{return JSON.parse(LS.get(k,'')||'null')||d}catch(e){return d}};
-let TESTDAY=LS.get(SK+'testday',DE?'2026-12-17':E?'2026-12-10':'2026-12-04');
+let TESTDAY=LS.get(SK+'testday',CB?CB.d:DE?'2026-12-17':E?'2026-12-10':'2026-12-04');
 function planGo(a){const [_,k,v,sj]=a;
  if(sj&&sj!==SUB){LS.set('aorg_after',JSON.stringify(a));goSubj(sj);return}
  if(k==='r'){show('regeln');const t=document.querySelector(`#regeln .tile[data-r="${v}"]`);if(t)t.click()}
@@ -3046,9 +3097,9 @@ function drawPlan(){const di=PLAN.findIndex(x=>x.d===TODAY);const D=getJ('aorg_p
 drawPlan();
 
 /* ---------- Fach-Umschalter ---------- */
-const SUBJ={aorg:['AOrg üben','Abläufe im Betrieb'],wiso:['WiSo üben','Wirtschaft und Soziales'],mathe:['Mathe üben','Mathematik'],etech:['E-Technik üben','Elektrotechnik'],deutsch:['Deutsch üben','Deutsch und Kommunikation']};const SUBK={aorg:'AOrg',wiso:'WiSo',mathe:'Mathe',etech:'E-Technik',deutsch:'Deutsch'};
+const SUBJ={aorg:['AOrg üben','Abläufe im Betrieb'],wiso:['WiSo üben','Wirtschaft und Soziales'],mathe:['Mathe üben','Mathematik'],etech:['E-Technik üben','Elektrotechnik'],deutsch:['Deutsch üben','Deutsch und Kommunikation'],inst:['Installation üben','IT bei Herrn Steinle']};const SUBK={aorg:'AOrg',wiso:'WiSo',mathe:'Mathe',etech:'E-Technik',deutsch:'Deutsch',inst:'Installation'};
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
-function countdown(){const t=new Date(TESTDAY+'T00:00:00'),n=new Date(TODAY+'T00:00:00'),d=Math.round((t-n)/864e5);const lab=`${WD[t.getDay()]} ${t.getDate()}.${t.getMonth()+1}.`;
+function countdown(){if(!/^\d{4}-\d{2}-\d{2}$/.test(TESTDAY||''))return 'Testtermin noch offen';const t=new Date(TESTDAY+'T00:00:00'),n=new Date(TODAY+'T00:00:00'),d=Math.round((t-n)/864e5);const lab=`${WD[t.getDay()]} ${t.getDate()}.${t.getMonth()+1}.`;
  return d>1?`Test in ${d} Tagen (${lab})`:d===1?`Test morgen (${lab})`:d===0?'Heute ist der Test!':`Test war am ${lab}`}
 const sm=$('#subjmenu'),sb=$('#subj');
 function goSubj(x,back){LS.set('aorg_subj',x);LS.set('aorg_tab','start');try{history.replaceState(null,'',location.pathname+location.search+(x==='aorg'?'':'#'+x))}catch(e){location.hash=x==='aorg'?'':x}
@@ -3060,8 +3111,8 @@ function goSubj(x,back){LS.set('aorg_subj',x);LS.set('aorg_tab','start');try{his
 let LASTP=null;addEventListener('pointerdown',e=>{LASTP=[e.clientX,e.clientY]},true);
 /* Wischen auf der Kopfzeile wechselt das Fach */
 (function(){const h=document.querySelector('header');let x0=null,y0=0;h.addEventListener('touchstart',e=>{if(e.target.closest('.setp,.subjmenu'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
- h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const L=(window.MATHE_ON?['mathe']:[]).concat(['etech','deutsch']),i=L.indexOf(SUB);if(dx<0&&i<L.length-1)goSubj(L[i+1],false);else if(dx>0&&i>0)goSubj(L[i-1],true)}},{passive:true})})();
-function setSubj(x,go){if(x!==SUB){goSubj(x);return}$('#subjt').textContent=SUBJ[x][0];$('#subjp').textContent=SUBJ[x][1]+' · '+countdown();document.body.classList.toggle('s-wiso',x==='wiso');document.body.classList.toggle('s-mathe',x==='mathe');document.body.classList.toggle('s-etech',x==='etech');document.body.classList.toggle('s-deutsch',x==='deutsch');
+ h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const L=['deutsch','etech','mathe','aorg','wiso','inst'].filter(s=>s===SUB||(window.HIDDEN||[]).indexOf(s)<0),i=L.indexOf(SUB);if(dx<0&&i<L.length-1)goSubj(L[i+1],false);else if(dx>0&&i>0)goSubj(L[i-1],true)}},{passive:true})})();
+function setSubj(x,go){if(x!==SUB){goSubj(x);return}{const bs=document.querySelector('.blk.on small');if(bs&&/^\d{4}-\d{2}-\d{2}$/.test(TESTDAY)){const t=new Date(TESTDAY+'T12:00:00');bs.textContent='Test am '+WD[t.getDay()]+' '+t.getDate()+'.'+(t.getMonth()+1)+'.'}}$('#subjt').textContent=SUBJ[x][0];$('#subjp').textContent=SUBJ[x][1]+' · '+countdown();document.body.classList.toggle('s-wiso',x==='wiso');document.body.classList.toggle('s-mathe',x==='mathe');document.body.classList.toggle('s-etech',x==='etech');document.body.classList.toggle('s-deutsch',x==='deutsch');document.body.classList.toggle('s-inst',x==='inst');
  sm.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===x));document.querySelectorAll('#sfach button').forEach(b=>b.classList.toggle('on',b.dataset.v===x));if(go!==false)show('start')}
 function menu(o){sm.hidden=!o;sb.setAttribute('aria-expanded',o);if(o)setp(false)}
 sb.onclick=e=>{e.stopPropagation();sb.classList.remove('hint');LS.set('aorg_subjseen','1');menu(sm.hidden)};
@@ -3133,7 +3184,7 @@ const D_A=[
  {q:'„Entschuldigen Sie die Unordnung im Schlafzimmer.“',o:['„Kein Problem. Ich bin nur hier im Bad.“','„Ja, sieht wirklich schlimm aus.“','„Bei meiner Oma ist es ordentlicher.“'],e:'Private Angelegenheiten nicht kommentieren oder bewerten. Nur die nötigen Räume betreten.'},
  {q:'(Am Abend fragt ein Freund: „Wie war es heute beim Kunden?“)',o:['„Gut, wir haben ein Bad gemacht.“ (ohne Details zum Kunden)','Alles über die Wohnung und die Fotos erzählen.','Den Namen und die Adresse vom Kunden sagen.'],e:'Informationen über Kunden und ihre Räume nicht an Dritte weitergeben.'}]}
 ];
-const D=DE?D_DE:E?D_E:M?D_M:W?D_W:D_A;
+const D=IN?D_I:DE?D_DE:E?D_E:M?D_M:W?D_W:D_A;
 let gd=0,gs=0,gok=0;
 const gt=$('#gtopics');gt.innerHTML=D.map((d,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${esc(d.n)}</button>`).join('');
 gt.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{gt.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y===c));gStart(+c.dataset.i)});
@@ -3198,7 +3249,7 @@ const ids=Object.keys(secs);
 const bot=document.createElement('div');bot.className='rnav';bot.id='rnavBot';
 bot.innerHTML='<button class="btn ghost" data-home>← Alle Themen</button><button class="btn" id="rnext">Nächstes Thema →</button>';
 const row=R.querySelector(':scope>.row');(row?row:R.lastChild).before(bot);
-const TK=window.DEUTSCH?{r1:['komp','Kommunikationskompetenz'],r2:['modell','Sender-Empfänger-Modell'],r3:['schw','Schwierigkeiten beim Kommunizieren'],r4:['sym','Symmetrisch und komplementär'],r5:['quad','Kommunikationsquadrat'],r6:['ohr','Mit vier Ohren hören'],r7:['hoef','Höflich kommunizieren'],r8:['vorl','Textauszug „Der Vorleser“']}:window.ETECH?{r1:['sich','Sicherheit'],r2:['werk','Werkzeug'],r3:['mess','Messgeräte'],r4:['grund','Ohmsches Gesetz'],r5:['reihe','Reihenschaltung'],r6:['para','Parallelschaltung'],r7:['gem','Gemischte Schaltungen'],r8:['leist','Leistung und Arbeit']}:window.MATHE?{r1:['sw','Funktionen und Schreibweise'],r2:['dw','Definitions- und Wertemenge'],r3:['koo','Koordinatensystem'],r4:['pot','Potenzfunktionen'],r5:['poly','Polynomfunktionen'],r6:['sym','Symmetrie'],r7:['basis','Terme und Gleichungen']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
+const TK=window.INST?{r1:['start','Erste Schritte']}:window.DEUTSCH?{r1:['komp','Kommunikationskompetenz'],r2:['modell','Sender-Empfänger-Modell'],r3:['schw','Schwierigkeiten beim Kommunizieren'],r4:['sym','Symmetrisch und komplementär'],r5:['quad','Kommunikationsquadrat'],r6:['ohr','Mit vier Ohren hören'],r7:['hoef','Höflich kommunizieren'],r8:['vorl','Textauszug „Der Vorleser“']}:window.ETECH?{r1:['sich','Sicherheit'],r2:['werk','Werkzeug'],r3:['mess','Messgeräte'],r4:['grund','Ohmsches Gesetz'],r5:['reihe','Reihenschaltung'],r6:['para','Parallelschaltung'],r7:['gem','Gemischte Schaltungen'],r8:['leist','Leistung und Arbeit']}:window.MATHE?{r1:['sw','Funktionen und Schreibweise'],r2:['dw','Definitions- und Wertemenge'],r3:['koo','Koordinatensystem'],r4:['pot','Potenzfunktionen'],r5:['poly','Polynomfunktionen'],r6:['sym','Symmetrie'],r7:['basis','Terme und Gleichungen']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
 const GB=R.querySelector(':scope>.row [data-go="quiz"]');
 function setTrain(id){if(!GB)return;const t=TK[id];GB.textContent=t?'Übungen zu '+t[1]+' →':'Weiter zum Training →';GB.dataset.k=t?t[0]:'all'}
 if(GB)GB.addEventListener('click',()=>{const k=GB.dataset.k||'all';const c=document.querySelector('#qtopics .chip[data-k="'+k+'"]');if(c){c.click();const q=c.parentElement;q.scrollLeft=c.offsetLeft-q.offsetLeft-12}window.scrollTo({top:0,behavior:'instant'})});
@@ -3240,7 +3291,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='47',busy=false;
+(function(){var V='48',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
@@ -3257,5 +3308,412 @@ document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.clo
 })();</script>
 <script>/* Untertitel in der Kopfzeile beim Scrollen ausblenden */
 (function(){function f(){document.body.classList.toggle('hdr-mini',(window.scrollY||0)>20)}addEventListener('scroll',f,{passive:true});f()})();</script>
-<script>(function(){var b=document.getElementById('sgcal');if(!b)return;b.onclick=function(){var d=(document.getElementById('sdate').value||(typeof TESTDAY!=='undefined'?TESTDAY:''));if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;var a=d.replace(/-/g,''),t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);var e=t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');var f=(typeof SUBK!=='undefined'&&typeof SUB!=='undefined'&&SUBK[SUB])||'AOrg';var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Test '+f)+'&dates='+a+'/'+e+'&details='+encodeURIComponent('Eingetragen aus der Lern-App: https://mario-slnm.github.io/lern-app/');var l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()}})();</script>
+<script>/* Fächer ausblenden: Schalter unter ⚙ und lange drücken im Fach-Menü */
+(function(){var ALL=['deutsch','etech','mathe','aorg','wiso','inst'],NM={deutsch:'Deutsch',etech:'E-Technik',mathe:'Mathe',aorg:'AOrg',wiso:'WiSo',inst:'Installation'};
+function get(){try{var h=JSON.parse(localStorage.getItem('aorg_hidden')||'[]');return Array.isArray(h)?h.filter(function(x){return ALL.indexOf(x)>=0}):[]}catch(e){return[]}}
+var cur='';try{cur=localStorage.getItem('aorg_subj')||''}catch(e){}if(ALL.indexOf(cur)<0)cur='etech';
+var sm=document.getElementById('subjmenu');if(!sm)return;var H=get();window.HIDDEN=H;
+function go(x){try{localStorage.setItem('aorg_subj',x);localStorage.setItem('aorg_tab','start');history.replaceState(null,'',location.pathname+location.search+'#'+x)}catch(e){}try{window.__reinit()}catch(e){location.reload()}}
+function set(h){H=h;window.HIDDEN=h;try{localStorage.setItem('aorg_hidden',JSON.stringify(h))}catch(e){}
+ if(h.indexOf(cur)>=0){var v=ALL.filter(function(x){return h.indexOf(x)<0});if(v.length){go(v[0]);return}}draw()}
+function toggle(x,hide){var h=H.filter(function(y){return y!==x});if(hide){if(ALL.length-h.length<=1){msg('Mindestens ein Fach muss sichtbar bleiben.');return false}h.push(x)}set(h);return true}
+function msg(t){var d=document.createElement('div');d.className='hpop';d.innerHTML='<div><p style="padding-top:16px"></p><button type="button">OK</button></div>';d.querySelector('p').textContent=t;d.onclick=function(e){e.stopPropagation();d.remove()};document.body.appendChild(d)}
+var tog=document.createElement('button');tog.type='button';tog.className='hidtog';tog.onclick=function(e){e.stopPropagation();sm.classList.toggle('showhid');draw()};
+function draw(){var bs=[].slice.call(sm.querySelectorAll('button[data-s]'));bs.sort(function(a,b){return ALL.indexOf(a.dataset.s)-ALL.indexOf(b.dataset.s)});
+ bs.forEach(function(b){if(H.indexOf(b.dataset.s)<0){b.classList.remove('hid');sm.appendChild(b)}});sm.appendChild(tog);bs.forEach(function(b){if(H.indexOf(b.dataset.s)>=0){b.classList.add('hid');sm.appendChild(b)}});
+ tog.hidden=!H.length;tog.textContent=(sm.classList.contains('showhid')?'▾ ':'▸ ')+'Ausgeblendet ('+H.length+')';
+ var sf=document.getElementById('sfach');if(sf)[].forEach.call(sf.querySelectorAll('button[data-v]'),function(b){b.style.display=H.indexOf(b.dataset.v)>=0?'none':''});}
+/* C: lange drücken im Fach-Menü */
+var tm=null,lpB=null,sx=0,sy=0,eat=false;
+function pop(x){var hid=H.indexOf(x)>=0,d=document.createElement('div');d.className='hpop';d.innerHTML='<div><h5>'+NM[x]+'</h5><p>'+(hid?'Dieses Fach ist ausgeblendet.':'Im Fach-Menü verstecken? Dein Lernstand bleibt.')+'</p><button type="button" class="'+(hid?'':'red')+'" data-a="tog">'+(hid?'Einblenden':'Ausblenden')+'</button><button type="button" class="mute" data-a="x">Abbrechen</button></div>';
+ d.onclick=function(e){var a=e.target.closest('button');e.stopPropagation();if(e.target===d||!a){d.remove();return}d.remove();var k=a.dataset.a;if(k==='open'){if(x!==cur)go(x);else sm.hidden=true}else if(k==='tog')toggle(x,!hid)};document.body.appendChild(d)}
+sm.addEventListener('pointerdown',function(e){var b=e.target.closest('button[data-s]');if(!b)return;lpB=b;sx=e.clientX;sy=e.clientY;b.classList.add('lp');tm=setTimeout(function(){tm=null;eat=true;b.classList.remove('lp');if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}pop(b.dataset.s)},550)});
+function cancel(){if(tm){clearTimeout(tm);tm=null}if(lpB){lpB.classList.remove('lp');lpB=null}}
+sm.addEventListener('pointermove',function(e){if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))cancel()});sm.addEventListener('pointerup',cancel);sm.addEventListener('pointercancel',cancel);sm.addEventListener('contextmenu',function(e){e.preventDefault()});
+sm.addEventListener('click',function(e){if(eat){eat=false;e.stopPropagation();e.preventDefault()}},true);
+draw()})();</script>
+<script>(function(){var b=document.getElementById('sgcal');if(!b)return;var DL=null;try{if(window.claude&&claude.use)Promise.resolve(claude.use('downloads')).then(function(d){DL=d}).catch(function(){})}catch(x){}b.onclick=function(){var d=(document.getElementById('sdate').value||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
+var p=function(n){return String(n).padStart(2,'0')},a=d.replace(/-/g,''),t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);var e=t.getFullYear()+p(t.getMonth()+1)+p(t.getDate());
+var K={deutsch:'Deutsch',etech:'E-Technik',mathe:'Mathe',aorg:'AOrg',wiso:'WiSo',inst:'Installation'},s='';try{s=localStorage.getItem('aorg_subj')||''}catch(x){}var f=K[s]||'Lernen';
+var n=new Date(),st=n.getUTCFullYear()+p(n.getUTCMonth()+1)+p(n.getUTCDate())+'T'+p(n.getUTCHours())+p(n.getUTCMinutes())+p(n.getUTCSeconds())+'Z';
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lern-App//DE','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:test-'+(s||'x')+'-'+a+'@lern-app','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+e,'SUMMARY:Test '+f,'DESCRIPTION:Eingetragen aus der Lern-App','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Morgen Test '+f,'TRIGGER:-PT6H','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Übermorgen Test '+f,'TRIGGER:-P1DT6H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+var name='Test-'+f+'.ics';if(DL){Promise.resolve(DL.save({filename:name,data:ics})).catch(function(){});return}try{var bl=new Blob([ics],{type:'text/calendar'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(x){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}}})();</script>
+<script>/* Elektrotechnik: neue Übungsarten (Schaltung erkennen, Schaltung rechnen, Symbole, Fehler finden) */
+(function(){if(!window.ETECH)return;var st=document.getElementById('start'),g=st&&st.querySelector('.g2');if(!g)return;
+var css=document.createElement('style');css.textContent='svg.eck{width:100%;max-width:420px;display:block;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}svg.eck .w{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}svg.eck .f{fill:var(--card);stroke:var(--ink);stroke-width:2.5}svg.eck .m{fill:var(--card);stroke:none}svg.eck .d{fill:var(--ink)}svg.eck text{font:600 17px Barlow,system-ui,sans-serif;fill:var(--ink)}svg.eck text.b{font-size:20px;font-weight:700}svg.eck.sm{max-width:none;margin:0;border:0;background:none}.esym{display:grid;grid-template-columns:1fr 1fr;gap:10px}.esym .opt{padding:6px;display:flex;align-items:center;justify-content:center}.ein{display:flex;align-items:center;gap:8px;margin:8px 0;font:600 18px Barlow,sans-serif;flex-wrap:wrap}.ein input{font:600 18px Barlow,sans-serif;width:150px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}.ein input.ok{border-color:var(--ok);background:var(--okS)}.ein input.no{border-color:var(--no);background:var(--noS)}.ein .sol{color:var(--ok);font-weight:700}.ekeys{display:flex;gap:8px;margin:6px 0 12px}.ekeys button{font:700 19px Barlow,sans-serif;min-width:56px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.esq{position:relative}.esq em{position:absolute;top:8px;right:8px;font:700 11px Barlow,sans-serif;font-style:normal;background:#fff;border-radius:6px;padding:1px 6px}';document.head.appendChild(css);
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var shuf=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+var parseU=function(t){t=String(t).trim().replace(/[ΩΩω]/g,'ohm').replace(/,/g,'.').toLowerCase();var m=t.match(/^(-?\d+(?:\.\d+)?|-?\.\d+)\s*([a-z]*)$/);if(!m)return null;var v=parseFloat(m[1]),u=m[2],M={'':['',1],ohm:['Ω',1],kohm:['Ω',1000],a:['A',1],ma:['A',.001],v:['V',1],mv:['V',.001],kv:['V',1000]}[u];if(!M)return{v:v,u:'?'};return{v:v*M[1],u:M[0]}};
+var fmt=function(n){return (Math.round(n*100)/100).toString().replace('.',',')};
+/* ---------- Zeichnen ---------- */
+var HL={R:25,L:14,A:14,V:14,M:14,S:20,B:8,F:22,G:12,C:6,D:10};
+function sym(k,x,y,v){var h=HL[k]||12,o='<g transform="translate('+x+','+y+')'+(v?' rotate(90)':'')+'">';
+ if(k==='R')o+='<rect class="f" x="-25" y="-9" width="50" height="18"/>';
+ else if(k==='F')o+='<rect class="f" x="-22" y="-8" width="44" height="16"/><path class="w" d="M-22 0H22"/>';
+ else if(k==='L')o+='<circle class="f" r="14"/><path class="w" d="M-10-10L10 10M10-10L-10 10"/>';
+ else if(k==='A'||k==='V'||k==='M')o+='<circle class="f" r="14"/><text x="0" y="5" text-anchor="middle"'+(v?' transform="rotate(-90)"':'')+'>'+k+'</text>';
+ else if(k==='S')o+='<rect class="m" x="-20" y="-6" width="40" height="12"/><circle class="d" cx="-20" cy="0" r="3"/><circle class="d" cx="20" cy="0" r="3"/><path class="w" d="M-20 0L16-14"/>';
+ else if(k==='B')o+='<rect class="m" x="-8" y="-18" width="16" height="36"/><path class="w" d="M-7-16V16"/><path class="w" style="stroke-width:6" d="M7-9V9"/>';
+ else if(k==='G')o+='<rect class="m" x="-12" y="-6" width="24" height="12"/>';
+ else if(k==='C')o+='<rect class="m" x="-6" y="-16" width="12" height="32"/><path class="w" d="M-6-15V15M6-15V15"/>';
+ else if(k==='D')o+='<path class="f" d="M-10-11L8 0L-10 11Z"/><path class="w" d="M10-12V12"/>';
+ return o+'</g>'}
+function lab(t,x,y,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'">'+esc(t)+'</text>'}
+function svg(inner,w,h,cl){return '<svg class="eck'+(cl?' '+cl:'')+'" viewBox="0 0 '+(w||380)+' '+(h||200)+'">'+inner+'</svg>'}
+function dot(x,y){return '<circle class="d" cx="'+x+'" cy="'+y+'" r="4"/>'}
+function wire(d){return '<path class="w" d="'+d+'"/>'}
+/* Rahmen: Quelle links (x=30), oben y=30, unten y=170 */
+function frame(r,ul){return wire('M30 30H'+r+'M30 170H'+r+'M30 30V170')+sym('B',30,100,true)+lab(ul||'U',54,106,'start')}
+/* ---------- Schaltungen (für Erkennen + Rechnen) ---------- */
+function ckt(type,L,V,ul){var o='',k=L.k;
+ function c(i,x,y,v,pos){var t=L.n[i]+(V?' = '+V[i]+' Ω':'');o+=sym(k,x,y,v);if(v)o+=lab(t,x+(pos==='l'?-20:20),y+5,pos==='l'?'end':'start');else o+=lab(t,x,y+(pos==='u'?32:-16))}
+ if(type==='s2'){o+=frame(330,ul)+wire('M330 30V170');c(0,120,30);c(1,250,30)}
+ else if(type==='s3'){o+=frame(330,ul)+wire('M330 30V170');c(0,110,30);c(1,240,30);c(2,330,100,true,'l')}
+ else if(type==='p2'){o+=frame(310,ul)+wire('M190 30V170M310 30V170');c(0,190,100,true);c(1,310,100,true);o+=dot(190,30)+dot(190,170)}
+ else if(type==='p3'){o+=frame(330,ul)+wire('M150 30V170M240 30V170M330 30V170');c(0,150,100,true);c(1,240,100,true);c(2,330,100,true);o+=dot(150,30)+dot(150,170)+dot(240,30)+dot(240,170)}
+ else if(type==='mA'){o+=frame(330,ul)+wire('M210 30V170M330 30V170');c(0,115,30);c(1,210,100,true);c(2,330,100,true);o+=dot(210,30)+dot(210,170)}
+ else if(type==='mB'){o+=frame(310,ul)+wire('M190 30V170M310 30V170');c(0,190,100,true);c(1,310,100,true);c(2,105,170,false,'u');o+=dot(190,30)+dot(190,170)}
+ else if(type==='mC'){o+=frame(310,ul)+wire('M170 30V170M310 30V170');c(0,170,65,true);c(1,170,135,true);c(2,310,100,true);o+=dot(170,30)+dot(170,170)}
+ return svg(o,410,205)}
+var KIND={s2:'r',s3:'r',p2:'p',p3:'p',mA:'g',mB:'g',mC:'g'};
+var WHYK={s2:'Alles liegt hintereinander in einem einzigen Stromweg. Es gibt keine Abzweigung (keinen Knotenpunkt). Also Reihenschaltung.',s3:'Alle drei liegen hintereinander in einem Stromweg, ohne Abzweigung. Also Reihenschaltung.',
+ p2:'An den Knotenpunkten (Punkten) teilt sich der Strom. Jeder Verbraucher hängt direkt an der Spannung. Also Parallelschaltung.',p3:'Der Strom teilt sich in drei Zweige. Jeder Verbraucher hängt direkt an der Spannung. Also Parallelschaltung.',
+ mA:'{1} liegt allein im Hauptweg (in Reihe). Danach teilt sich der Strom auf {2} und {3} (parallel). Reihe + parallel = gemischt.',mB:'{1} und {2} sind parallel. {3} liegt im Hauptweg davor (in Reihe). Reihe + parallel = gemischt.',mC:'{1} und {2} liegen im selben Zweig (in Reihe). Dieser Zweig ist parallel zu {3}. Also gemischt.'};
+var LBL=[{k:'R',n:['R1','R2','R3']},{k:'L',n:['E1','E2','E3']}];
+var KN={r:'Reihenschaltung',p:'Parallelschaltung',g:'Gemischte Schaltung'};
+/* ---------- Symbole ---------- */
+var SY=[['R','Widerstand','Rechteck = Widerstand.'],['L','Lampe (Leuchte)','Kreis mit Kreuz = Lampe.'],['S','Schalter (Schließer)','Unterbrochene Leitung mit schrägem Strich = Schalter. Hier ist er offen.'],['B','Spannungsquelle (Batterie)','Langer dünner Strich = Pluspol, kurzer dicker Strich = Minuspol.'],['F','Sicherung','Rechteck mit Strich durch die Mitte = Sicherung.'],['A','Amperemeter (misst Strom)','Kreis mit A = Amperemeter. Es misst den Strom und wird in Reihe geschaltet.'],['V','Voltmeter (misst Spannung)','Kreis mit V = Voltmeter. Es misst die Spannung und wird parallel geschaltet.'],['M','Motor','Kreis mit M = Motor.'],['C','Kondensator','Zwei parallele Striche = Kondensator.'],['D','Diode','Dreieck mit Strich = Diode. Strom fließt nur in Pfeilrichtung.']];
+function symSvg(k,sm){return svg(wire('M20 50H180')+sym(k,100,50,false),200,100,sm?'sm':'')}
+/* ---------- Fehler finden ---------- */
+var FA={apar:['Das Amperemeter ist parallel geschaltet. Es muss in Reihe.','Strom misst man in Reihe, Spannung parallel. Das Amperemeter hat fast keinen Widerstand. Parallel geschaltet gibt es einen Kurzschluss.'],
+ vser:['Das Voltmeter ist in Reihe geschaltet. Es muss parallel zur Lampe.','Das Voltmeter hat einen sehr großen Widerstand. In Reihe fließt fast kein Strom, die Lampe bleibt dunkel. Spannung misst man parallel.'],
+ spar:['Der Schalter liegt parallel zur Lampe. Er muss in Reihe.','Wird der Schalter geschlossen, fließt der Strom an der Lampe vorbei: Kurzschluss. Ein Schalter gehört in Reihe zum Verbraucher.'],
+ offen:['Der Stromkreis ist unterbrochen.','Strom fließt nur in einem geschlossenen Stromkreis. Hier fehlt ein Stück Leitung, die Lampe bleibt dunkel.'],
+ kurz:['Eine Leitung überbrückt die Spannungsquelle: Kurzschluss.','Der Strom nimmt den Weg ohne Widerstand durch die blanke Leitung. Die Lampe bleibt dunkel und die Leitung wird sehr heiß.'],
+ ok:['Alles ist richtig angeschlossen.','']};
+var FS=[
+ {a:'apar',d:function(){return frame(330)+wire('M250 30V170M330 30V170')+sym('L',250,100,true)+lab('E1',230,105,'end')+sym('A',330,100,true)+dot(250,30)+dot(250,170)}},
+ {a:'vser',d:function(){return frame(330)+wire('M330 30V170')+sym('V',170,30,false)+sym('L',330,100,true)+lab('E1',310,105,'end')}},
+ {a:'spar',d:function(){return frame(330)+wire('M250 30V170M330 30V170')+sym('L',250,100,true)+lab('E1',230,105,'end')+sym('S',330,100,true)+lab('S1',345,105,'start')+dot(250,30)+dot(250,170)}},
+ {a:'offen',d:function(){return frame(330)+wire('M330 30V170')+sym('S',140,30,false).replace('M-20 0L16-14','M-20 0L20 0')+'<rect class="m" x="165" y="160" width="40" height="20"/>'+sym('L',330,100,true)+lab('E1',310,105,'end')}},
+ {a:'kurz',d:function(){return frame(330)+wire('M200 30V170M330 30V170')+sym('L',330,100,true)+lab('E1',310,105,'end')+dot(200,30)+dot(200,170)}},
+ {a:'ok',e:'Amperemeter in Reihe, Voltmeter parallel zur Lampe. So ist es richtig.',d:function(){return frame(330)+wire('M250 30V170M330 30V170')+sym('A',140,30,false)+sym('V',250,100,true)+sym('L',330,100,true)+lab('E1',345,105,'start')+dot(250,30)+dot(250,170)}},
+ {a:'ok',e:'Schalter und Lampe liegen in Reihe. Schalter zu, Lampe an. So ist es richtig.',d:function(){return frame(330)+wire('M330 30V170')+sym('S',150,30,false)+lab('S1',150,62)+sym('L',330,100,true)+lab('E1',310,105,'end')}},
+ {a:'ok',e:'Die Sicherung liegt in Reihe im Hauptweg und schützt die Leitung. So ist es richtig.',d:function(){return frame(330)+wire('M330 30V170')+sym('F',130,30,false)+lab('F1',130,62)+sym('S',230,30,false)+sym('L',330,100,true)+lab('E1',310,105,'end')}},
+ {a:'apar',d:function(){return frame(330)+wire('M330 30V170M200 30V170')+sym('A',200,100,true)+sym('R',330,100,true)+lab('R1',310,105,'end')+dot(200,30)+dot(200,170)}},
+ {a:'vser',d:function(){return frame(330)+wire('M330 30V170')+sym('L',130,30,false)+lab('E1',130,62)+sym('V',330,100,true)}}];
+/* ---------- Rechnen ---------- */
+var RR=[10,20,30,40,50,60,80,100],PP=[[10,10],[20,30],[6,3],[12,6],[30,60],[10,40],[20,20],[60,30],[40,60],[100,25],[12,4],[15,10]];
+function uFor(rg,Is){var c=Is.map(function(i){return [i,rg*i]}).filter(function(x){return x[1]<=230&&Math.abs(x[1]-Math.round(x[1]))<1e-9});return c.length?pick(c):[1,rg]}
+function mkCalc(){var t=pick(['s2','s3','p2','mA']),V,rg,steps=[];
+ if(t==='s2'||t==='s3'){V=[pick(RR),pick(RR)];if(t==='s3')V.push(pick(RR));rg=V.reduce(function(a,b){return a+b},0)}
+ else if(t==='p2'){V=pick(PP).slice();rg=V[0]*V[1]/(V[0]+V[1])}
+ else{var pp=pick(PP);V=[pick(RR),pp[0],pp[1]];rg=V[0]+pp[0]*pp[1]/(pp[0]+pp[1])}
+ var ui=uFor(rg,[0.1,0.2,0.5,1,2,3,4,5]),U=ui[1],I=ui[0];
+ if(t[0]==='s'){steps.push(['R<sub>ges</sub>','Ω',rg,'Reihe: Rges = '+V.join(' Ω + ')+' Ω = '+fmt(rg)+' Ω']);steps.push(['I','A',I,'I = U / Rges = '+fmt(U)+' V / '+fmt(rg)+' Ω = '+fmt(I)+' A']);steps.push(['U<sub>1</sub>','V',I*V[0],'In Reihe ist der Strom überall gleich: U1 = I · R1 = '+fmt(I)+' A · '+V[0]+' Ω = '+fmt(I*V[0])+' V'])}
+ else if(t==='p2'){steps.push(['R<sub>ges</sub>','Ω',rg,'Parallel (2 Widerstände): Rges = R1 · R2 / (R1 + R2) = '+V[0]+' · '+V[1]+' / '+(V[0]+V[1])+' = '+fmt(rg)+' Ω']);steps.push(['I','A',I,'I = U / Rges = '+fmt(U)+' V / '+fmt(rg)+' Ω = '+fmt(I)+' A']);steps.push(['I<sub>1</sub>','A',U/V[0],'Parallel liegt an jedem Widerstand die volle Spannung: I1 = U / R1 = '+fmt(U)+' V / '+V[0]+' Ω = '+fmt(U/V[0])+' A'])}
+ else{var r23=V[1]*V[2]/(V[1]+V[2]);steps.push(['R<sub>23</sub>','Ω',r23,'Erst den parallelen Teil: R23 = R2 · R3 / (R2 + R3) = '+V[1]+' · '+V[2]+' / '+(V[1]+V[2])+' = '+fmt(r23)+' Ω']);steps.push(['R<sub>ges</sub>','Ω',rg,'Dann in Reihe dazu: Rges = R1 + R23 = '+V[0]+' Ω + '+fmt(r23)+' Ω = '+fmt(rg)+' Ω']);steps.push(['I','A',I,'I = U / Rges = '+fmt(U)+' V / '+fmt(rg)+' Ω = '+fmt(I)+' A'])}
+ return {t:t,V:V,U:U,steps:steps}}
+/* ---------- Ablauf ---------- */
+var MODES={erk:['Schaltung erkennen','Schau dir die Schaltung an. Ist es eine Reihenschaltung, eine Parallelschaltung oder eine gemischte Schaltung? Tipp: Suche die Knotenpunkte, an denen sich der Strom teilt.','#0987a0','🔌','Reihe, parallel, gemischt'],
+ rech:['Schaltung rechnen','Rechne Schritt für Schritt. Tippe immer Zahl und Einheit ein, z. B. 30 Ω oder 0,4 A. Die Einheit tippst du mit den Knöpfen Ω, A und V. Bis 10 % daneben zählt noch als richtig.','#4c51bf','🧮','R, I, U ausrechnen'],
+ sym:['Symbole','Welches Schaltzeichen ist das? Manchmal auch andersrum: Such das richtige Zeichen.','#b7791f','📐','Schaltzeichen erkennen'],
+ feh:['Fehler finden','In der Schaltung kann etwas falsch angeschlossen sein. Finde den Fehler. Manchmal ist auch alles richtig.','#c53030','🔍','Was ist falsch angeschlossen?']};
+var sec=document.createElement('section');sec.id='eueb';
+sec.innerHTML='<div class="qtop"><button class="btn ghost" id="eback">← Start</button><b id="etitle"></b></div><p class="small" id="eintro" style="margin-top:0"></p><div class="score"><span id="es">0 / 0 richtig</span><span class="streak" id="est">Serie: 0</span></div><div class="card"><div id="ebox"></div><button class="btn next" id="enext">Weiter →</button></div>';
+st.after(sec);
+Object.keys(MODES).forEach(function(k){var m=MODES[k],b=document.createElement('button');b.className='sq esq';b.style.background=m[2];b.innerHTML='<span>'+m[3]+'</span><div>'+m[0]+'<small><br>'+m[4]+'</small></div><em style="color:'+m[2]+'">NEU</em>';b.onclick=function(){go(k)};g.appendChild(b)});
+var mode=null,r=0,n=0,ser=0,fin=false,lastKey='';
+function go(k){mode=k;r=0;n=0;ser=0;$('#etitle').textContent=MODES[k][0];$('#eintro').textContent=MODES[k][1];score();
+ document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s===sec)});document.body.dataset.tab='eueb';scrollTo(0,0);nextQ()}
+$('#eback').onclick=function(){var b=document.querySelector('nav [data-t="start"]');if(b)b.click()};
+$('#enext').onclick=function(){nextQ();$('#ebox').scrollIntoView({block:'start',behavior:'smooth'})};
+function score(){$('#es').textContent=r+' / '+n+' richtig';$('#est').textContent='Serie: '+ser}
+function done(ok,msg){if(fin)return;fin=true;n++;if(ok){r++;ser++}else ser=0;score();
+ try{var R=JSON.parse(localStorage.getItem('etech_ueb')||'{}');var x=R[mode]||{r:0,n:0};x.r+=ok?1:0;x.n++;R[mode]=x;localStorage.setItem('etech_ueb',JSON.stringify(R))}catch(e){}
+ var f=$('#ebox .fb');f.className='fb '+(ok?'r':'w');f.innerHTML='';var d=document.createElement('div');d.className='weg';d.textContent=(ok?'Richtig! ':'Leider falsch. ')+msg;f.appendChild(d);$('#enext').classList.add('on');setTimeout(function(){$('#enext').scrollIntoView({block:'nearest',behavior:'smooth'})},50)}
+function choice(box,opts,right,msg,html){var o=document.createElement('div');o.className=html?'esym':'opts';opts.forEach(function(v){var x=document.createElement('button');x.className='opt';x.type='button';if(html)x.innerHTML=v[1];else x.textContent=v;x.dataset.v=html?v[0]:v;
+ x.onclick=function(){if(fin)return;var val=x.dataset.v;o.querySelectorAll('.opt').forEach(function(y){if(y.dataset.v===right)y.classList.add('r');else if(y===x)y.classList.add('w')});done(val===right,msg)};o.appendChild(x)});box.insertBefore(o,box.querySelector('.fb'))}
+function nextQ(){fin=false;$('#enext').classList.remove('on');var box=$('#ebox');box.innerHTML='<div class="fb"></div>';var key,q;
+ for(var tries=0;tries<8;tries++){q=make();key=q.key;if(key!==lastKey)break}lastKey=key;q.render(box)}
+function make(){
+ if(mode==='erk'){var t=pick(Object.keys(KIND)),L=pick(LBL);return{key:t+L.k,render:function(b){b.insertAdjacentHTML('afterbegin',ckt(t,L)+'<p class="q">Welche Schaltung ist das?</p>');choice(b,['Reihenschaltung','Parallelschaltung','Gemischte Schaltung'],KN[KIND[t]],WHYK[t].replace(/\{(\d)\}/g,function(_,i){return L.n[i-1]}))}}}
+ if(mode==='sym'){var s=pick(SY);if(Math.random()<.6)return{key:'a'+s[0],render:function(b){b.insertAdjacentHTML('afterbegin',symSvg(s[0])+'<p class="q">Was ist das für ein Schaltzeichen?</p>');var o=shuf([s].concat(shuf(SY.filter(function(x){return x!==s})).slice(0,3))).map(function(x){return x[1]});choice(b,o,s[1],s[2])}};
+  return{key:'b'+s[0],render:function(b){b.insertAdjacentHTML('afterbegin','<p class="q">Welches Zeichen ist: <b>'+esc(s[1])+'</b>?</p>');var o=shuf([s].concat(shuf(SY.filter(function(x){return x!==s})).slice(0,3))).map(function(x){return[x[0],symSvg(x[0],true)]});choice(b,o,s[0],s[2],true)}}}
+ if(mode==='feh'){var i=Math.floor(Math.random()*FS.length),f=FS[i];return{key:'f'+i,render:function(b){b.insertAdjacentHTML('afterbegin',svg(f.d(),380,205)+'<p class="q">Was ist hier los?</p>');var others=shuf(Object.keys(FA).filter(function(k){return k!==f.a&&k!=='ok'})).slice(0,f.a==='ok'?3:2);var ks=shuf([f.a].concat(others).concat(f.a==='ok'?[]:['ok']));choice(b,ks.map(function(k){return FA[k][0]}),FA[f.a][0],f.e||FA[f.a][1])}}}
+ if(mode==='rech'){var c=mkCalc();return{key:c.t+c.V.join(),render:function(b){var L={k:'R',n:['R1','R2','R3']};b.insertAdjacentHTML('afterbegin',ckt(c.t,L,c.V,'U = '+c.U+' V').replace('text-anchor="middle">U = ','text-anchor="start">U = ').replace('x="12" y="104"','x="44" y="104"')+'<p class="q">Rechne aus:</p>');
+  var w=document.createElement('div'),ins=[],last=null;c.steps.forEach(function(s,j){var d=document.createElement('div');d.className='ein';d.innerHTML='<span>'+(j+1)+'. '+s[0]+' =</span>';var x=document.createElement('input');x.type='text';x.inputMode='decimal';x.autocomplete='off';d.appendChild(x);w.appendChild(d);ins.push(x);x.addEventListener('focus',function(){last=x});
+   x.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(j<ins.length-1)ins[j+1].focus();else chk.click()}})});
+  var kb=document.createElement('div');kb.className='ekeys';['Ω','A','V'].forEach(function(k){var t=document.createElement('button');t.type='button';t.textContent=k;t.addEventListener('pointerdown',function(e){e.preventDefault()});t.addEventListener('mousedown',function(e){e.preventDefault()});t.onclick=function(){var x=(last&&!last.readOnly)?last:ins.filter(function(y){return !y.readOnly})[0];if(!x)return;x.value=x.value.replace(/\s*(Ω|A|V)\s*$/,'').replace(/\s+$/,'')+' '+k;try{x.focus({preventScroll:true})}catch(e){}};kb.appendChild(t)});w.appendChild(kb);var chk=document.createElement('button');chk.type='button';chk.className='btn';chk.textContent='Prüfen';w.appendChild(chk);b.insertBefore(w,b.querySelector('.fb'));
+  chk.onclick=function(){if(fin)return;var ok=true,miss=false;ins.forEach(function(x,j){var s=c.steps[j],p=parseU(x.value),g=false,why='';if(p&&!p.u){miss=true;why=' (Einheit fehlt)'}else if(p&&p.u!==s[1])why=' (falsche Einheit)';else if(p)g=Math.abs(p.v-s[2])<=Math.abs(s[2])*0.1+1e-9;x.classList.add(g?'ok':'no');x.readOnly=true;if(!g){ok=false;x.insertAdjacentHTML('afterend','<span class="sol">→ '+fmt(s[2])+' '+s[1]+why+'</span>')}});chk.remove();kb.remove();try{document.activeElement.blur()}catch(e){}
+   done(ok,(miss?'Denk an die Einheit! ':'')+'\n'+c.steps.map(function(s){return s[3]}).join('\n'))}}}}}
+})();</script>
+<script>/* Elektrotechnik: Test „Gemischte Schaltungen“ (Blatt 1) in 3 Schritten: erkennen, umzeichnen, rechnen */
+(function(){if(!window.ETECH)return;var st=document.getElementById('start'),g=st&&st.querySelector('.g2');if(!g)return;
+var css=document.createElement('style');css.textContent='svg.tck{width:100%;max-width:380px;display:block;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}svg.tck .w{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}svg.tck .f{fill:var(--card);stroke:var(--ink);stroke-width:2.5}svg.tck .m{fill:var(--card)}svg.tck .d{fill:var(--ink)}svg.tck text{font:600 15px Barlow,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}svg.tck.cl{border:0;background:none;margin:0;max-width:100%}.tstep{display:flex;gap:6px;margin:0 0 10px}.tstep span{flex:1;text-align:center;font:700 13px Barlow,sans-serif;padding:6px 4px;border-radius:99px;background:var(--line);color:var(--mute)}.tstep span.on{background:#6b46c1;color:#fff}.tstep span.dn{background:var(--okS);color:var(--ok)}.topt{display:grid;gap:10px}.topt .opt{padding:8px}.tres{text-align:center}.tres .big{font:800 44px Barlow,sans-serif}.tres .nt{display:inline-block;color:#fff;border-radius:12px;padding:6px 16px;font:700 20px Barlow,sans-serif;margin:6px 0 12px}.tlist{text-align:left;font-size:15px;margin:10px 0}.tlist div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 2px}';document.head.appendChild(css);
+var $=function(s){return document.querySelector(s)};
+var shuf=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+var fmt=function(n){return (Math.round(n*100)/100).toString().replace('.',',')};
+/* Zeichen-Helfer für die schrägen Blatt-Schaltungen */
+function R(x,y,a,l,lx,ly){return '<g transform="translate('+x+','+y+') rotate('+a+')"><rect class="f" x="-22" y="-8" width="44" height="16"/></g>'+(l?'<text x="'+(x+(lx||0))+'" y="'+(y+(ly||0))+'">'+l+'</text>':'')}
+function B(x,y,a){return '<g transform="translate('+x+','+y+') rotate('+a+')"><rect class="m" x="-7" y="-16" width="14" height="32"/><path class="w" d="M-6-15V15"/><path class="w" style="stroke-width:6" d="M6-8V8"/></g>'}
+function D(x,y){return '<circle class="d" cx="'+x+'" cy="'+y+'" r="4"/>'}
+function W(d){return '<path class="w" d="'+d+'"/>'}
+function T(t,x,y){return '<text x="'+x+'" y="'+y+'">'+t+'</text>'}
+function sv(i,w,h,c){return '<svg class="tck'+(c?' '+c:'')+'" viewBox="0 0 '+w+' '+h+'">'+i+'</svg>'}
+/* Baum: 'R1' = Widerstand, {s:[..]} = Reihe, {p:[..]} = parallel */
+function rv(n){if(typeof n==='string')return 1;if(n.s)return n.s.reduce(function(a,c){return a+rv(c)},0);return 1/n.p.reduce(function(a,c){return a+1/rv(c)},0)}
+function lay(n){if(typeof n==='string')return{w:56,h:46,m:30,g:W('M0 30H6M50 30H56')+R(28,30,0,n,0,-14)};
+ var k=n.s?n.s:n.p,L=k.map(lay),o='';
+ if(n.s){var m=Math.max.apply(0,L.map(function(c){return c.m})),dn=Math.max.apply(0,L.map(function(c){return c.h-c.m})),x=0;L.forEach(function(c,i){if(i){o+=W('M'+x+' '+m+'H'+(x+10));x+=10}o+='<g transform="translate('+x+','+(m-c.m)+')">'+c.g+'</g>';x+=c.w});return{w:x,h:m+dn,m:m,g:o}}
+ var mw=Math.max.apply(0,L.map(function(c){return c.w})),Wd=mw+28,y=0,ps=[];L.forEach(function(c){var cx=14+(mw-c.w)/2,py=y+c.m;o+='<g transform="translate('+cx+','+y+')">'+c.g+'</g>'+W('M0 '+py+'H'+cx+'M'+(cx+c.w)+' '+py+'H'+Wd);ps.push(py);y+=c.h+8});
+ var a=ps[0],b=ps[ps.length-1],mm=(a+b)/2;o+=W('M0 '+a+'V'+b+'M'+Wd+' '+a+'V'+b)+D(0,mm)+D(Wd,mm);return{w:Wd,h:y-8,m:mm,g:o}}
+function clean(n){var l=lay(n),wd=l.w+28;return '<div style="width:min(100%,'+Math.round(wd*1.15)+'px);margin:0 auto">'+sv(W('M0 '+l.m+'H14M'+(l.w+14)+' '+l.m+'H'+(l.w+28))+'<g transform="translate(14,0)">'+l.g+'</g>',wd,l.h+4,'cl')+'</div>'}
+function kind(n){if(typeof n==='string')return'r';var k=n.s||n.p,leaf=k.every(function(c){return typeof c==='string'});return leaf?(n.s?'r':'p'):'g'}
+var KN={r:'Reihenschaltung',p:'Parallelschaltung',g:'Gemischte Schaltung'};
+/* Schaltungen von Blatt 1 „Gemischte Schaltungen“, alle R = 1 Ω */
+var C=[
+ {n:1,t:{s:['R1','R2']},x:[{p:['R1','R2']}],d:W('M150 20L30 220H270Z')+B(90,120,-59)+T('12 V',58,112)+R(210,120,59,'R1',26,-6)+R(150,220,0,'R2',0,-14)+D(150,20)+D(30,220)+D(270,220),
+  why:'Es gibt nur einen einzigen Stromweg: Batterie, R1, R2 und zurück. Keine Abzweigung, also Reihe.',calc:'R1 + R2 = 1 Ω + 1 Ω = 2 Ω'},
+ {n:2,t:{p:['R1','R2']},x:[{s:['R1','R2']}],d:W('M30 30H270V210H30Z M30 120H270')+B(150,120,0)+T('12 V',150,152)+R(150,30,0,'R1',0,-14)+R(150,210,0,'R2',0,-14)+D(30,120)+D(270,120),
+  why:'Die Batterie hängt zwischen links und rechts. R1 (oben) und R2 (unten) verbinden beide diese zwei Seiten. Also parallel.',calc:'1 / (1/1 Ω + 1/1 Ω) = 0,5 Ω'},
+ {n:3,t:{s:[{p:['R2','R3']},'R1']},x:[{s:['R1','R2','R3']},{s:[{p:['R1','R3']},'R2']}],d:W('M30 30H270V210H30Z M270 30L30 210')+B(30,120,90)+T('12 V',62,125)+R(150,30,0,'R1',0,-14)+R(270,120,90,'R2',-24,5)+R(150,120,-36.87,'R3',20,24)+D(270,30)+D(30,210),
+  why:'R2 und R3 hängen beide zwischen der Ecke oben rechts und der Ecke unten links, also parallel. R1 liegt davor in Reihe. Reihe + parallel = gemischt.',calc:'R23 = 1 / (1/1 Ω + 1/1 Ω) = 0,5 Ω\nRges = R1 + R23 = 1 Ω + 0,5 Ω = 1,5 Ω'},
+ {n:4,t:{p:['R1','R2','R3']},x:[{s:['R1','R2','R3']},{s:[{p:['R1','R2']},'R3']}],d:W('M30 30H270V210H30Z M30 120H270 M30 210L270 120')+B(150,30,0)+T('12 V',150,62)+R(150,120,0,'R1',0,-14)+R(150,165,-20.56,'R2',-6,-14)+R(150,210,0,'R3',0,30)+D(30,120)+D(270,120)+D(30,210)+D(270,210),
+  why:'Links ist alles eine Leitung, rechts auch. R1, R2 (schräg) und R3 verbinden alle drei die linke mit der rechten Seite. Also parallel.',calc:'1 / (1/1 Ω + 1/1 Ω + 1/1 Ω) = 1/3 Ω ≈ 0,33 Ω'},
+ {n:5,t:{p:['R1',{s:['R2','R3']}]},x:[{s:[{p:['R1','R2']},'R3']},{p:['R1','R2','R3']}],d:W('M170 30H40V210H170 M170 30V210 M170 30L270 120L170 210')+B(170,120,90)+T('12 V',130,125)+R(40,120,90,'R1',22,5)+R(220,75,42,'R2',22,-12)+R(220,165,138,'R3',22,24)+D(170,30)+D(170,210),
+  why:'Batterie zwischen dem Punkt oben und dem Punkt unten. Links liegt R1 allein dazwischen. Rechts liegen R2 und R3 hintereinander (Reihe). Diese zwei Wege sind parallel. Also gemischt.',calc:'R23 = R2 + R3 = 1 Ω + 1 Ω = 2 Ω\nRges = 1 / (1/1 Ω + 1/2 Ω) = 0,67 Ω'},
+ {n:6,t:{p:['R4',{s:[{p:['R5','R7']},'R6']}]},x:[{s:['R4',{p:['R5','R7']},'R6']},{p:['R4','R5','R6','R7']}],d:W('M150 30H40V210H150 M150 30V210 M150 30H260V120 M150 30L260 120L150 210')+B(150,120,90)+T('12 V',112,125)+R(40,120,90,'R4',22,5)+R(205,30,0,'R7',0,-14)+R(205,75,39,'R5',-24,24)+R(205,165,141,'R6',22,24)+D(150,30)+D(150,210)+D(260,120),
+  why:'R5 und R7 hängen beide zwischen dem Punkt oben und dem Punkt rechts, also parallel. Danach kommt R6 in Reihe. Dieser ganze Weg ist parallel zu R4. Also gemischt.',calc:'R57 = 1 / (1/1 Ω + 1/1 Ω) = 0,5 Ω\nR567 = R57 + R6 = 0,5 Ω + 1 Ω = 1,5 Ω\nRges = 1 / (1/1 Ω + 1/1,5 Ω) = 0,6 Ω'},
+ {n:7,t:{p:['R1','R2','R3','R4']},x:[{s:[{p:['R1','R2']},{p:['R3','R4']}]},{s:['R1','R2','R3','R4']}],d:W('M30 30H270V210H30Z M90 30V210 M150 30V210 M210 30V210')+R(30,120,90,'R1',-20,5)+R(90,120,90,'R2',20,5)+B(150,120,90)+T('12 V',178,172)+R(210,120,90,'R3',-20,5)+R(270,120,90,'R4',20,5)+D(90,30)+D(150,30)+D(210,30)+D(90,210)+D(150,210)+D(210,210),
+  why:'Alle vier Widerstände hängen direkt zwischen der oberen und der unteren Leitung. Also parallel.',calc:'1 / (1/1 Ω + 1/1 Ω + 1/1 Ω + 1/1 Ω) = 0,25 Ω'},
+ {n:8,t:{s:['R1','R3',{p:['R2','R4']}]},x:[{s:['R1','R2','R3','R4']},{s:['R1',{p:['R2','R3']},'R4']}],d:W('M30 30H270V210H30Z M160 30V210')+R(90,30,0,'R3',0,-14)+R(220,30,0,'R4',0,-14)+R(160,120,90,'R2',22,5)+R(70,210,0,'R1',0,-14)+B(120,210,0)+T('12 V',120,195)+D(160,30)+D(160,210),
+  why:'R2 (Mitte) und R4 (oben rechts, dann rechts runter) hängen beide zwischen dem Punkt oben in der Mitte und dem Punkt unten in der Mitte, also parallel. R3 und R1 liegen im Hauptweg in Reihe. Also gemischt.',calc:'R24 = 1 / (1/1 Ω + 1/1 Ω) = 0,5 Ω\nRges = R1 + R3 + R24 = 1 Ω + 1 Ω + 0,5 Ω = 2,5 Ω'},
+ {n:9,t:{p:[{s:['R1','R4']},{s:['R3','R2']}]},x:[{s:[{p:['R1','R3']},{p:['R4','R2']}]},{p:['R1','R2','R3','R4']}],d:W('M150 20L40 130L150 240L260 130Z M150 20V240')+B(150,130,90)+T('12 V',180,135)+R(95,75,-45,'R1',-22,-14)+R(205,75,45,'R3',22,-14)+R(95,185,45,'R4',-22,22)+R(205,185,-45,'R2',22,22)+D(150,20)+D(150,240)+D(40,130)+D(260,130),
+  why:'Die Batterie hängt zwischen oben und unten. Links geht ein Weg über R1 und R4, rechts über R3 und R2. Jeder Weg ist eine Reihe, die zwei Wege sind parallel. Also gemischt.',calc:'R14 = 1 Ω + 1 Ω = 2 Ω, R32 = 1 Ω + 1 Ω = 2 Ω\nRges = 1 / (1/2 Ω + 1/2 Ω) = 1 Ω'},
+ {n:11,t:{s:[{p:['R1','R2']},{p:['R3','R4']}]},x:[{p:[{s:['R1','R2']},{s:['R3','R4']}]},{p:['R1','R2','R3','R4']}],d:W('M30 20H270 M30 20V220H150 M30 20L150 220L270 20 M270 20V220H150')+B(150,20,0)+T('12 V',150,50)+R(30,120,90,'R1',22,5)+R(90,120,59,'R2',22,0)+R(210,120,-59,'R4',-22,0)+R(270,120,90,'R3',-22,5)+D(30,20)+D(270,20)+D(150,220),
+  why:'R1 und R2 hängen beide zwischen der Ecke oben links und dem Punkt unten, also parallel. R3 und R4 hängen beide zwischen dem Punkt unten und der Ecke oben rechts, auch parallel. Die zwei Gruppen liegen in Reihe. Also gemischt.',calc:'R12 = 1 / (1/1 Ω + 1/1 Ω) = 0,5 Ω\nR34 = 0,5 Ω\nRges = 0,5 Ω + 0,5 Ω = 1 Ω'}];
+var parseU=function(t){t=String(t).trim().replace(/[ΩΩω]/g,'ohm').replace(/,/g,'.').toLowerCase();var m=t.match(/^(-?\d+(?:\.\d+)?|-?\.\d+)\s*([a-z]*)$/);if(!m)return null;var v=parseFloat(m[1]),M={'':['',1],ohm:['Ω',1],kohm:['Ω',1000],mohm:['Ω',.001]}[m[2]];if(!M)return{v:v,u:'?'};return{v:v*M[1],u:M[0]}};
+var note=function(p){return p>=.92?[1,'sehr gut','#2f855a']:p>=.81?[2,'gut','#38a169']:p>=.67?[3,'befriedigend','#b7791f']:p>=.5?[4,'ausreichend','#c05621']:p>=.3?[5,'mangelhaft','#c53030']:[6,'ungenügend','#9b2c2c']};
+/* Seite */
+var sec=document.createElement('section');sec.id='etest';
+sec.innerHTML='<div class="qtop"><button class="btn ghost" id="tback2">← Start</button><b>Test: Schaltungen</b></div><p class="small" style="margin-top:0">Schaltungen von deinem Blatt „Gemischte Schaltungen“. Alle Widerstände haben 1 Ω. Jede Schaltung hat 3 Schritte: erkennen, umzeichnen, rechnen. Am Ende bekommst du eine Note.</p><div class="score"><span id="tpts">0 Punkte</span><span id="tpos2"></span></div><div class="prog"><b id="tbar2" style="width:0"></b></div><div class="card"><div id="tbox2"></div><button class="btn next" id="tnext2">Weiter →</button></div>';
+(document.getElementById('eueb')||st).after(sec);
+var bt=document.createElement('button');bt.className='sq';bt.style.background='#6b46c1';bt.style.position='relative';bt.innerHTML='<span>🧪</span><div>Test: Schaltungen<small><br>Erkennen, umzeichnen, rechnen</small></div><em style="position:absolute;top:8px;right:8px;font:700 11px Barlow,sans-serif;font-style:normal;background:#fff;color:#6b46c1;border-radius:6px;padding:1px 6px">NEU</em>';g.appendChild(bt);
+var Q=[],qi=0,step=0,pts=0,fin=false,log=[],N=6;
+bt.onclick=function(){Q=shuf(C).slice(0,N);qi=0;step=0;pts=0;log=[];document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s===sec)});document.body.dataset.tab='etest';scrollTo(0,0);show()};
+$('#tback2').onclick=function(){var b=document.querySelector('nav [data-t="start"]');if(b)b.click()};
+$('#tnext2').onclick=function(){step++;if(step>2){step=0;qi++}show();$('#tbox2').scrollIntoView({block:'start',behavior:'smooth'})};
+function upd(){$('#tpts').textContent=pts+' von '+(N*3)+' Punkten';$('#tpos2').textContent=qi<N?'Schaltung '+(qi+1)+' von '+N:'Fertig';$('#tbar2').style.width=Math.round((qi*3+step)/(N*3)*100)+'%'}
+var PIP={x:null,y:null,big:true},pipEl=null,pipIO=null,pipMO=null;
+(function(){var s=document.createElement('style');s.textContent='#tpip{position:fixed;z-index:60;width:150px;background:var(--card);border:2px solid #6b46c1;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:4px;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;transition:opacity .15s}#tpip.big{width:min(260px,70vw)}#tpip.off{opacity:0;pointer-events:none}#tpip svg.tck{margin:0;border:0;max-width:none;pointer-events:none}#tpip b{position:absolute;top:-11px;left:8px;font:700 11px Barlow,sans-serif;background:#6b46c1;color:#fff;border-radius:6px;padding:1px 6px}#tpip button{position:absolute;top:-12px;right:-10px;width:30px;height:30px;border-radius:50%;border:2px solid #6b46c1;background:var(--card);color:#6b46c1;font:700 15px Barlow,sans-serif;padding:0;cursor:pointer}';document.head.appendChild(s)})();
+function pipOff(){if(pipIO){pipIO.disconnect();pipIO=null}if(pipMO){pipMO.disconnect();pipMO=null}if(pipEl){pipEl.remove();pipEl=null}}
+function pipPlace(){if(!pipEl)return;var w=pipEl.offsetWidth,h=pipEl.offsetHeight,vw=innerWidth,vh=innerHeight;if(PIP.x==null){PIP.x=vw-w-10;PIP.y=90}PIP.x=Math.max(4,Math.min(vw-w-4,PIP.x));PIP.y=Math.max(14,Math.min(vh-h-70,PIP.y));pipEl.style.left=PIP.x+'px';pipEl.style.top=PIP.y+'px'}
+function pipOn(c,big){pipOff();var d=document.createElement('div');d.id='tpip';d.className='off'+(PIP.big?' big':'');d.innerHTML='<b>Vorlage</b>'+sv(c.d,300,245)+'<button type="button" aria-label="Größe">'+(PIP.big?'−':'+')+'</button>';document.body.appendChild(d);pipEl=d;pipPlace();
+ var bt2=d.querySelector('button');bt2.addEventListener('pointerdown',function(e){e.stopPropagation()});bt2.onclick=function(e){e.stopPropagation();var ow=d.offsetWidth;PIP.big=!PIP.big;d.classList.toggle('big',PIP.big);bt2.textContent=PIP.big?'−':'+';PIP.x+=ow-d.offsetWidth;pipPlace()};
+ var dr=null;d.addEventListener('pointerdown',function(e){if(e.target===bt2)return;e.preventDefault();dr={sx:e.clientX,sy:e.clientY,x:PIP.x,y:PIP.y};try{d.setPointerCapture(e.pointerId)}catch(x){}});
+ d.addEventListener('pointermove',function(e){if(!dr)return;e.preventDefault();PIP.x=dr.x+e.clientX-dr.sx;PIP.y=dr.y+e.clientY-dr.sy;pipPlace()});
+ d.addEventListener('pointerup',function(){dr=null});d.addEventListener('pointercancel',function(){dr=null});d.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+ if(big&&window.IntersectionObserver){pipIO=new IntersectionObserver(function(en){if(pipEl)pipEl.classList.toggle('off',en[0].intersectionRatio>=0.9)},{threshold:[0,0.5,0.9,1]});pipIO.observe(big)}else d.classList.remove('off');
+ pipMO=new MutationObserver(function(){if(!sec.classList.contains('on'))pipOff()});pipMO.observe(sec,{attributes:true,attributeFilter:['class']})}
+addEventListener('resize',pipPlace);
+function fb(box,ok,msg){fin=true;if(ok)pts++;log.push(ok);upd();var f=box.querySelector(':scope>.fb');f.className='fb '+(ok?'r':'w');f.innerHTML='';var d=document.createElement('div');d.className='weg';d.textContent=(ok?'Richtig! ':'Leider falsch. ')+msg;f.appendChild(d);$('#tnext2').classList.add('on');$('#tnext2').textContent=(qi===N-1&&step===2)?'Ergebnis ansehen →':'Weiter →';setTimeout(function(){$('#tnext2').scrollIntoView({block:'nearest',behavior:'smooth'})},50)}
+function opts(box,list,right,msg,html){var o=document.createElement('div');o.className=html?'topt':'opts';list.forEach(function(v,i){var x=document.createElement('button');x.type='button';x.className='opt';if(html)x.innerHTML=v;else x.textContent=v;x.dataset.i=i;x.onclick=function(){if(fin)return;o.querySelectorAll('.opt').forEach(function(y){if(+y.dataset.i===right)y.classList.add('r');else if(y===x)y.classList.add('w')});fb(box,i===right,msg)};o.appendChild(x)});box.insertBefore(o,box.querySelector('.fb'))}
+function show(){if(window.ZEICH)ZEICH.unmount();pipOff();fin=false;$('#tnext2').classList.remove('on');upd();var box=$('#tbox2');
+ if(qi>=N){var p=pts/(N*3),nt=note(p);var per=Q.map(function(c,i){var a=log.slice(i*3,i*3+3).filter(Boolean).length;return'<div><span>Blatt Nr. '+c.n+'</span><span>'+a+' / 3</span></div>'}).join('');
+  try{var h=JSON.parse(localStorage.getItem('etech_testhist')||'[]');h.push({d:new Date().toLocaleDateString('de-DE'),p:pts,n:N*3,no:nt[0]});localStorage.setItem('etech_testhist',JSON.stringify(h.slice(-20)))}catch(e){}
+  box.innerHTML='<div class="tres"><div class="big">'+pts+' / '+(N*3)+'</div><div class="nt" style="background:'+nt[2]+'">Note '+nt[0]+': '+nt[1]+'</div><div class="tlist">'+per+'</div><button class="btn" id="tagain2">Neuer Test</button></div>';$('#tagain2').onclick=bt.onclick;$('#tpos2').textContent='Fertig';$('#tbar2').style.width='100%';return}
+ var c=Q[qi],steps=['1. Erkennen','2. Umzeichnen','3. Rechnen'];
+ box.innerHTML='<div class="tstep">'+steps.map(function(s,i){return'<span class="'+(i===step?'on':i<step?'dn':'')+'">'+s+'</span>'}).join('')+'</div>'+sv(c.d,300,245)+'<p class="q"></p><div class="fb"></div>';var q=box.querySelector('.q');
+ if(step===0){q.textContent='Welche Schaltung ist das?';var kk=['Reihenschaltung','Parallelschaltung','Gemischte Schaltung'];opts(box,kk,kk.indexOf(KN[kind(c.t)]),c.why)}
+ else if(false){var nm=JSON.stringify(c.t).match(/R\d+/g).sort();q.textContent='Zeichne die Schaltung aus der Vorlage nach. Setz '+nm.join(', ')+' ein und verbinde sie mit Kabeln. Dann „Prüfen“.';q.style.paddingRight='150px';q.style.minHeight='165px';
+  ZEICH.mount(box,box.querySelector('.fb'),c.t,function(ok,m){var msg=ok?'Deine Zeichnung: '+m+'.':m;fb(box,ok,msg+'\nSo sieht die Schaltung sauber gezeichnet aus:');var cl=document.createElement('div');cl.innerHTML=clean(c.t);cl.style.margin='10px 0 0';box.querySelector(':scope>.fb').appendChild(cl)});var bg=box.querySelector('svg.tck');if(bg)bg.remove();pipOn(c,null)}
+ else if(step===1){q.textContent='Welche Zeichnung ist die gleiche Schaltung, sauber umgezeichnet?';var all=shuf([c.t].concat(c.x));opts(box,all.map(clean),all.indexOf(c.t),c.why,true)}
+ else{q.textContent='Alle R = 1 Ω. Wie groß ist Rges? (mit Einheit)';var w=document.createElement('div');w.innerHTML='<div class="ein"><span>R<sub>ges</sub> =</span></div>';var x=document.createElement('input');x.type='text';x.inputMode='decimal';x.autocomplete='off';x.placeholder='z. B. 1,5 Ω';w.firstChild.appendChild(x);
+  var kb=document.createElement('div');kb.className='ekeys';var ob=document.createElement('button');ob.type='button';ob.textContent='Ω';ob.addEventListener('pointerdown',function(e){e.preventDefault()});ob.onclick=function(){if(x.readOnly)return;x.value=x.value.replace(/\s*Ω\s*$/,'').replace(/\s+$/,'')+' Ω'};kb.appendChild(ob);w.appendChild(kb);
+  var chk=document.createElement('button');chk.type='button';chk.className='btn';chk.textContent='Prüfen';w.appendChild(chk);box.insertBefore(w,box.querySelector('.fb'));
+  x.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();chk.click()}});
+  chk.onclick=function(){if(fin)return;var r=rv(c.t),p=parseU(x.value),ok=false,why='';if(!p)why='';else if(!p.u)why=' (Einheit fehlt)';else if(p.u!=='Ω')why=' (falsche Einheit)';else ok=Math.abs(p.v-r)<=r*0.1+1e-9;
+   x.classList.add(ok?'ok':'no');x.readOnly=true;if(!ok)x.insertAdjacentHTML('afterend','<span class="sol">→ '+fmt(r)+' Ω'+why+'</span>');chk.remove();kb.remove();try{x.blur()}catch(e){}
+   var cl=document.createElement('div');cl.innerHTML=clean(c.t);cl.style.margin='10px 0 0';fb(box,ok,(why===' (Einheit fehlt)'?'Denk an die Einheit! ':'')+'\n'+c.calc);box.querySelector('.fb').appendChild(cl)}}}
+})();
+</script>
+<script>
+/* Elektrotechnik: Schaltung selber zeichnen (Widerstände einfügen, Kabel ziehen, prüfen) */
+(function(){if(!window.ETECH)return;var st=document.getElementById('start'),g=st&&st.querySelector('.g2');if(!g)return;
+var css=document.createElement('style');css.textContent='#zsvg{width:100%;max-width:420px;display:block;margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none;background-color:var(--card);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:5% 5%;border:1px solid var(--line);border-radius:12px}#zsvg .w{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#zsvg .w.ok{stroke:var(--ok)}#zsvg .w.dr{stroke:#2b6cb0;stroke-dasharray:6 5}#zsvg .rb{fill:var(--card);stroke:var(--ink);stroke-width:2.5}#zsvg .sel .rb{stroke:#2b6cb0;stroke-width:3.5;fill:#e8f1fb}#zsvg .bad .rb{stroke:var(--no);fill:var(--noS)}#zsvg text{font:700 14px Barlow,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}#zsvg .tm{fill:var(--card);stroke:#2b6cb0;stroke-width:3}#zsvg .tm.pend{fill:#2b6cb0}#zsvg .tm.bad{stroke:var(--no);fill:var(--noS)}#zsvg .hit{fill:transparent}#zsvg .ring{fill:none;stroke:var(--no);stroke-width:3}.zpal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0}.zpal button{font:700 15px Barlow,sans-serif;padding:10px 4px;border-radius:10px;border:2px solid #2b6cb0;background:var(--card);color:#2b6cb0;cursor:pointer;min-height:46px}.zpal button.pr{background:#2b6cb0;color:#fff}.zpal button:disabled{opacity:.4}.zpal button.ck{background:var(--bl);border-color:var(--bl);color:#fff}.znav{display:flex;align-items:center;gap:8px;margin:0 0 10px}.znav b{flex:1;text-align:center;font:700 15px Barlow,sans-serif;color:var(--mute)}.znav button{font:700 18px Barlow,sans-serif;width:46px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}#ezeich{padding-bottom:110px}#zfb:not(:empty){margin-top:10px}.zhint{font-size:13.5px;color:var(--mute);margin:8px 2px 0}';document.head.appendChild(css);
+var $=function(s){return document.querySelector(s)};var NS='http://www.w3.org/2000/svg';
+var fmt=function(n){return (Math.round(n*100)/100).toString().replace('.',',')};
+/* Aufgaben (alle R = 1 Ω). t = Sollschaltung, named = Namen müssen stimmen, rg = nur Gesamtwiderstand zählt */
+var TASKS=[
+ {q:'Baue eine Reihenschaltung mit zwei Widerständen.',t:{s:['R1','R2']}},
+ {q:'Baue eine Parallelschaltung mit zwei Widerständen.',t:{p:['R1','R2']}},
+ {q:'Baue eine Reihenschaltung mit drei Widerständen.',t:{s:['R1','R2','R3']}},
+ {q:'Baue eine Parallelschaltung mit drei Widerständen.',t:{p:['R1','R2','R3']}},
+ {q:'Baue: R1 und R2 parallel, dazu R3 in Reihe.',t:{s:[{p:['R1','R2']},'R3']},named:1},
+ {q:'Wie Blatt Nr. 3: R2 und R3 parallel, R1 davor in Reihe.',t:{s:['R1',{p:['R2','R3']}]},named:1},
+ {q:'Wie Blatt Nr. 5: R2 und R3 in Reihe, dieser Zweig parallel zu R1.',t:{p:['R1',{s:['R2','R3']}]},named:1},
+ {q:'Wie Blatt Nr. 9: Zwei Zweige parallel. Zweig 1: R1 und R2 in Reihe. Zweig 2: R3 und R4 in Reihe.',t:{p:[{s:['R1','R2']},{s:['R3','R4']}]},named:1},
+ {q:'Wie Blatt Nr. 11: R1 und R2 parallel, R3 und R4 parallel, beide Gruppen in Reihe.',t:{s:[{p:['R1','R2']},{p:['R3','R4']}]},named:1},
+ {q:'Knobelaufgabe: Baue mit 1-Ω-Widerständen eine Schaltung mit Rges = 1,5 Ω.',rg:1.5},
+ {q:'Knobelaufgabe: Baue mit 1-Ω-Widerständen eine Schaltung mit Rges = 0,5 Ω.',rg:0.5}];
+/* Zustand */
+var ti=0,RS=[],WS=[],sel=null,pend=null,drag=null,hist=[],state=null,bad={},badT={},MODE=null;
+var BAT={x:160,y:282},TP={'+':{x:14,y:140},'-':{x:306,y:140}};
+function term(id){if(TP[id])return TP[id];var p=id.split('.'),r=RS.filter(function(x){return x.id===p[0]})[0];if(!r)return null;var d=p[1]==='a'?-34:34;return r.rot?{x:r.x,y:r.y+d}:{x:r.x+d,y:r.y}}
+function maxR(){return MODE?MODE.names.length:6}
+function nextName(){if(MODE)return MODE.names.filter(function(n){return !RS.some(function(r){return r.id===n})})[0];for(var i=1;;i++){if(!RS.some(function(r){return r.id==='R'+i}))return'R'+i}}
+var SPOTS=[[90,60],[230,60],[90,140],[230,140],[160,100],[160,200],[90,220],[230,220]];
+function addR(){if(RS.length>=maxR()||(MODE&&MODE.done))return;var sp=SPOTS.filter(function(s){return !RS.some(function(r){return Math.abs(r.x-s[0])<50&&Math.abs(r.y-s[1])<40})})[0]||[160,150];var r={id:nextName(),x:sp[0],y:sp[1],rot:0};RS.push(r);hist.push(['r',r.id]);sel=r.id;reset();draw()}
+function delR(id){RS=RS.filter(function(r){return r.id!==id});WS=WS.filter(function(w){return w[0].split('.')[0]!==id&&w[1].split('.')[0]!==id});if(sel===id)sel=null;reset();draw()}
+function reset(){state=null;bad={};badT={};$('#zfb').className='fb';$('#zfb').innerHTML=''}
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function wpath(a,b){return 'M'+a.x+' '+a.y+'H'+b.x+'V'+b.y}
+function draw(){var s=$('#zsvg');s.innerHTML='';
+ WS.forEach(function(w){var a=term(w[0]),b=term(w[1]);if(a&&b)el('path',{'class':'w'+(state==='ok'?' ok':''),d:wpath(a,b)},s)});
+ if(drag&&drag.k==='w'){var a=term(drag.from);el('path',{'class':'w dr',d:'M'+a.x+' '+a.y+'L'+drag.x+' '+drag.y},s)}
+ /* Batterie */
+ var gb=el('g',{},s);
+ ['+','-'].forEach(function(k){var p=TP[k],pl=k==='+',col=pend===k?'#dd6b20':badT[k]?'var(--no)':'var(--ink)';
+  el('path',{'class':'w',style:'stroke:'+col+';stroke-width:'+(pl?9:4),d:'M'+p.x+' '+(p.y-(pl?17:34))+'V'+(p.y+(pl?17:34))},gb);
+  
+  if(badT[k])el('circle',{'class':'ring',cx:p.x,cy:p.y,r:24},gb);
+  el('rect',{'class':'hit','data-t':k,x:p.x-20,y:p.y-42,width:40,height:84},gb)});
+ el('text',{x:160,y:292,style:'font-weight:600;fill:var(--mute)'},gb).textContent='Batterie: U = 12 V';
+ /* Widerstände */
+ RS.forEach(function(r){var gr=el('g',{'class':(sel===r.id?'sel ':'')+(bad[r.id]?'bad':'')},s);var w=r.rot?18:48,h=r.rot?48:18;
+  el('path',{'class':'w',d:r.rot?'M'+r.x+' '+(r.y-34)+'V'+(r.y-24)+'M'+r.x+' '+(r.y+24)+'V'+(r.y+34):'M'+(r.x-34)+' '+r.y+'H'+(r.x-24)+'M'+(r.x+24)+' '+r.y+'H'+(r.x+34)},gr);
+  el('rect',{'class':'rb',x:r.x-w/2,y:r.y-h/2,width:w,height:h,rx:2},gr);
+  el('text',r.rot?{x:r.x+28,y:r.y+5}:{x:r.x,y:r.y-16},gr).textContent=r.id;
+  el('rect',{'class':'hit','data-r':r.id,x:r.x-w/2-6,y:r.y-h/2-6,width:w+12,height:h+12},gr);
+  ['a','b'].forEach(function(e){var p=term(r.id+'.'+e),id=r.id+'.'+e;el('circle',{'class':'tm'+(pend===id?' pend':'')+(badT[id]?' bad':''),cx:p.x,cy:p.y,r:7},gr);if(badT[id])el('circle',{'class':'ring',cx:p.x,cy:p.y,r:14},gr);el('circle',{'class':'hit','data-t':id,cx:p.x,cy:p.y,r:17},gr)})});
+ var lk=MODE&&MODE.done;$('#zrot').disabled=$('#zdel').disabled=!sel||lk;$('#zadd').disabled=RS.length>=maxR()||lk;$('#zundo').disabled=!hist.length||lk;$('#zclr').disabled=$('#zchk').disabled=lk}
+function pt(e){var s=$('#zsvg'),m=s.getScreenCTM();if(!m)return{x:0,y:0};var p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(m.inverse());return{x:p.x,y:p.y}}
+function hitAt(x,y){var best=null,bd=22;function chk(id){var p=term(id);if(!p)return;var d=TP[id]?Math.hypot(p.x-x,Math.max(0,Math.abs(p.y-y)-30)):Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=id}}chk('+');chk('-');RS.forEach(function(r){chk(r.id+'.a');chk(r.id+'.b')});return best}
+function connect(a,b){if(!a||!b||a===b)return;if(a.split('.')[0]===b.split('.')[0]&&!TP[a]){}if(WS.some(function(w){return(w[0]===a&&w[1]===b)||(w[0]===b&&w[1]===a)}))return;WS.push([a,b]);hist.push(['w']);reset()}
+function down(e){if(MODE&&MODE.done)return;var t=e.target,s=$('#zsvg');var tid=t.getAttribute&&t.getAttribute('data-t'),rid=t.getAttribute&&t.getAttribute('data-r');var p=pt(e);
+ if(tid){e.preventDefault();drag={k:'w',from:tid,x:p.x,y:p.y,sx:p.x,sy:p.y};try{s.setPointerCapture(e.pointerId)}catch(x){}draw();return}
+ if(rid){e.preventDefault();var r=RS.filter(function(x){return x.id===rid})[0];drag={k:'r',id:rid,ox:r.x-p.x,oy:r.y-p.y,sx:p.x,sy:p.y,moved:false};try{s.setPointerCapture(e.pointerId)}catch(x){}return}
+ sel=null;pend=null;draw()}
+function move(e){if(!drag)return;e.preventDefault();var p=pt(e);
+ if(drag.k==='w'){drag.x=p.x;drag.y=p.y;if(Math.hypot(p.x-drag.sx,p.y-drag.sy)>8)draw();return}
+ if(Math.hypot(p.x-drag.sx,p.y-drag.sy)>5)drag.moved=true;if(!drag.moved)return;var r=RS.filter(function(x){return x.id===drag.id})[0];if(!r)return;
+ r.x=Math.max(r.rot?20:44,Math.min(r.rot?300:276,Math.round((p.x+drag.ox)/10)*10));r.y=Math.max(r.rot?44:24,Math.min(r.rot?196:220,Math.round((p.y+drag.oy)/10)*10));sel=r.id;if(state)reset();draw()}
+function up(e){if(!drag)return;var d=drag;drag=null;var p=pt(e);
+ if(d.k==='w'){var far=Math.hypot(p.x-d.sx,p.y-d.sy)>10,tgt=hitAt(p.x,p.y);
+  if(far){if(tgt&&tgt!==d.from)connect(d.from,tgt);pend=null}
+  else{if(pend&&pend!==d.from){connect(pend,d.from);pend=null}else pend=pend===d.from?null:d.from}
+  draw();return}
+ if(!d.moved){sel=sel===d.id?null:d.id;if(pend){pend=null}}draw()}
+/* Auswertung */
+function canon(n,named){if(typeof n==='string')return named?n:'R';var k=n.s?'s':'p',c=(n.s||n.p).map(function(x){return canon(x,named)}).sort();return k+'('+c.join(',')+')'}
+function flat(k,a,b){var r=[];[a,b].forEach(function(x){if(typeof x!=='string'&&x[k])r=r.concat(x[k]);else r.push(x)});var o={};o[k]=r;return o}
+function rv(n){if(typeof n==='string')return 1;if(n.s)return n.s.reduce(function(a,c){return a+rv(c)},0);return 1/n.p.reduce(function(a,c){return a+1/rv(c)},0)}
+function desc(n){if(typeof n==='string')return n;var k=n.s?'s':'p',c=(n.s||n.p).map(function(x){return typeof x==='string'?x:'('+desc(x)+')'});return c.join(k==='s'?' + ':' ∥ ')}
+function check(){if(MODE&&MODE.done)return;reset();var T=MODE?{t:MODE.t,named:1}:TASKS[ti];
+ /* Knoten über Kabel verbinden */
+ var P={};function f(x){while(P[x]&&P[x]!==x)x=P[x];return x}function u(a,b){a=f(a);b=f(b);if(a!==b)P[a]=b}
+ var all=['+','-'];RS.forEach(function(r){all.push(r.id+'.a',r.id+'.b')});all.forEach(function(x){P[x]=x});WS.forEach(function(w){u(w[0],w[1])});
+ var deg={};all.forEach(function(x){deg[x]=0});WS.forEach(function(w){deg[w[0]]++;deg[w[1]]++});
+ function fail(msg,soft){state='bad';if(MODE&&!soft){MODE.done=true;draw();MODE.cb(false,msg);return}var fb=$('#zfb');fb.className='fb w';fb.innerHTML='';var d=document.createElement('div');d.className='weg';d.textContent='Noch nicht ganz. '+msg;fb.appendChild(d);draw()}
+ if(!RS.length)return fail('Zieh zuerst Widerstände aufs Feld.',1);
+ var loose=all.filter(function(x){return !deg[x]});if(loose.length){loose.forEach(function(x){badT[x]=1});return fail(loose.indexOf('+')>=0||loose.indexOf('-')>=0?'Plus und Minus der Batterie müssen beide angeschlossen sein.':'An den rot markierten Punkten fehlt ein Kabel. Jeder Widerstand braucht an beiden Seiten ein Kabel, sonst fließt durch ihn kein Strom.',1)}
+ if(f('+')===f('-')){badT['+']=badT['-']=1;return fail('Kurzschluss! Plus und Minus sind direkt über Kabel verbunden, ohne Widerstand dazwischen.')}
+ var sh=RS.filter(function(r){return f(r.id+'.a')===f(r.id+'.b')});if(sh.length){sh.forEach(function(r){bad[r.id]=1});return fail(sh.map(function(r){return r.id}).join(', ')+' ist kurzgeschlossen: Beide Anschlüsse hängen über Kabel zusammen, der Strom fließt am Widerstand vorbei.')}
+ /* Reihen-/Parallel-Zusammenfassung */
+ var S=f('+'),Tn=f('-'),E=RS.map(function(r){return{u:f(r.id+'.a'),v:f(r.id+'.b'),x:r.id}}),guard=0,changed=true;
+ while(changed&&guard++<100){changed=false;
+  var dg={};E.forEach(function(e){dg[e.u]=(dg[e.u]||0)+1;dg[e.v]=(dg[e.v]||0)+1});
+  var dead=E.filter(function(e){return(dg[e.u]===1&&e.u!==S&&e.u!==Tn)||(dg[e.v]===1&&e.v!==S&&e.v!==Tn)});
+  if(dead.length){dead.forEach(function(e){(typeof e.x==='string'?[e.x]:JSON.stringify(e.x).match(/R\d+/g)).forEach(function(id){bad[id]=1})});return fail('Die rot markierten Widerstände führen ins Leere: Der Strom kann durch sie nicht zurück zur Batterie.')}
+  for(var i=0;i<E.length&&!changed;i++)for(var j=i+1;j<E.length;j++){var a=E[i],b=E[j];if((a.u===b.u&&a.v===b.v)||(a.u===b.v&&a.v===b.u)){E.splice(j,1);a.x=flat('p',a.x,b.x);changed=true;break}}
+  if(changed)continue;
+  for(var n in dg){if(n===S||n===Tn||dg[n]!==2)continue;var two=E.filter(function(e){return e.u===n||e.v===n});var a=two[0],b=two[1],oa=a.u===n?a.v:a.u,ob=b.u===n?b.v:b.u;E=E.filter(function(e){return e!==a&&e!==b});E.push({u:oa,v:ob,x:flat('s',a.x,b.x)});changed=true;break}}
+ if(E.length!==1||!((E[0].u===S&&E[0].v===Tn)||(E[0].u===Tn&&E[0].v===S))){if(!E.some(function(e){return e.u===S||e.v===S})||!E.some(function(e){return e.u===Tn||e.v===Tn}))return fail('Der Stromkreis ist nicht geschlossen. Der Strom muss von Plus über die Widerstände zurück zu Minus fließen können.',1);return fail('Diese Schaltung kann die App nicht in Reihe und parallel zerlegen. Prüf, ob Kabel über Kreuz laufen.')}
+ var got=E[0].x,rg=rv(got),ok=false,msg='';
+ if(T.rg!=null){ok=Math.abs(rg-T.rg)<1e-6;msg=ok?'':'Deine Schaltung hat Rges = '+fmt(rg)+' Ω, gesucht sind '+fmt(T.rg)+' Ω.'}
+ else{var want=T.t,nw=JSON.stringify(want).match(/R\d+/g).length;
+  if(RS.length!==nw){msg='Du brauchst genau '+nw+' Widerstände, du hast '+RS.length+'.';if(MODE&&RS.length<nw)return fail(msg,1)}
+  else if(canon(got,1)===canon(want,1)||(!T.named&&canon(got,0)===canon(want,0)))ok=true;
+  else if(T.named&&canon(got,0)===canon(want,0))msg='Die Form stimmt, aber die Namen sind vertauscht. Gesucht: '+desc(want)+'.';
+  else msg='Das ist eine andere Schaltung. Du hast gebaut: '+desc(got)+'.'}
+ if(!ok)return fail(msg);
+ if(MODE){state='ok';MODE.done=true;draw();MODE.cb(true,desc(got));return}
+ state='ok';var fb=$('#zfb');fb.className='fb r';fb.innerHTML='';var d=document.createElement('div');d.className='weg';d.textContent='Richtig! Deine Schaltung: '+desc(got)+'\nRges = '+fmt(rg)+' Ω (alle R = 1 Ω)';fb.appendChild(d);
+ try{var Rz=JSON.parse(localStorage.getItem('etech_zeich')||'{}');Rz[ti]=1;localStorage.setItem('etech_zeich',JSON.stringify(Rz))}catch(x){}
+ draw();navDraw()}
+/* Seite */
+var sec=document.createElement('section');sec.id='ezeich';
+sec.innerHTML='<div class="qtop"><button class="btn ghost" id="zback">← Start</button><b>Selber zeichnen</b></div><div class="card"><div class="znav"><button type="button" id="zprev">‹</button><b id="znr"></b><button type="button" id="znext">›</button></div><p class="q" id="zq" style="font-size:19px"></p><div id="zwrap"><svg id="zsvg" viewBox="0 0 320 300"></svg><div class="zpal"><button type="button" class="pr" id="zadd">+ Widerstand</button><button type="button" id="zrot">↻ Drehen</button><button type="button" id="zdel">✕ Entfernen</button><button type="button" id="zundo">↶ Zurück</button><button type="button" id="zclr">🗑 Alles löschen</button><button type="button" class="ck" id="zchk">Prüfen</button></div><div class="fb" id="zfb"></div><p class="zhint">Kabel: Von einem Punkt zum anderen ziehen, oder erst einen Punkt antippen und dann den zweiten. Widerstand verschieben: am Kasten ziehen. Antippen wählt ihn aus (zum Drehen oder Entfernen).</p></div></div>';
+(document.getElementById('etest')||document.getElementById('eueb')||st).after(sec);
+var bt=document.createElement('button');bt.className='sq';bt.style.background='#2b6cb0';bt.style.position='relative';bt.innerHTML='<span>✏️</span><div>Selber zeichnen<small><br>Widerstände und Kabel setzen</small></div><em style="position:absolute;top:8px;right:8px;font:700 11px Barlow,sans-serif;font-style:normal;background:#fff;color:#2b6cb0;border-radius:6px;padding:1px 6px">NEU</em>';
+function unmount(){var w=$('#zwrap'),c=$('#ezeich .card');if(w&&c&&w.parentNode!==c)c.appendChild(w);MODE=null}
+window.ZEICH={mount:function(par,before,t,cb){var w=$('#zwrap');if(!w)return false;par.insertBefore(w,before||null);MODE={t:t,cb:cb,names:JSON.stringify(t).match(/R\d+/g).sort(),done:false};RS=[];WS=[];sel=null;pend=null;hist=[];reset();draw();return true},unmount:unmount};
+function load(i){unmount();ti=(i+TASKS.length)%TASKS.length;RS=[];WS=[];sel=null;pend=null;hist=[];reset();$('#zq').textContent=TASKS[ti].q;navDraw();draw()}
+function navDraw(){var Rz={};try{Rz=JSON.parse(localStorage.getItem('etech_zeich')||'{}')}catch(x){}$('#znr').textContent='Aufgabe '+(ti+1)+' von '+TASKS.length+(Rz[ti]?' ✓':'')}
+bt.onclick=function(){document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s===sec)});document.body.dataset.tab='ezeich';scrollTo(0,0);load(ti)};
+$('#zback').onclick=function(){var b=document.querySelector('nav [data-t="start"]');if(b)b.click()};
+$('#zprev').onclick=function(){load(ti-1)};$('#znext').onclick=function(){load(ti+1)};
+$('#zadd').onclick=addR;$('#zrot').onclick=function(){var r=RS.filter(function(x){return x.id===sel})[0];if(!r)return;r.rot=r.rot?0:90;r.x=Math.max(r.rot?20:44,Math.min(r.rot?300:276,r.x));r.y=Math.max(r.rot?44:24,Math.min(r.rot?196:220,r.y));reset();draw()};
+$('#zdel').onclick=function(){if(sel)delR(sel)};
+$('#zundo').onclick=function(){var h=hist.pop();if(!h)return;if(h[0]==='w')WS.pop();else delR(h[1]);reset();draw()};
+$('#zclr').onclick=function(){RS=[];WS=[];sel=null;pend=null;hist=[];reset();draw()};
+$('#zchk').onclick=function(){check();setTimeout(function(){$('#zfb').scrollIntoView({block:'center',behavior:'smooth'})},50)};
+var sv=$('#zsvg');sv.addEventListener('pointerdown',down);sv.addEventListener('pointermove',move);sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',function(){drag=null;draw()});
+sv.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+})();
+</script>
+<script>/* Zurück zum Start in Training, Fälle, Probetest, Schnell */
+(function(){[['qhome'],['ghome'],['tstart'],['schnell']].forEach(function(a){var el=document.getElementById(a[0]);if(!el||el.querySelector('.backst'))return;var b=document.createElement('button');b.type='button';b.className='btn ghost backst';b.textContent='← Start';b.onclick=function(){var t=document.querySelector('[data-t=start]');if(t)t.click()};el.insertBefore(b,el.firstChild)})})();</script>
+<style>.backst{margin:0 0 12px;padding:8px 16px;min-height:0}</style>
+<script>/* Elektrotechnik: Werkzeug-Bilder neben den Namen im Training */
+(function(){if(!window.ETECH)return;
+var H='#c53030',Y='#ecc94b',M='#4a5568',L='#718096';
+function pl(j){return '<path d="M6 44L21 27" stroke="'+H+'" stroke-width="6" stroke-linecap="round"/><path d="M4 36L21 27" stroke="'+Y+'" stroke-width="6" stroke-linecap="round"/>'+j+'<circle cx="23" cy="26" r="3.2" fill="'+M+'"/>'}
+var WZ={
+Seitenschneider:pl('<path d="M21 27L33 13L37 19Z" fill="'+M+'"/><path d="M21 27L30 11L34 13" fill="'+L+'"/>'),
+Flachrundzange:pl('<path d="M21 27L42 7L43 9L24 29Z" fill="'+M+'"/><path d="M21 25L40 5L42 7L23 27Z" fill="'+L+'"/>'),
+Wasserpumpenzange:'<path d="M5 45L24 26" stroke="'+H+'" stroke-width="5.5" stroke-linecap="round"/><path d="M12 46L27 29" stroke="'+H+'" stroke-width="5.5" stroke-linecap="round"/><rect x="21" y="20" width="12" height="7" rx="2" transform="rotate(-45 27 23.5)" fill="'+L+'"/><path d="M26 22L35 9Q40 7 42 12L32 22Z" fill="'+M+'"/><path d="M27 28L38 22Q41 25 38 27L30 31Z" fill="'+M+'"/>',
+Schraubendreher:'<rect x="4" y="19" width="18" height="10" rx="4" fill="'+H+'"/><rect x="8" y="21" width="12" height="6" rx="2" fill="'+Y+'" opacity=".6"/><rect x="22" y="22.5" width="18" height="3" fill="'+L+'"/><path d="M40 21.5H44V26.5H40Z" fill="'+M+'"/>',
+Crimpzange:'<path d="M4 44L22 28" stroke="'+H+'" stroke-width="6" stroke-linecap="round"/><path d="M12 46L25 31" stroke="'+Y+'" stroke-width="6" stroke-linecap="round"/><path d="M19 30L35 10L44 19L27 35Z" fill="'+M+'"/><circle cx="28" cy="25" r="2.6" fill="#e53e3e"/><circle cx="32.5" cy="20" r="2.6" fill="#3182ce"/><circle cx="37" cy="15" r="2.6" fill="#ecc94b"/><circle cx="23" cy="32" r="2.6" fill="'+L+'"/>',
+Abisolierzange:pl('<path d="M21 27L36 14L40 19L24 30Z" fill="'+M+'"/><path d="M21 25L33 11L36 14L23 27Z" fill="'+L+'"/><circle cx="34.5" cy="14.5" r="2.2" fill="#fff"/><path d="M10 30L16 36" stroke="'+M+'" stroke-width="2"/><circle cx="10" cy="30" r="2.5" fill="'+M+'"/>'),
+Entmantler:'<circle cx="22" cy="26" r="15" fill="none" stroke="'+H+'" stroke-width="5"/><path d="M22 11V20" stroke="'+M+'" stroke-width="3"/><path d="M19 21L25 21L22 27Z" fill="'+M+'"/><circle cx="22" cy="26" r="5" fill="#a0aec0"/><path d="M33 37L44 46" stroke="'+Y+'" stroke-width="6" stroke-linecap="round"/>',
+Phasenprüfer:'<rect x="3" y="20" width="20" height="8" rx="3" fill="#90cdf4" opacity=".8" stroke="#2b6cb0" stroke-width="1"/><circle cx="12" cy="24" r="2.4" fill="#f56565"/><rect x="23" y="22.6" width="17" height="2.8" fill="'+L+'"/><path d="M40 22H44V26H40Z" fill="'+M+'"/><circle cx="4" cy="24" r="2" fill="'+M+'"/>',
+Spannungsprüfer:'<rect x="5" y="6" width="12" height="22" rx="3" fill="'+Y+'" stroke="'+M+'" stroke-width="1.2"/><rect x="7.5" y="9" width="7" height="7" rx="1" fill="#2d3748"/><path d="M9 13h4" stroke="#68d391" stroke-width="1.6"/><path d="M11 28V38" stroke="'+M+'" stroke-width="2"/><path d="M11 38V44" stroke="'+L+'" stroke-width="1.5"/><path d="M17 20Q28 18 32 30" fill="none" stroke="#2d3748" stroke-width="1.6"/><rect x="29" y="28" width="7" height="12" rx="2" fill="'+Y+'" stroke="'+M+'" stroke-width="1.2"/><path d="M32.5 40V45" stroke="'+L+'" stroke-width="1.5"/>'
+};
+WZ.Telefonzange=WZ.Flachrundzange;
+var DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
+'<linearGradient id="wzMet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edf2f7"/><stop offset=".45" stop-color="#a0aec0"/><stop offset=".7" stop-color="#4a5568"/><stop offset="1" stop-color="#8795a8"/></linearGradient>'+
+'<linearGradient id="wzDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#718096"/><stop offset=".5" stop-color="#2d3748"/><stop offset="1" stop-color="#4a5568"/></linearGradient>'+
+'<linearGradient id="wzRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#feb2b2"/><stop offset=".35" stop-color="#e53e3e"/><stop offset="1" stop-color="#822727"/></linearGradient>'+
+'<linearGradient id="wzYel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fefcbf"/><stop offset=".4" stop-color="#ecc94b"/><stop offset="1" stop-color="#975a16"/></linearGradient>'+
+'<linearGradient id="wzBlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bee3f8"/><stop offset=".5" stop-color="#63b3ed"/><stop offset="1" stop-color="#2b6cb0"/></linearGradient>'+
+'</defs></svg>';
+var S='stroke="#1a202c" stroke-width=".8" stroke-linejoin="round"';
+var WZ2={
+Phasenprüfer:'<path d="M5 23Q5 20 9 20H44L46 22.5V37.5L44 40H9Q5 40 5 37Z" fill="url(#wzBlu)" opacity=".85" '+S+'/><rect x="14" y="26.5" width="16" height="7" rx="3.5" fill="#fff5f5" stroke="#c53030" stroke-width=".8"/><rect x="16" y="28" width="12" height="4" rx="2" fill="#fc8181"/>'+
+ '<path d="M8 20V16H30Q33 16 33 19V20" fill="none" stroke="#2b6cb0" stroke-width="2"/><circle cx="6" cy="30" r="2.5" fill="url(#wzMet)" '+S+'/>'+
+ '<path d="M46 27.5H80V32.5H46Z" fill="url(#wzRed)" '+S+'/><path d="M80 28H92L96 29V31L92 32H80Z" fill="url(#wzMet)" '+S+'/>',
+Spannungsprüfer:'<path d="M4 18Q4 12 10 12H40Q46 12 46 18V42Q46 48 40 48H10Q4 48 4 42Z" fill="url(#wzYel)" '+S+'/><rect x="9" y="16" width="20" height="28" rx="2" fill="#1a202c"/>'+
+ '<circle cx="14" cy="21" r="1.8" fill="#68d391"/><circle cx="14" cy="27" r="1.8" fill="#f6e05e"/><circle cx="14" cy="33" r="1.8" fill="#fc8181"/><circle cx="14" cy="39" r="1.8" fill="#fc8181"/><path d="M19 21h7M19 27h7M19 33h7M19 39h7" stroke="#a0aec0" stroke-width="1.2"/>'+
+ '<rect x="33" y="22" width="9" height="16" rx="2" fill="#2d3748"/><path d="M46 28H54V32H46Z" fill="url(#wzDk)" '+S+'/><path d="M54 29H60V31H54Z" fill="url(#wzMet)" '+S+'/>'+
+ '<path d="M26 48Q34 58 60 54Q70 52 72 46" fill="none" stroke="#1a202c" stroke-width="1.8"/><path d="M66 38Q66 34 70 34H88Q92 34 92 38V42Q92 46 88 46H70Q66 46 66 42Z" fill="url(#wzYel)" '+S+'/><path d="M92 38.5H96V41.5H92Z" fill="url(#wzMet)" '+S+'/>'
+};
+var IMG={Seitenschneider:'seitenschneider',Flachrundzange:'flachrundzange',Telefonzange:'flachrundzange',Wasserpumpenzange:'wasserpumpenzange',Schraubendreher:'schraubendreher',Crimpzange:'crimpzange',Abisolierzange:'abisolierzange',Entmantler:'entmantler'};
+if(!document.getElementById('wzdefs')){var dd=document.createElement('div');dd.id='wzdefs';dd.innerHTML=DEFS;document.body.appendChild(dd)}
+function wzSvg(k){if(IMG[k])return '<img src="wz/'+IMG[k]+'.jpg" alt="" draggable="false">';return '<svg viewBox="0 0 100 60" aria-hidden="true">'+WZ2[k]+'</svg>'}
+var css=document.createElement('style');css.textContent='.wzi{display:inline-block;vertical-align:middle;margin:-4px 6px -4px 0;line-height:0}.wzi img{height:38px;width:auto;max-width:96px;border-radius:6px;background:#fff;padding:2px;vertical-align:middle}.wzi svg{width:64px;height:38px}.opt .wzi img{height:52px;max-width:130px}.opt .wzi svg{width:86px;height:52px}';document.head.appendChild(css);
+var NM=Object.keys(WZ).sort(function(a,b){return b.length-a.length}),RX=new RegExp('('+NM.join('|')+')','g');
+function leaf(el){for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3)continue;if(n.nodeType===1&&n.classList.contains('wzi'))continue;return false}return true}
+function proc(el){var t=el.textContent;if(el.dataset.wz===t)return;if(!leaf(el))return;el.dataset.wz=t;RX.lastIndex=0;if(!RX.test(t))return;
+ [].slice.call(el.querySelectorAll('.wzi')).forEach(function(s){s.remove()});el.normalize();var tx=el.textContent,f=document.createDocumentFragment(),last=0;RX.lastIndex=0;var m;
+ while((m=RX.exec(tx))){if(m.index>last)f.appendChild(document.createTextNode(tx.slice(last,m.index)));var s=document.createElement('span');s.className='wzi';s.innerHTML=wzSvg(m[1]);f.appendChild(s);f.appendChild(document.createTextNode(m[1]));last=m.index+m[1].length}
+ if(last<tx.length)f.appendChild(document.createTextNode(tx.slice(last)));el.textContent='';el.appendChild(f);el.dataset.wz=el.textContent}
+var ids=['quiz','test','schnell'],busy=false;
+function scan(){busy=false;if(!window.ETECH)return;ids.forEach(function(id){var s=document.getElementById(id);if(!s)return;[].forEach.call(s.querySelectorAll('*'),function(el){if(el.closest('svg')||/^(INPUT|TEXTAREA|SELECT|SCRIPT|STYLE)$/.test(el.tagName))return;if(el.childNodes.length&&el.textContent.trim())proc(el)})})}
+function later(){if(busy)return;busy=true;requestAnimationFrame(scan)}
+ids.forEach(function(id){var s=document.getElementById(id);if(s)new MutationObserver(later).observe(s,{childList:true,subtree:true,characterData:true})});later();
+})();</script>
 </body></html>
