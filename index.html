@@ -29,6 +29,10 @@ body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 
 header{background:var(--cu);color:#fff;padding:22px max(5vw,16px) 0}
 header h1{font:700 clamp(32px,6vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px;text-wrap:balance}
 header p{margin:0 0 14px;opacity:.92}
+.blkbar{display:flex;gap:8px;margin-right:64px!important;overflow-x:auto;margin:-4px 0 14px;padding-bottom:2px;scrollbar-width:none}.blkbar::-webkit-scrollbar{display:none}
+.blk{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1.5px solid color-mix(in srgb,currentColor 22%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;border-radius:99px;padding:6px 12px;font:600 14px/1.2 Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+.blk b{font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--cu)}.blk small{opacity:.65;font-size:12.5px}
+.blk.on{border-color:var(--cu);background:color-mix(in srgb,var(--cu) 12%,transparent)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav button{font:600 17px Barlow,sans-serif;border:0;border-radius:10px 10px 0 0;padding:12px 18px;min-height:48px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
 nav button[aria-selected=true]{background:var(--bg);color:var(--cu)}
@@ -2758,7 +2762,14 @@ const D_DE=[
  {q:'„Akzeptiert Michael das?“',o:['Nein, er findet, sie hat kein Recht, das zu fordern.','Ja, völlig.','Das steht nicht im Text.'],e:'Konflikt.'}]}
 ];
 const QC_DE={all:'#1f4e79',komp:'#b83280',modell:'#2b6cb0',schw:'#0987a0',sym:'#4c51bf',quad:'#2f855a',ohr:'#6b46c1',hoef:'#c05621',vorl:'#b7791f'},QI_DE={all:'★',komp:'1',modell:'2',schw:'3',sym:'4',quad:'5',ohr:'6',hoef:'7',vorl:'8',rep:'🔁',fill:'✍'},SN_DE={komp:'Kompetenz',modell:'Modell',schw:'Schwierigk.',sym:'Sym./Kompl.',quad:'Quadrat',ohr:'Vier Ohren',hoef:'Höflich',vorl:'Vorleser'};
-const TOP=DE?TOP_DE:E?TOP_E:M?TOP_M:W?TOP_W:TOP_A,I=DE?I_DE:E?I_E:M?I_M:W?I_W:I_A,WHY=DE?WHY_DE:E?WHY_E:M?WHY_M:W?WHY_W:WHY_A;
+/* ---------- Blöcke: jedes Fach hat Blöcke, jeder Block ein eigenes Thema mit eigenem Test ---------- */
+const BLK={aorg:[{n:'Kunden und Betrieb',d:'2026-12-02',k:Object.keys(TOP_A)}],wiso:[{n:'Ausbildung',d:'2026-12-02',k:Object.keys(TOP_W)}],mathe:[{n:'Funktionen',d:'2026-12-04',k:Object.keys(TOP_M)}],etech:[{n:'Grundlagen und Schaltungen',d:'2026-12-10',k:Object.keys(TOP_E)}],deutsch:[{n:'Kommunikation',d:'2026-12-17',k:Object.keys(TOP_DE)}]};
+const BL=BLK[SUB]||[];let BI=+(localStorage.getItem('aorg_block_'+SUB)||(BL.length-1));if(!(BI>=0&&BI<BL.length))BI=Math.max(0,BL.length-1);const CB=BL[BI];
+const TOP0=DE?TOP_DE:E?TOP_E:M?TOP_M:W?TOP_W:TOP_A,I0=DE?I_DE:E?I_E:M?I_M:W?I_W:I_A;
+const TOP=CB?Object.fromEntries(Object.entries(TOP0).filter(([k])=>CB.k.includes(k))):TOP0,I=CB?I0.filter(x=>!(x.k in TOP0)||x.k in TOP):I0,WHY=DE?WHY_DE:E?WHY_E:M?WHY_M:W?WHY_W:WHY_A;
+(function(){if(!BL.length)return;const h=document.querySelector('header');if(!h)return;const b=document.createElement('div');b.className='blkbar';const f=d=>{const t=new Date(d+'T12:00:00');return ['So','Mo','Di','Mi','Do','Fr','Sa'][t.getDay()]+' '+t.getDate()+'.'+(t.getMonth()+1)+'.'};
+ b.innerHTML=BL.map((x,i)=>`<button type="button" class="blk${i===BI?' on':''}" data-i="${i}"><b>Block ${i+1}</b><span>${x.n}</span><small>· Test ${f(x.d)}</small></button>`).join('');
+ b.querySelectorAll('button').forEach(x=>x.onclick=()=>{const i=+x.dataset.i;if(i===BI)return;try{localStorage.setItem('aorg_block_'+SUB,String(i))}catch(e){}try{window.__reinit()}catch(e){location.reload()}});h.appendChild(b)})();
 
 /* ---------- Statistik ---------- */
 const pad=n=>String(n).padStart(2,'0');const td=new Date(),TODAY=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
