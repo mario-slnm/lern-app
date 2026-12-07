@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="46">
+<meta name="app-version" content="47">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2761,6 +2761,7 @@ const QC_DE={all:'#1f4e79',komp:'#b83280',modell:'#2b6cb0',schw:'#0987a0',sym:'#
 const TOP=DE?TOP_DE:E?TOP_E:M?TOP_M:W?TOP_W:TOP_A,I=DE?I_DE:E?I_E:M?I_M:W?I_W:I_A,WHY=DE?WHY_DE:E?WHY_E:M?WHY_M:W?WHY_W:WHY_A;
 
 /* ---------- Statistik ---------- */
+const pad=n=>String(n).padStart(2,'0');const td=new Date(),TODAY=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
 let ST={};try{ST=JSON.parse(localStorage.getItem(SK+'stats')||'{}')}catch(e){}
 let DN={};try{DN=JSON.parse(localStorage.getItem(SK+'done')||'{}')}catch(e){}
 let REP={};try{REP=JSON.parse(localStorage.getItem(SK+'rep')||'{}')}catch(e){}
@@ -3009,7 +3010,7 @@ const PLAN=[
  {d:'2026-11-30',t:'Mo',n:'Montag',a:[['Lesen: „Es ist das Geld wert!“','r','r5','aorg'],['Üben: Geld wert','q','geld','aorg'],['Lesen: Verkaufsargumente und Fall 3','r','r6','aorg'],['Gespräch: Fall 3','g',0,'aorg'],['Lesen: Der Ausbildungsvertrag','r','r5','wiso'],['Üben: Ausbildungsvertrag','q','vert','wiso'],['Lesen: Rechte und Pflichten','r','r6','wiso'],['Fall: Prüf-Tabelle','g',4,'wiso']]},
  {d:'2026-12-01',t:'Di',n:'Dienstag',a:[['Probetest machen','t','','aorg'],['Schwächstes Thema üben','w','','aorg'],['Lesen: Beendigung und Kündigung','r','r7','wiso'],['Üben: Beendigung','q','end','wiso'],['Fall: Kim','g',3,'wiso'],['Probetest WiSo','t','','wiso'],['Schwächstes Thema WiSo','w','','wiso']]},
  {d:'2026-12-02',t:'Mi',n:'Mittwoch · Test',a:[['Kurz vorher: Schnelldurchlauf + Spickzettel','s','','aorg'],['WiSo: Schnelldurchlauf + Spickzettel','s','','wiso'],['Ruhig bleiben, du bist vorbereitet 💪','']]}];
-const pad=n=>String(n).padStart(2,'0');const td=new Date(),TODAY=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
+
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const getJ=(k,d)=>{try{return JSON.parse(LS.get(k,'')||'null')||d}catch(e){return d}};
 let TESTDAY=LS.get(SK+'testday',DE?'2026-12-17':E?'2026-12-10':'2026-12-04');
@@ -3239,7 +3240,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='46',busy=false;
+(function(){var V='47',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
