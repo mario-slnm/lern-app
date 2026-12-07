@@ -3292,7 +3292,7 @@ function msg(t){var m=document.getElementById('smsg');if(m)m.textContent=t}
 var tog=document.createElement('button');tog.type='button';tog.className='hidtog';tog.onclick=function(e){e.stopPropagation();sm.classList.toggle('showhid');draw()};
 function draw(){var bs=[].slice.call(sm.querySelectorAll('button[data-s]'));bs.sort(function(a,b){return ALL.indexOf(a.dataset.s)-ALL.indexOf(b.dataset.s)});
  bs.forEach(function(b){if(H.indexOf(b.dataset.s)<0){b.classList.remove('hid');sm.appendChild(b)}});sm.appendChild(tog);bs.forEach(function(b){if(H.indexOf(b.dataset.s)>=0){b.classList.add('hid');sm.appendChild(b)}});
- tog.hidden=!H.length;tog.textContent=(sm.classList.contains('showhid')?'▾ ':'▸ ')+'Ausgeblendet ('+H.length+'): '+H.map(function(x){return NM[x]}).join(', ');
+ tog.hidden=!H.length;tog.textContent=(sm.classList.contains('showhid')?'▾ ':'▸ ')+'Ausgeblendet ('+H.length+')';
  var sf=document.getElementById('sfach');if(sf)[].forEach.call(sf.querySelectorAll('button[data-v]'),function(b){b.style.display=H.indexOf(b.dataset.v)>=0?'none':''});
  [].forEach.call(document.querySelectorAll('.fsw .sw[data-f]'),function(w){w.classList.toggle('on',H.indexOf(w.dataset.f)<0)})}
 /* A: Schalter unter ⚙ */
