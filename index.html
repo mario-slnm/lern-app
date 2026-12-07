@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="42">
+<meta name="app-version" content="43">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -913,7 +913,7 @@ nav.tabbar,html.ios nav.tabbar{grid-template-columns:repeat(2,minmax(0,1fr))!imp
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
 if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,30)})}catch(e){}})();</script>
-<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">AOrg üben</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">Abläufe im Betrieb · Test am Mittwoch</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button><button type="button" data-s="etech"><b>E-Technik</b><small>Elektrotechnik</small><em>✓</em></button><button type="button" data-s="deutsch"><b>Deutsch</b><small>Deutsch und Kommunikation</small><em>✓</em></button></div>
+<header><h1><button type="button" class="subj" id="subj" aria-haspopup="true" aria-expanded="false"><span id="subjt">Lernen</span><i>⇄ Fach<em class="fw">wechseln</em> <u>▾</u></i></button></h1><p id="subjp">&nbsp;</p><div class="subjmenu" id="subjmenu" hidden><button type="button" data-s="mathe"><b>Mathe</b><small>Mathematik</small><em>✓</em></button><button type="button" data-s="etech"><b>E-Technik</b><small>Elektrotechnik</small><em>✓</em></button><button type="button" data-s="deutsch"><b>Deutsch</b><small>Deutsch und Kommunikation</small><em>✓</em></button></div>
 <button type="button" class="gear" id="gear" aria-label="Einstellungen" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><div class="setp" id="setp" hidden><h4>⚙️ Einstellungen<button type="button" id="setx" aria-label="Schließen">✕</button></h4>
 <div class="sr"><span>Fach</span><div class="seg" id="sfach"><button type="button" data-v="mathe">Mathe</button><button type="button" data-v="etech">E-Technik</button><button type="button" data-v="deutsch">Deutsch</button></div></div>
 <div class="sr"><span>Aussehen</span><div class="seg" id="sthem"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Hell</button><button type="button" data-v="dark">Dunkel</button></div></div>
@@ -3235,7 +3235,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='42',busy=false;
+(function(){var V='43',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
