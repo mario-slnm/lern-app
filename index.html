@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="44">
+<meta name="app-version" content="45">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2710,18 +2710,16 @@ const I_DE=[
 {k:'hoef',t:'case',sit:'Eine Kundin sagt verärgert: „Die Heizung ist schon wieder kalt!“',q:'Wie reagierst du höflich?',o:['„Das tut mir leid. Ich schaue sofort nach, seit wann ist sie denn kalt?“','„Bei mir war sie warm.“','„Das war bestimmt mein Kollege.“','„Da kann ich nichts dafür.“'],e:'Selbstkundgabe ernst nehmen (sie friert, ist verärgert), Appell erfüllen, sachlich nachfragen.'},
 {k:'hoef',t:'err',q:'Welche Sätze sind unhöflich? Tippe sie an.',p:['Azubi zum Kunden: ',['„Guten Morgen, ich bin vom Heizungsbau.“',0],' ',['„Was wollen Sie denn schon wieder?“',1,'„Wie kann ich Ihnen helfen?“'],' ',['„Ich schaue mir das gleich an.“',0],' ',['„Das haben Sie bestimmt kaputt gemacht.“',1,'„Ich prüfe, woran es liegt.“']],e:'Vorwürfe und ein genervter Ton sind unhöflich.'},
 // ---- Der Vorleser
-{k:'vorl',t:'mc',q:'Wer hat den Roman „Der Vorleser“ geschrieben?',o:['Bernhard Schlink','Friedemann Schulz von Thun','Paul Watzlawick','Goethe'],e:'Bernhard Schlink.'},
-{k:'vorl',t:'mc',q:'Was gesteht Michael Hanna?',o:['Dass er in der Schule nicht versetzt wird, weil er zu viel versäumt hat','Dass er sie liebt','Dass er umzieht','Dass er Schaffner werden will'],e:'Er bleibt in der Untersekunda sitzen, er hat geschwänzt.'},
 {k:'vorl',t:'mc',q:'Was will Hanna Michael mitteilen?',o:['Seine Schularbeit ist nicht blöd, ihre eintönige Arbeit ist viel „blöder“. Er soll seine Arbeit machen.','Sie will ihn nie wiedersehen.','Sie will mit ihm Straßenbahn fahren.','Sie findet Schule unwichtig.'],e:'„Blöd? Du weißt nicht, was blöd ist.“'},
 {k:'vorl',t:'mc',q:'Welches nonverbale Mittel benutzt Hanna?',o:['Sie spielt die Schaffnerin vor: Fahrscheine abreißen, knipsen, Wechselgeld geben.','Sie schweigt nur.','Sie schreibt ihm einen Brief.','Sie lacht ihn aus.'],e:'Sie zeigt ihre Arbeit, statt sie zu beschreiben.'},
 {k:'vorl',t:'mc',q:'Warum benutzt Hanna nonverbale Mittel?',o:['So wird anschaulich und eindringlich, wie eintönig ihre Arbeit ist.','Weil sie nicht sprechen kann.','Weil Michael taub ist.','Aus Spaß.'],e:'Vorspielen wirkt stärker als nur Worte.'},
 {k:'vorl',t:'mc',q:'Wie reagiert Michael?',o:['Er ist wie betäubt, entschuldigt sich und verspricht zu lernen, versteht die Situation aber nicht.','Er lacht und geht.','Er schreit zurück.','Er ist sofort einverstanden und glücklich.'],e:'„Ich saß auf dem Bettrand. Ich war wie betäubt. Es tut mir leid.“'},
 {k:'vorl',t:'mc',q:'Ist das Gespräch symmetrisch oder komplementär?',o:['Komplementär: Hanna nimmt durch Alter und Rolle die übergeordnete Position ein, wie eine Erziehungsberechtigte.','Symmetrisch, weil sie ein Paar sind.','Weder noch.','Symmetrisch, weil beide gleich alt sind.'],e:'Liebespaar wäre symmetrisch, durch den Altersunterschied und Hannas Rolle wird es komplementär.'},
 {k:'vorl',t:'mc',q:'Akzeptiert Michael diese Gesprächskonstellation?',o:['Nein: Er findet, sie hatte kein Recht, das von ihm zu fordern und davon abhängig zu machen, ob sie sich sehen.','Ja, völlig.','Er denkt nicht darüber nach.','Ja, weil sie älter ist.'],e:'„Aber sie hatte kein Recht, von mir zu fordern …“'},
-{k:'vorl',t:'tf',q:'Hanna arbeitet als Straßenbahnschaffnerin.',a:true,e:'Sie ist 36 Jahre alt.'},
-{k:'vorl',t:'tf',q:'Michael sagt Hanna am Ende „Ich liebe dich“.',a:false,e:'Er wollte es sagen, mochte dann aber nicht.'},
-{k:'vorl',t:'tf',q:'Am Ende sagt Hanna Michael, er darf wiederkommen, wenn er vorher arbeitet.',a:true,e:'„Halb sechs, dann komme ich nach Hause und kannst du auch kommen. Wenn du davor arbeitest.“'},
-{k:'vorl',t:'order',q:'Bring die Handlung in die richtige Reihenfolge.',s:['Michael gesteht, dass er nicht versetzt wird','Hanna wirft ihn aus dem Bett','Hanna spielt die Schaffnerin vor','Michael ist wie betäubt und entschuldigt sich','Hanna sagt, er darf nach der Arbeit wiederkommen','Michael zieht sich an und hofft, dass sie etwas sagt'],e:'Die Reihenfolge im Textauszug.'},
+{k:'vorl',t:'tf',q:'Hannas Vorspielen der Schaffnerin ist nonverbale Kommunikation.',a:true,e:'Sie zeigt mit Gestik und Handlungen statt mit Worten, wie ihre Arbeit ist.'},
+{k:'vorl',t:'mc',q:'Hanna: „Raus aus meinem Bett. Und komm nicht wieder, wenn du nicht deine Arbeit machst.“ Was ist der Appell?',o:['Lern für die Schule!','Ich bin müde.','Die Straßenbahn fährt um sechs.','Ich liebe dich.'],e:'Appell = wozu sie Michael bringen will.'},
+{k:'vorl',t:'mc',q:'Michael hört Hannas Reaktion vor allem mit welchem Ohr?',o:['Mit dem Beziehungs-Ohr: Er fragt sich, ob sie keinen Versager will und ob er ihr Geliebter ist.','Mit dem Sach-Ohr.','Mit gar keinem Ohr.','Nur mit dem Appell-Ohr.'],e:'„Oder wollte sie keinen Versager zum Geliebten?“ Er bezieht es auf die Beziehung.'},
+{k:'vorl',t:'tf',q:'Hanna nimmt im Gespräch die Primärposition ein.',a:true,e:'Sie stellt Bedingungen wie eine Erziehungsberechtigte: komplementär.'},
 {k:'vorl',t:'explain',q:'Beurteile, ob es sich im Textauszug um symmetrische oder komplementäre Kommunikation handelt.',m:'Als Liebespaar müssten Hanna und Michael eigentlich gleichrangig sein, also symmetrisch kommunizieren. Im Gespräch nimmt Hanna aber die übergeordnete Position ein: Sie ist 36 und er ein Schüler, sie verhält sich wie eine Erziehungsberechtigte, wirft ihn raus und stellt Bedingungen. Die Kommunikation ist also komplementär. Michael akzeptiert das nicht, denn er denkt, sie habe kein Recht, das von ihm zu fordern. Deshalb entsteht ein Konflikt.',e:'Paar = symmetrisch erwartet, tatsächlich komplementär, nicht akzeptiert.'}
 ];
 const D_DE=[
@@ -2747,7 +2745,7 @@ const D_DE=[
  {q:'„Er sagt: ‚Meinst du, Überstunden machen mir Spaß?‘ Welches Ohr?“',o:['Beziehungs-Ohr, Gefahr von Streit.','Selbstkundgabe-Ohr.','Sach-Ohr.'],e:'Er hört „Du bist ein schlechter Vater“.'},
  {q:'„Welche Antwort passt zum Appell-Ohr?“',o:['„Lass uns am Wochenende eine Fahrradtour machen!“','„Fühlst du dich allein?“','„Das stimmt nicht.“'],e:'Er erfüllt den Appell „Kümmere dich mehr!“'}]},
 {n:'Der Vorleser',w:'Lehrer',sit:'Textauszug aus „Der Vorleser“ von Bernhard Schlink: Michael gesteht Hanna, dass er nicht versetzt wird.',st:[
- {q:'„Wie reagiert Hanna zuerst?“',o:['„Raus. Raus aus meinem Bett.“','Sie tröstet ihn.','Sie lacht.'],e:'Sie wirft ihn raus.'},
+ {q:'„Hanna sagt: ‚Komm nicht wieder, wenn du nicht deine Arbeit machst.‘ Was ist der Appell?“',o:['Lern für die Schule!','Ich bin müde.','Ich mag dich nicht.'],e:'Appell = wozu sie ihn bringen will.'},
  {q:'„Wie zeigt sie ihm, was ‚blöd‘ ist?“',o:['Sie spielt nonverbal die Schaffnerin vor.','Sie erklärt es lange.','Sie zeigt ein Foto.'],e:'Nonverbale Demonstration.'},
  {q:'„Wie reagiert Michael?“',o:['Wie betäubt, er entschuldigt sich und will arbeiten.','Er streitet.','Er geht sofort.'],e:'Er versteht die Situation nicht.'},
  {q:'„Symmetrisch oder komplementär?“',o:['Komplementär: Hanna stellt sich wie eine Erziehungsberechtigte über ihn.','Symmetrisch.','Keine Kommunikation.'],e:'Altersunterschied, Rolle.'},
@@ -3235,7 +3233,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='44',busy=false;
+(function(){var V='45',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
