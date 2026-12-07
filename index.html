@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="45">
+<meta name="app-version" content="46">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1585,6 +1585,7 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 <nav role="tablist" class="tabbar"><button data-t="start" aria-selected="true"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h5v-6h4v6h5V9"/></svg></b><span>Start</span></button><button data-t="regeln" aria-selected="false"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></b><span>Regeln</span></button><button data-t="lernplan" aria-selected="false"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></b><span>Lernplan</span></button></nav>
 <a class="topbtn" id="topbtn" href="#" aria-label="Nach oben">↑</a>
 <div class="rov" id="rov"><div class="rovbar"><b id="rovt">Regel</b><button class="btn" id="rovx">Schließen ✕</button></div><div class="rovbody" id="rovb"></div></div>
+<script>window.addEventListener('error',function(e){try{if(!e||!e.message)return;var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9999;background:#b00020;color:#fff;font:13px/1.35 system-ui,sans-serif;padding:10px 12px;border-radius:10px;white-space:pre-wrap;word-break:break-word';d.onclick=function(){d.remove()};document.documentElement.appendChild(d)}d.textContent='Fehler (Screenshot an Claude): '+e.message+' · Zeile '+(e.lineno||'?')+' · v'+((document.querySelector('meta[name=app-version]')||{}).content||'?')}catch(x){}});</script>
 <script>try{var _u=navigator.userAgent;if((/iP(ad|hone|od)/.test(_u)||(/Macintosh/.test(_u)&&navigator.maxTouchPoints>1))&&/Version\/[\d.]+.*Safari\//.test(_u)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(_u))document.documentElement.classList.add('ios')}catch(e){}</script>
 <script>/* Lernstand speichern: lokal + im Claude-Konto */
 (function(){
@@ -1615,6 +1616,11 @@ Promise.all([claude.use('db'),claude.use('user')]).then(function(a){var db=a[0],
 <script>window.__PRISTINE=document.body.innerHTML;(function(){var CAP=document.currentScript;document.addEventListener('DOMContentLoaded',function(){var all=[].slice.call(document.querySelectorAll('script')),i=all.indexOf(CAP);window.__RUN=all.slice(i+1).map(function(x){return x.textContent})});
 window.__L=[];[window,document].forEach(function(t){var o=t.addEventListener.bind(t);t.addEventListener=function(a,b,c){window.__L.push([t,a,b,c]);return o(a,b,c)}});
 window.__reinit=function(){if(!window.__RUN)throw new Error('no run');window.__L.forEach(function(l){l[0].removeEventListener(l[1],l[2],l[3])});window.__L.length=0;var H=document.documentElement;H.classList.remove('homefix','rovopen','pfix');H.style.removeProperty('--th');var B=document.body;B.className='';B.dataset.tab='start';B.innerHTML=window.__PRISTINE;window.scrollTo(0,0);window.__RUN.forEach(function(code){var e=document.createElement('script');e.textContent=code;B.appendChild(e)})}})();</script>
+<script>(function(){var S={mathe:['Mathe üben','Mathematik'],etech:['E-Technik üben','Elektrotechnik'],deutsch:['Deutsch üben','Deutsch und Kommunikation']};var v=null,mon=false;try{v=localStorage.getItem('aorg_subj');mon=localStorage.getItem('aorg_mathe_v40')==='1'}catch(e){}var h=location.hash;if(!v&&/mathe/.test(h))v='mathe';if(/etech/.test(h))v='etech';if(/deutsch/.test(h))v='deutsch';if(!(v==='etech'||v==='deutsch'))v=mon?'mathe':'etech';
+var t=document.getElementById('subjt'),p=document.getElementById('subjp');if(t)t.textContent=S[v][0];if(p)p.textContent=S[v][1];document.body.classList.add('s-'+v);
+window.__subjOK=false;var sb=document.getElementById('subj'),sm=document.getElementById('subjmenu');if(!sb||!sm)return;
+sb.addEventListener('click',function(){if(window.__subjOK)return;sm.hidden=!sm.hidden});
+[].forEach.call(sm.querySelectorAll('button'),function(b){b.addEventListener('click',function(e){if(window.__subjOK)return;e.stopPropagation();try{localStorage.setItem('aorg_subj',b.dataset.s);localStorage.setItem('aorg_tab','start')}catch(x){}try{history.replaceState(null,'',location.pathname+location.search+'#'+b.dataset.s)}catch(x){}location.reload()})})})();</script>
 <script>
 {
 const SUB=(()=>{let v=null;try{v=localStorage.getItem('aorg_subj')}catch(e){}if(!v&&/wiso/.test(location.hash))v='wiso';if(!v&&/mathe/.test(location.hash))v='mathe';if(/etech/.test(location.hash))v='etech';if(/deutsch/.test(location.hash))v='deutsch';let mon=false;try{mon=localStorage.getItem('aorg_mathe_v40')==='1'}catch(e){}window.MATHE_ON=mon;if(v==='etech'||v==='deutsch')return v;return mon?'mathe':'etech'})();if(window.MATHE_ON)document.documentElement.classList.add('mon');
@@ -3061,7 +3067,7 @@ sb.onclick=e=>{e.stopPropagation();sb.classList.remove('hint');LS.set('aorg_subj
 if(!LS.get('aorg_subjseen',''))sb.classList.add('hint');
 sm.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();menu(false);setSubj(b.dataset.s)});
 document.addEventListener('click',e=>{if(!sm.hidden&&!sm.contains(e.target))menu(false)});
-setSubj(SUB,false);
+setSubj(SUB,false);window.__subjOK=true;
 
 /* ---------- Einstellungen ---------- */
 const sp_=$('#setp'),gear=$('#gear');
@@ -3233,7 +3239,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='45',busy=false;
+(function(){var V='46',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
