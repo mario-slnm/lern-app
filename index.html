@@ -926,7 +926,7 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 <div class="sr" style="display:none"><span>Mathe anzeigen<small>ausgeschaltet: Mathe ist versteckt, dein Stand bleibt gespeichert</small></span><button type="button" class="sw" id="smathe" aria-label="Mathe ein- oder ausblenden"></button></div>
 <div class="sr"><span>Ton bei richtig/falsch</span><button type="button" class="sw" id="ssnd" aria-label="Ton an oder aus"></button></div>
 <div class="sr"><span>Testtag<small>für Lernplan und Countdown</small></span><input type="date" id="sdate"></div>
-<button type="button" class="act blue" id="sgcal">Testtag in Google Kalender eintragen<span>›</span></button>
+<button type="button" class="act blue" id="sgcal">Testtag in den Kalender eintragen<span>›</span></button>
 <button type="button" class="act blue" id="splan">↻ Lernplan neu verteilen<span>›</span></button>
 <p class="small" style="margin:0 2px 6px">Was an vergangenen Tagen nicht abgehakt ist, kommt auf die nächsten Tage bis zum Test.</p>
 <button type="button" class="act dz" id="sstat">Statistik löschen<span>›</span></button>
@@ -3269,5 +3269,10 @@ document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.clo
 })();</script>
 <script>/* Untertitel in der Kopfzeile beim Scrollen ausblenden */
 (function(){function f(){document.body.classList.toggle('hdr-mini',(window.scrollY||0)>20)}addEventListener('scroll',f,{passive:true});f()})();</script>
-<script>(function(){var b=document.getElementById('sgcal');if(!b)return;b.onclick=function(){var d=(document.getElementById('sdate').value||(typeof TESTDAY!=='undefined'?TESTDAY:''));if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;var a=d.replace(/-/g,''),t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);var e=t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');var f=(typeof SUBK!=='undefined'&&typeof SUB!=='undefined'&&SUBK[SUB])||'AOrg';var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Test '+f)+'&dates='+a+'/'+e+'&details='+encodeURIComponent('Eingetragen aus der Lern-App: https://mario-slnm.github.io/lern-app/');var l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()}})();</script>
+<script>(function(){var b=document.getElementById('sgcal');if(!b)return;b.onclick=function(){var d=(document.getElementById('sdate').value||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
+var p=function(n){return String(n).padStart(2,'0')},a=d.replace(/-/g,''),t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);var e=t.getFullYear()+p(t.getMonth()+1)+p(t.getDate());
+var K={deutsch:'Deutsch',etech:'E-Technik',mathe:'Mathe',aorg:'AOrg',wiso:'WiSo'},s='';try{s=localStorage.getItem('aorg_subj')||''}catch(x){}var f=K[s]||'Lernen';
+var n=new Date(),st=n.getUTCFullYear()+p(n.getUTCMonth()+1)+p(n.getUTCDate())+'T'+p(n.getUTCHours())+p(n.getUTCMinutes())+p(n.getUTCSeconds())+'Z';
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lern-App//DE','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:test-'+(s||'x')+'-'+a+'@lern-app','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+e,'SUMMARY:Test '+f,'DESCRIPTION:Eingetragen aus der Lern-App','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Morgen Test '+f,'TRIGGER:-PT6H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+var name='Test-'+f+'.ics';try{var bl=new Blob([ics],{type:'text/calendar'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(x){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}}})();</script>
 </body></html>
