@@ -3269,10 +3269,10 @@ document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.clo
 })();</script>
 <script>/* Untertitel in der Kopfzeile beim Scrollen ausblenden */
 (function(){function f(){document.body.classList.toggle('hdr-mini',(window.scrollY||0)>20)}addEventListener('scroll',f,{passive:true});f()})();</script>
-<script>(function(){var b=document.getElementById('sgcal');if(!b)return;b.onclick=function(){var d=(document.getElementById('sdate').value||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
+<script>(function(){var b=document.getElementById('sgcal');if(!b)return;var DL=null;try{if(window.claude&&claude.use)Promise.resolve(claude.use('downloads')).then(function(d){DL=d}).catch(function(){})}catch(x){}b.onclick=function(){var d=(document.getElementById('sdate').value||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
 var p=function(n){return String(n).padStart(2,'0')},a=d.replace(/-/g,''),t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);var e=t.getFullYear()+p(t.getMonth()+1)+p(t.getDate());
 var K={deutsch:'Deutsch',etech:'E-Technik',mathe:'Mathe',aorg:'AOrg',wiso:'WiSo'},s='';try{s=localStorage.getItem('aorg_subj')||''}catch(x){}var f=K[s]||'Lernen';
 var n=new Date(),st=n.getUTCFullYear()+p(n.getUTCMonth()+1)+p(n.getUTCDate())+'T'+p(n.getUTCHours())+p(n.getUTCMinutes())+p(n.getUTCSeconds())+'Z';
 var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lern-App//DE','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:test-'+(s||'x')+'-'+a+'@lern-app','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+e,'SUMMARY:Test '+f,'DESCRIPTION:Eingetragen aus der Lern-App','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Morgen Test '+f,'TRIGGER:-PT6H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-var name='Test-'+f+'.ics';try{var bl=new Blob([ics],{type:'text/calendar'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(x){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}}})();</script>
+var name='Test-'+f+'.ics';if(DL){Promise.resolve(DL.save({filename:name,data:ics})).catch(function(){});return}try{var bl=new Blob([ics],{type:'text/calendar'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(x){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}}})();</script>
 </body></html>
