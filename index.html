@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="48">
+<meta name="app-version" content="49">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1375,98 +1375,189 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div></div><div class="rnav" id="rnavTop"><button class="btn ghost" data-home>← Alle Themen</button></div>
 
 <h2 id="r1" class="rh">1. Sicherheit und Erste Hilfe</h2>
-<div class="mb"><h2><i>1</i><span>Die Grundregel</span></h2>
-<div class="box r"><b>Nach DIN VDE 0105 ist es verboten, an unter Spannung stehenden Teilen zu arbeiten.</b> Außerdem gelten die Unfallverhütungsvorschriften.</div>
-<h2><i>2</i><span>Die 5 Sicherheitsregeln</span></h2>
-<table class="qs"><tr><th>1.</th><td><b>Freischalten</b>: alle Teile, an denen gearbeitet wird, abschalten</td></tr><tr><th>2.</th><td><b>Gegen Wiedereinschalten sichern</b>: Schaltgerät mit Schloss sichern, Schild dran</td></tr><tr><th>3.</th><td><b>Spannungsfreiheit feststellen</b>: mit dem zweipoligen Spannungsprüfer</td></tr><tr><th>4.</th><td><b>Erden und kurzschließen</b>: zuerst erden, dann mit den aktiven Teilen verbinden</td></tr><tr><th>5.</th><td><b>Benachbarte, unter Spannung stehende Teile abdecken oder abschranken</b>: Abdeckungen, Absperrtafeln, Seile, Warntafeln</td></tr></table>
-<div class="box g" style="margin-top:10px">Eselsbrücke: <b>F</b>rei · <b>S</b>ichern · <b>P</b>rüfen · <b>E</b>rden · <b>A</b>bdecken</div>
-<h2><i>3</i><span>Gefährliche Spannungen</span></h2>
-<div class="two"><div class="box o"><h3>Wechselspannung (AC, ~)</h3>gefährlich über <b>50 V</b></div><div class="box b"><h3>Gleichspannung (DC, ═)</h3>gefährlich über <b>120 V</b></div></div>
-<div class="box b" style="margin-top:10px"><b>Niederspannung</b>: bis 1000 V AC (1500 V DC), z. B. Haus mit 230 V, durch Stecker ziehen oder Sicherung abschaltbar.<br><b>Hochspannung</b>: über 1000 V, mit Schild gekennzeichnet.</div>
-<h2><i>4</i><span>Wirkung des Stroms auf den Menschen</span></h2>
-<div class="two"><div class="box o"><h3>physikalisch</h3>Verbrennungen · Strommarken · Verkochungen · Blendungen · Flüssigkeitsverlust</div><div class="box r"><h3>physiologisch</h3>Muskelverkrampfung · Zuckungen · Herzrhythmusstörung · Herzkammerflimmern · Blutdrucksteigerung</div></div>
-<div class="box g" style="margin-top:10px">Körperstrom bei Erdschluss: R<sub>K</sub> = 1000 Ω, U = 230 V → I = 230 V / 1000 Ω = <b>0,23 A = 230 mA</b>. Lebensgefährlich!</div>
-<h2><i>5</i><span>Erste Hilfe und Notruf</span></h2>
-<div class="box b"><b>Erste Hilfe</b> = Hilfe vor Ort, bis Rettungsdienst oder Arzt eintreffen.</div>
-<ol class="steps"><li><b>Eigenschutz!</b> Strom unterbrechen: Not-Aus, Sicherung, Stecker</li><li>Geht das nicht (Niederspannung): auf isolierende Unterlage stellen, Person mit <b>nichtleitendem Gegenstand</b> (trockenes Holz) wegziehen</li><li><b>Notruf 112</b>: Wo? Was ist passiert? Wie viele Verletzte? Welche Verletzungen? Warten auf Rückfragen!</li><li>Erste Hilfe leisten, bis der Rettungsdienst da ist</li></ol>
+<div class="mb"><div class="kv" lang="de"><h4>1 · Die Grundregel</h4>
+<div class="k-no" style="font-size:16px;text-align:center;padding:12px"><span class="k-big">⚡🚫</span><b style="font-size:17px">Nie an Teilen arbeiten, die unter Spannung stehen!</b>Das verbietet die <b style="display:inline;font-size:inherit">DIN VDE 0105</b>. Dazu gelten die Unfallverhütungsvorschriften.</div>
+<h4>2 · Die 5 Sicherheitsregeln</h4>
+<div class="k-path">
+<div class="k-st"><div class="k-nr" style="background:#c53030">1</div><div><b>🔌 Freischalten</b><div class="k-ex">Alle Teile, an denen gearbeitet wird, abschalten.</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#c05621">2</div><div><b>🔒 Gegen Wiedereinschalten sichern</b><div class="k-ex">Schaltgerät mit Schloss sichern, Schild dran.</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#b7791f">3</div><div><b>🔍 Spannungsfreiheit feststellen</b><div class="k-ex">Mit dem zweipoligen Spannungsprüfer.</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#2f855a">4</div><div><b>⏚ Erden und kurzschließen</b><div class="k-ex">Zuerst erden, dann mit den aktiven Teilen verbinden.</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#2b6cb0">5</div><div><b>🚧 Benachbarte Teile abdecken oder abschranken</b><div class="k-ex">Abdeckungen, Absperrtafeln, Seile, Warntafeln.</div></div></div>
+</div>
+<div class="k-merk"><b>Eselsbrücke</b><span style="font-size:20px;font-weight:800;letter-spacing:.02em">F · S · P · E · A</span><br>Frei · Sichern · Prüfen · Erden · Abdecken</div>
+<h4>3 · Gefährliche Spannungen</h4>
+<div class="k-c2"><div class="k-cd" style="text-align:center;border-color:#dd6b20"><span class="k-ic">〰️</span><b>Wechselspannung</b><small>AC, Zeichen ~</small><span class="k-big" style="margin-top:6px;color:#dd6b20">50 V</span><small>ab hier gefährlich</small></div><div class="k-cd" style="text-align:center;border-color:#2b6cb0"><span class="k-ic">➖</span><b>Gleichspannung</b><small>DC, Zeichen ═</small><span class="k-big" style="margin-top:6px;color:#2b6cb0">120 V</span><small>ab hier gefährlich</small></div></div>
+<div class="k-c2" style="margin-top:8px"><div class="k-tm"><span class="k-ic">🏠</span><b>Niederspannung</b><small>bis 1000 V AC (1500 V DC), z. B. Haus mit 230 V. Abschalten mit Stecker oder Sicherung.</small></div><div class="k-tm" style="border-color:#c53030"><span class="k-ic">⚠️</span><b>Hochspannung</b><small>über 1000 V, mit Schild gekennzeichnet.</small></div></div>
+<h4>4 · Wirkung des Stroms auf den Menschen</h4>
+<div class="k-ear" style="--kc:#dd6b20"><span class="k-big">🔥</span><div><b>physikalisch</b> (außen)<br><small style="font-size:14px">Verbrennungen · Strommarken · Verkochungen · Blendungen · Flüssigkeitsverlust</small></div></div>
+<div class="k-ear k-warn" style="--kc:#c53030"><span class="k-big">❤️</span><div><b>physiologisch</b> (im Körper)<br><small style="font-size:14px">Muskelverkrampfung · Zuckungen · Herzrhythmusstörung · Herzkammerflimmern · Blutdrucksteigerung</small></div></div>
+<div class="k-chain" style="margin-top:4px"><div style="background:light-dark(#ebf4ff,#1c2a3d);border:2px solid #2b6cb0">Körper R<sub>K</sub> = 1000 Ω · Netz U = 230 V</div><div class="k-arw">↓ I = U / R</div><div style="background:light-dark(#fff6e5,#3a2d14);border:2px solid #e6a23c">I = 230 V / 1000 Ω = 0,23 A = 230 mA</div><div class="k-arw">↓</div></div>
+<div class="k-res" style="border-color:#c53030;background:light-dark(#fff5f5,#3b1d1d);color:light-dark(#c53030,#feb2b2)">☠️ Lebensgefährlich!</div>
+<h4>5 · Erste Hilfe und Notruf</h4>
+<div class="k-goal" style="border-color:#2b6cb0;background:light-dark(#ebf4ff,#1c2a3d)"><b>⛑️ Erste Hilfe</b> = Hilfe vor Ort, bis Rettungsdienst oder Arzt da sind.</div>
+<div class="k-path" style="margin-top:10px">
+<div class="k-st"><div class="k-nr" style="background:#c53030">1</div><div><b>🛡️ Eigenschutz! Strom unterbrechen</b><div class="k-ex">Not-Aus, Sicherung oder Stecker.</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#c05621">2</div><div><b>🪵 Geht das nicht? (Niederspannung)</b><div class="k-ex">Auf isolierende Unterlage stellen, Person mit nichtleitendem Gegenstand (trockenes Holz) wegziehen.</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#b7791f">3</div><div><b>📞 Notruf 112</b><ul class="k-chk" style="margin-top:6px"><li>Wo?</li><li>Was ist passiert?</li><li>Wie viele Verletzte?</li><li>Welche Verletzungen?</li></ul><div class="k-ex">Auf Rückfragen warten!</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#2f855a">4</div><div><b>❤️‍🩹 Erste Hilfe leisten</b><div class="k-ex">Bis der Rettungsdienst da ist.</div></div></div>
+</div>
+</div>
 </div>
 
+<style>
+.kv .k-f{border:2px solid #2b6cb0;background:light-dark(#ebf4ff,#1c2a3d);border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:22px;color:light-dark(#2c5282,#90cdf4)}
+.kv .k-f small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.kv .k-wz{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;border:2px solid #2b6cb0;border-radius:14px;padding:6px 10px 6px 6px;margin-bottom:8px;background:var(--card)}
+.kv .k-wz img{width:84px;height:62px;object-fit:contain;background:#fff;border-radius:10px}
+.kv .k-wz b{display:block}
+.kv .k-wz small{color:var(--mute);font-size:14px;line-height:1.3;display:block}
+.kv .k-calc{border:2px solid #2f855a;border-radius:14px;background:light-dark(#f0fff4,#183024);padding:8px 12px;font-size:15px}
+.kv .k-calc div{padding:3px 0;border-bottom:1px dashed light-dark(#c6e6d1,#2d4a38)}
+.kv .k-calc div:last-child{border-bottom:0}
+.kv .k-calc em{font-style:normal;font-weight:800;color:light-dark(#276749,#9ae6b4)}
+.kv .k-tag{display:inline-block;border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800;color:#fff;margin-left:4px;vertical-align:middle}
+.kv .k-ok{background:#2f855a}.kv .k-x{background:#c53030}
+.kv .k-pc{font-size:13px;line-height:1.35;margin-top:4px}
+.kv .k-pc span{display:block}
+.kv .k-auf{border:2px solid #e6a23c;border-radius:14px;padding:8px 12px;margin-bottom:8px;background:light-dark(#fff6e5,#3a2d14);font-size:15px}
+.kv .k-pmc{grid-template-columns:96px 1fr!important}.kv .k-pmc>img{width:96px;max-height:120px;object-fit:contain;background:#fff;border-radius:10px}
+.kv .k-auf b:first-child{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e6a23c;color:#fff;margin-right:6px;font-size:14px}
+</style>
 <h2 id="r2" class="rh">2. Werkzeug</h2>
-<div class="mb"><h2><i>1</i><span>Die Werkzeuge</span></h2>
-<table class="qs"><tr><th>Seitenschneider</th><td>schneidet Drähte und einzelne Adern</td></tr><tr><th>Flachrundzange (Telefonzange)</th><td>präzise und gefühlvoll greifen und halten</td></tr><tr><th>Wasserpumpenzange</th><td>Rohre und eckige Profile greifen, verstellbares Gelenk</td></tr><tr><th>Schraubendreher</th><td>Schrauben ein- und ausdrehen</td></tr><tr><th>Crimpzange (selbsteinstellend)</th><td>Aderendhülsen auf die Ader pressen</td></tr><tr><th>Abisolierzange</th><td>Isolierung der einzelnen Ader entfernen</td></tr><tr><th>Entmantler</th><td>äußeren Mantel des Kabels entfernen</td></tr></table>
-<div class="box g" style="margin-top:10px">Reihenfolge beim Anschließen: <b>entmanteln → abisolieren → Aderendhülse → crimpen</b></div>
-<h2><i>2</i><span>Das VDE-Zeichen</span></h2>
-<div class="box r"><b>VDE</b> = Verband der Elektrotechnik. Geprüfte, isolierte Werkzeuge sind zugelassen bis <b>1000 V AC</b> (Wechselspannung) und <b>1500 V DC</b> (Gleichspannung). Wichtig für deine Sicherheit!</div>
+<div class="mb"><div class="kv" lang="de"><h4>1 · Die Werkzeuge</h4>
+<div class="k-wz"><img src="wz/seitenschneider.jpg" alt=""><div><b>Seitenschneider</b><small>schneidet Drähte und einzelne Adern</small></div></div>
+<div class="k-wz"><img src="wz/flachrundzange.jpg" alt=""><div><b>Flachrundzange (Telefonzange)</b><small>präzise und gefühlvoll greifen und halten</small></div></div>
+<div class="k-wz"><img src="wz/wasserpumpenzange.jpg" alt=""><div><b>Wasserpumpenzange</b><small>Rohre und eckige Profile greifen, verstellbares Gelenk</small></div></div>
+<div class="k-wz"><img src="wz/schraubendreher.jpg" alt=""><div><b>Schraubendreher</b><small>Schrauben ein- und ausdrehen</small></div></div>
+<h4>2 · Ein Kabel anschließen</h4>
+<div class="k-path">
+<div class="k-st"><div class="k-nr" style="background:#2b6cb0">1</div><div class="k-wz" style="margin:0"><img src="wz/entmantler.jpg" alt=""><div><b>Entmanteln</b><small>Entmantler: äußeren Mantel des Kabels entfernen</small></div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#0987a0">2</div><div class="k-wz" style="margin:0"><img src="wz/abisolierzange.jpg" alt=""><div><b>Abisolieren</b><small>Abisolierzange: Isolierung der einzelnen Ader entfernen</small></div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#2f855a">3</div><div><b>Aderendhülse aufstecken</b></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#c05621">4</div><div class="k-wz" style="margin:0"><img src="wz/crimpzange.jpg" alt=""><div><b>Crimpen</b><small>Crimpzange (selbsteinstellend): Aderendhülse auf die Ader pressen</small></div></div></div>
 </div>
+<div class="k-merk"><b>Eselsbrücke</b>Mantel ab → Ader ab → Hülse drauf → pressen</div>
+<h4>3 · Das VDE-Zeichen</h4>
+<div class="k-no" style="text-align:center;padding:12px"><span class="k-big">🛡️</span><b style="font-size:16px">VDE = Verband der Elektrotechnik</b>Geprüfte, isolierte Werkzeuge sind zugelassen bis</div>
+<div class="k-c2" style="margin-top:8px"><div class="k-cd" style="text-align:center;border-color:#dd6b20"><small>Wechselspannung AC ~</small><span class="k-big" style="color:#dd6b20;margin:4px 0 0">1000 V</span></div><div class="k-cd" style="text-align:center;border-color:#2b6cb0"><small>Gleichspannung DC ═</small><span class="k-big" style="color:#2b6cb0;margin:4px 0 0">1500 V</span></div></div>
+</div></div>
 
 <h2 id="r3" class="rh">3. Prüf- und Messgeräte</h2>
-<div class="mb"><h2><i>1</i><span>Die vier Geräte</span></h2>
-<table class="qs"><tr><th></th><td><b>Funktion</b></td><td><b>zugelassen?</b></td><td><b>Vorteil / Nachteil</b></td></tr>
-<tr><th>Phasenprüfer</th><td>zeigt die Phase (Glimmlampe)</td><td>nein</td><td>+ handlich<br>− einpolig, Strom durch den Körper</td></tr>
-<tr><th>Berührungsloser Prüfer</th><td>erkennt elektrische Felder</td><td>nein</td><td>+ ohne Kontakt<br>− braucht eigene Batterie</td></tr>
-<tr><th>Zweipoliger Spannungsprüfer (Duspol)</th><td>Spannung feststellen</td><td><b>ja</b></td><td>+ zeigt, wie hoch die Spannung ist<br>− braucht Batterie</td></tr>
-<tr><th>Multimeter</th><td>misst Spannung, Strom, Widerstand</td><td>nein</td><td>+ viele Messgrößen<br>− Sicherung kann auslösen</td></tr></table>
-<div class="box r" style="margin-top:10px"><b>Merke:</b> Für die Spannungsfreiheit (Regel 3) ist <b>nur der zweipolige Spannungsprüfer</b> zugelassen.</div>
-<h2><i>2</i><span>Richtig messen</span></h2>
-<div class="two"><div class="box b"><h3>Spannung U</h3>Messgerät <b>parallel</b> zum Verbraucher</div><div class="box o"><h3>Strom I</h3>Messgerät <b>in Reihe</b>, Stromkreis auftrennen</div></div>
-<div class="box g" style="margin-top:10px"><b>AC</b> = Wechselspannung (~) · <b>DC</b> = Gleichspannung (═)</div>
-</div>
+<div class="mb"><div class="kv" lang="de"><h4>1 · Die vier Geräte</h4>
+<div class="k-ear k-pmc" style="--kc:#718096"><img src="wz/phasenpruefer.jpg" alt=""><div><b>Phasenprüfer</b><span class="k-tag k-x">nicht zugelassen</span><br><small style="font-size:14px">zeigt die Phase mit einer Glimmlampe</small><div class="k-pc"><span>✅ handlich</span><span>❌ einpolig, Strom fließt durch den Körper</span></div></div></div>
+<div class="k-ear k-pmc" style="--kc:#718096"><img src="wz/beruehrungslos.jpg" alt=""><div><b>Berührungsloser Prüfer</b><span class="k-tag k-x">nicht zugelassen</span><br><small style="font-size:14px">erkennt elektrische Felder</small><div class="k-pc"><span>✅ ohne Kontakt</span><span>❌ braucht eigene Batterie</span></div></div></div>
+<div class="k-ear k-pmc" style="--kc:#2f855a;background:light-dark(#f0fff4,#183024)"><img src="wz/duspol.jpg" alt=""><div><b>Zweipoliger Spannungsprüfer (Duspol)</b><span class="k-tag k-ok">zugelassen</span><br><small style="font-size:14px">Spannung feststellen</small><div class="k-pc"><span>✅ zeigt, wie hoch die Spannung ist</span><span>❌ braucht Batterie</span></div></div></div>
+<div class="k-ear k-pmc" style="--kc:#718096"><img src="wz/multimeter.jpg" alt=""><div><b>Multimeter</b><span class="k-tag k-x">nicht zugelassen</span><br><small style="font-size:14px">misst Spannung, Strom und Widerstand</small><div class="k-pc"><span>✅ viele Messgrößen</span><span>❌ Sicherung kann auslösen</span></div></div></div>
+<div class="k-merk"><b>Merke</b>Für die Spannungsfreiheit (Sicherheitsregel 3) ist <b style="display:inline;font-size:inherit;color:inherit;text-transform:none;letter-spacing:0">nur der zweipolige Spannungsprüfer</b> zugelassen.</div>
+<h4>2 · Richtig messen</h4>
+<div class="k-c2"><div class="k-cd" style="text-align:center;border-color:#2b6cb0"><span class="k-ic">🅥</span><b>Spannung U</b><span class="k-big" style="font-size:20px;color:#2b6cb0;margin:6px 0 2px">parallel</span><small>zum Verbraucher</small></div><div class="k-cd" style="text-align:center;border-color:#dd6b20"><span class="k-ic">🅐</span><b>Strom I</b><span class="k-big" style="font-size:20px;color:#dd6b20;margin:6px 0 2px">in Reihe</span><small>Stromkreis auftrennen</small></div></div>
+<div class="k-c2" style="margin-top:8px"><div class="k-tm"><b>AC ~</b><small>Wechselspannung</small></div><div class="k-tm"><b>DC ═</b><small>Gleichspannung</small></div></div>
+</div></div>
 
 <h2 id="r4" class="rh">4. Grundlagen und Ohmsches Gesetz</h2>
-<div class="mb"><h2><i>1</i><span>Die Größen</span></h2>
-<table class="qs"><tr><th>Spannung</th><td><b>U</b> in Volt (V): „Elektronendruck“ zwischen zwei Punkten</td></tr><tr><th>Stromstärke</th><td><b>I</b> in Ampere (A): wie viele Elektronen pro Zeit durch die Leitung fließen</td></tr><tr><th>Widerstand</th><td><b>R</b> in Ohm (Ω): wie stark der Strom gehemmt wird</td></tr><tr><th>Leistung</th><td><b>P</b> in Watt (W)</td></tr></table>
-<div class="box o" style="margin-top:10px"><b>Wasser-Vergleich:</b> Generator = Pumpe · Spannung = Wasserdruck · Strom = Wassermenge pro Zeit · Widerstand = enges Rohr</div>
-<h2><i>2</i><span>Das Ohmsche Gesetz</span></h2>
-<div class="box b" style="text-align:center;font-size:20px"><b>U = R · I</b> &nbsp;·&nbsp; <b>I = U / R</b> &nbsp;·&nbsp; <b>R = U / I</b></div>
-<div class="box g" style="margin-top:10px">Glühlampe 1200 Ω an 230 V: I = 230 / 1200 ≈ <b>0,19 A</b><br>Bügeleisen 48 Ω an 230 V: I ≈ <b>4,79 A</b><br>250 Ω mit 0,4 A: U = 250 · 0,4 = <b>100 V</b><br>Lötkolben 230 V, 0,36 A: R = 230 / 0,36 ≈ <b>639 Ω</b><br>Kurzschluss 12 V, 0,06 Ω: I = <b>200 A</b></div>
-<h2><i>3</i><span>Widerstandskennlinie</span></h2>
-<div class="kfig" data-r="0,6,0,6" data-ax="U,I" data-fx="x|x/4" data-leg="<b style='color:#c05621'>kleiner R</b> steil · <b style='color:#2b6cb0'>großer R</b> flach"></div>
-<div class="box b">Die Kennlinie eines festen Widerstands ist eine <b>Gerade durch den Ursprung</b>, weil U und I proportional sind (R bleibt gleich). Kleine „Ausrutscher“ kommen von Messungenauigkeit, Ablesefehlern, Toleranzen und Erwärmung.</div>
-<h2><i>4</i><span>Im Haus</span></h2>
-<div class="box o">Vom Kraftwerk kommt <b>Wechselspannung</b>. An der Steckdose liegen <b>230 V</b>. Die Geräte sind <b>parallel</b> geschaltet: Jedes bekommt 230 V, und fällt eins aus, laufen die anderen weiter.</div>
+<div class="mb"><div class="kv" lang="de"><h4>1 · Die Größen und der Wasser-Vergleich</h4>
+<div class="k-ear" style="--kc:#2b6cb0"><span class="k-big">💪</span><div><b>Spannung U</b> in Volt (V)<br><small style="font-size:14px">„Elektronendruck“ zwischen zwei Punkten</small><div class="k-bub">💧 wie der Wasserdruck</div></div></div>
+<div class="k-ear" style="--kc:#dd6b20"><span class="k-big">🌊</span><div><b>Stromstärke I</b> in Ampere (A)<br><small style="font-size:14px">wie viele Elektronen pro Zeit durch die Leitung fließen</small><div class="k-bub">💧 wie die Wassermenge pro Zeit</div></div></div>
+<div class="k-ear" style="--kc:#6b46c1"><span class="k-big">🚧</span><div><b>Widerstand R</b> in Ohm (Ω)<br><small style="font-size:14px">wie stark der Strom gehemmt wird</small><div class="k-bub">💧 wie ein enges Rohr</div></div></div>
+<div class="k-ear" style="--kc:#b7791f"><span class="k-big">💡</span><div><b>Leistung P</b> in Watt (W)<div class="k-bub">💧 Generator = Pumpe</div></div></div>
+<h4>2 · Das Ohmsche Gesetz</h4>
+<div class="k-f">U = R · I<small>daraus umgestellt:</small></div>
+<div class="k-c2" style="margin-top:8px"><div class="k-f" style="font-size:19px">I = U / R</div><div class="k-f" style="font-size:19px">R = U / I</div></div>
+<div class="k-calc" style="margin-top:10px">
+<div>💡 Glühlampe 1200 Ω an 230 V → I = 230 / 1200 ≈ <em>0,19 A</em></div>
+<div>👕 Bügeleisen 48 Ω an 230 V → I ≈ <em>4,79 A</em></div>
+<div>250 Ω mit 0,4 A → U = 250 · 0,4 = <em>100 V</em></div>
+<div>🔥 Lötkolben 230 V, 0,36 A → R = 230 / 0,36 ≈ <em>639 Ω</em></div>
+<div>⚡ Kurzschluss 12 V, 0,06 Ω → I = <em>200 A</em></div>
 </div>
+<h4>3 · Widerstandskennlinie</h4>
+<div class="kfig" data-r="0,6,0,6" data-ax="U,I" data-fx="x|x/4" data-leg="<b style='color:#c05621'>kleiner R</b> steil · <b style='color:#2b6cb0'>großer R</b> flach"></div>
+<div class="k-goal" style="border-color:#2b6cb0;background:light-dark(#ebf4ff,#1c2a3d)">📈 Ein fester Widerstand ergibt eine <b>Gerade durch den Ursprung</b>, weil U und I proportional sind (R bleibt gleich).</div>
+<div class="k-ex">Kleine „Ausrutscher“ kommen von Messungenauigkeit, Ablesefehlern, Toleranzen und Erwärmung.</div>
+<h4>4 · Im Haus</h4>
+<div class="k-chain"><div style="background:light-dark(#fff6e5,#3a2d14);border:2px solid #e6a23c">🏭 Kraftwerk liefert Wechselspannung</div><div class="k-arw">↓</div><div style="background:light-dark(#ebf4ff,#1c2a3d);border:2px solid #2b6cb0">🔌 Steckdose: 230 V</div><div class="k-arw">↓</div><div style="background:light-dark(#e6f4ea,#16301f);border:2px solid #2f855a">Geräte sind parallel: jedes bekommt 230 V, fällt eins aus, laufen die anderen weiter</div></div>
+</div></div>
 
 <h2 id="r5" class="rh">5. Reihenschaltung</h2>
-<div class="mb"><h2><i>1</i><span>Die drei Regeln</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>1 · Das Schaltbild</h4>
 <div class="kfig ckt"><svg viewBox="0 0 320 120" class="ckt"><path d="M30 30H60M100 30H130M170 30H200M240 30H290V100H30V30"/><rect x="60" y="20" width="40" height="20"/><rect x="130" y="20" width="40" height="20"/><rect x="200" y="20" width="40" height="20"/><text x="80" y="15">R1</text><text x="150" y="15">R2</text><text x="220" y="15">R3</text><text x="80" y="58">U1</text><text x="150" y="58">U2</text><text x="220" y="58">U3</text><text x="160" y="115">Uges</text><text x="270" y="22">I →</text></svg></div>
-<table class="qs"><tr><th>Strom</th><td><b>Iges = I1 = I2 = I3</b> (nur ein Weg, überall gleich)</td></tr><tr><th>Spannung</th><td><b>Uges = U1 + U2 + U3</b></td></tr><tr><th>Widerstand</th><td><b>Rges = R1 + R2 + R3</b></td></tr></table>
-<div class="box r" style="margin-top:10px"><b>Merke:</b> Am größten Widerstand liegt die größte Spannung. Fällt ein Teil aus, ist alles aus.</div>
-<h2><i>2</i><span>Übung aus dem Heft</span></h2>
-<div class="box g">R1 = 10 Ω, R2 = 20 Ω, R3 = 70 Ω, Uges = 10 V<br>Rges = 10 + 20 + 70 = <b>100 Ω</b><br>Iges = Uges / Rges = 10 V / 100 Ω = <b>0,1 A</b><br>U1 = R1 · I = <b>1 V</b> · U2 = <b>2 V</b> · U3 = <b>7 V</b> → Probe: 1 + 2 + 7 = 10 V ✓</div>
-<h2><i>3</i><span>Aufgabenblatt</span></h2>
-<div class="box o">1. U = 170 V, U1 = 80 V, R2 = 100 Ω → U2 = 90 V, I = 0,9 A, R1 ≈ 88,9 Ω, Rges ≈ 188,9 Ω<br>2. R = 50 / 150 / 200 Ω, U2 = 75 V → I = 0,5 A, U1 = 25 V, U3 = 100 V, U = 200 V, Rges = 400 Ω<br>3. U = 380 V, I = 0,5 A, U1 = 10 V, R3 = 380 Ω → U3 = 190 V, U2 = 180 V, R1 = 20 Ω, R2 = 360 Ω</div>
+<h4>2 · Die drei Regeln</h4>
+<div class="k-ear" style="--kc:#dd6b20"><span class="k-big">🌊</span><div><b>Strom: überall gleich</b><div style="font-weight:800;font-size:17px">Iges = I1 = I2 = I3</div><small style="font-size:14px">nur ein Weg</small></div></div>
+<div class="k-ear" style="--kc:#2b6cb0"><span class="k-big">➕</span><div><b>Spannung: teilt sich auf</b><div style="font-weight:800;font-size:17px">Uges = U1 + U2 + U3</div></div></div>
+<div class="k-ear" style="--kc:#6b46c1"><span class="k-big">➕</span><div><b>Widerstand: addieren</b><div style="font-weight:800;font-size:17px">Rges = R1 + R2 + R3</div></div></div>
+<div class="k-merk"><b>Merke</b>Am größten Widerstand liegt die größte Spannung. Fällt ein Teil aus, ist alles aus.</div>
+<h4>3 · Übung aus dem Heft</h4>
+<div class="k-bub" style="font-size:15px;margin:0 0 10px;font-style:normal">R1 = 10 Ω, R2 = 20 Ω, R3 = 70 Ω, Uges = 10 V</div>
+<div class="k-path">
+<div class="k-st"><div class="k-nr" style="background:#6b46c1">1</div><div><b>Rges</b><div class="k-ex">10 + 20 + 70 = <b>100 Ω</b></div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#dd6b20">2</div><div><b>Iges = Uges / Rges</b><div class="k-ex">10 V / 100 Ω = <b>0,1 A</b></div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#2b6cb0">3</div><div><b>Teilspannungen U = R · I</b><div class="k-ex">U1 = <b>1 V</b> · U2 = <b>2 V</b> · U3 = <b>7 V</b></div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#2f855a">✓</div><div><b>Probe</b><div class="k-goal" style="margin-top:4px">1 + 2 + 7 = 10 V ✓</div></div></div>
 </div>
+<h4>4 · Aufgabenblatt</h4>
+<div class="k-auf"><b>1</b>U = 170 V, U1 = 80 V, R2 = 100 Ω<br>→ U2 = <b>90 V</b>, I = <b>0,9 A</b>, R1 ≈ <b>88,9 Ω</b>, Rges ≈ <b>188,9 Ω</b></div>
+<div class="k-auf"><b>2</b>R = 50 / 150 / 200 Ω, U2 = 75 V<br>→ I = <b>0,5 A</b>, U1 = <b>25 V</b>, U3 = <b>100 V</b>, U = <b>200 V</b>, Rges = <b>400 Ω</b></div>
+<div class="k-auf"><b>3</b>U = 380 V, I = 0,5 A, U1 = 10 V, R3 = 380 Ω<br>→ U3 = <b>190 V</b>, U2 = <b>180 V</b>, R1 = <b>20 Ω</b>, R2 = <b>360 Ω</b></div>
+</div></div>
 
 <h2 id="r6" class="rh">6. Parallelschaltung</h2>
-<div class="mb"><h2><i>1</i><span>Die drei Regeln</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>1 · Das Schaltbild</h4>
 <div class="kfig ckt"><svg viewBox="0 0 320 130" class="ckt"><path d="M30 20H270M30 110H270M30 20V110M90 20V45M90 85V110M180 20V45M180 85V110M270 20V45M270 85V110"/><rect x="80" y="45" width="20" height="40"/><rect x="170" y="45" width="20" height="40"/><rect x="260" y="45" width="20" height="40"/><text x="115" y="70">R1</text><text x="205" y="70">R2</text><text x="300" y="70">R3</text><text x="14" y="70">U</text><text x="60" y="14">Iges →</text></svg></div>
-<table class="qs"><tr><th>Spannung</th><td><b>Uges = U1 = U2 = U3</b> (jeder an der vollen Spannung)</td></tr><tr><th>Strom</th><td><b>Iges = I1 + I2 + I3</b></td></tr><tr><th>Widerstand</th><td><b>1/Rges = 1/R1 + 1/R2 + 1/R3</b></td></tr></table>
-<div class="box r" style="margin-top:10px"><b>Merke:</b> Der Gesamtwiderstand ist <b>immer kleiner als der kleinste</b> Einzelwiderstand. Zwei gleiche: Rges = R / 2. Am Ende den <b>Kehrwert</b> nicht vergessen!</div>
-<h2><i>2</i><span>Übung aus dem Heft</span></h2>
-<div class="box g">R1 = 1 Ω, R2 = 2 Ω, R3 = 3 Ω, U = 10 V<br>I1 = 10 / 1 = <b>10 A</b> · I2 = 10 / 2 = <b>5 A</b> · I3 = 10 / 3 ≈ <b>3,33 A</b> → Iges ≈ <b>18,3 A</b><br>1/Rges = 1/1 + 1/2 + 1/3 ≈ 1,83 → Rges ≈ <b>0,55 Ω</b></div>
-<h2><i>3</i><span>Aufgabenblatt</span></h2>
-<div class="box o">1. 9 Ω, 15 Ω, 6 Ω → 1/Rges ≈ 0,344 → Rges ≈ <b>2,9 Ω</b> · 10, 20, 30, 40 kΩ → Rges ≈ <b>4,8 kΩ</b><br>2. U = 220 V, I = 5 A, R1 = 120 Ω → I1 ≈ 1,83 A, I2 ≈ 3,17 A, R2 ≈ 69,4 Ω, Rges = 44 Ω</div>
+<h4>2 · Die drei Regeln</h4>
+<div class="k-ear" style="--kc:#2b6cb0"><span class="k-big">🟰</span><div><b>Spannung: überall gleich</b><div style="font-weight:800;font-size:17px">Uges = U1 = U2 = U3</div><small style="font-size:14px">jeder hängt an der vollen Spannung</small></div></div>
+<div class="k-ear" style="--kc:#dd6b20"><span class="k-big">🔀</span><div><b>Strom: teilt sich auf</b><div style="font-weight:800;font-size:17px">Iges = I1 + I2 + I3</div></div></div>
+<div class="k-ear" style="--kc:#6b46c1"><span class="k-big">🔄</span><div><b>Widerstand: Kehrwerte addieren</b><div style="font-weight:800;font-size:17px">1/Rges = 1/R1 + 1/R2 + 1/R3</div></div></div>
+<div class="k-merk"><b>Merke</b>Rges ist <b style="display:inline;font-size:inherit;color:inherit;text-transform:none;letter-spacing:0">immer kleiner als der kleinste</b> Einzelwiderstand. Zwei gleiche: Rges = R / 2. Am Ende den Kehrwert nicht vergessen!</div>
+<h4>3 · Übung aus dem Heft</h4>
+<div class="k-bub" style="font-size:15px;margin:0 0 10px;font-style:normal">R1 = 1 Ω, R2 = 2 Ω, R3 = 3 Ω, U = 10 V</div>
+<div class="k-path">
+<div class="k-st"><div class="k-nr" style="background:#dd6b20">1</div><div><b>Teilströme I = U / R</b><div class="k-ex">I1 = <b>10 A</b> · I2 = <b>5 A</b> · I3 ≈ <b>3,33 A</b></div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#c05621">2</div><div><b>Iges</b><div class="k-ex">10 + 5 + 3,33 ≈ <b>18,3 A</b></div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#6b46c1">3</div><div><b>Rges über Kehrwerte</b><div class="k-ex">1/1 + 1/2 + 1/3 ≈ 1,83 → Rges ≈ <b>0,55 Ω</b></div></div></div>
 </div>
+<h4>4 · Aufgabenblatt</h4>
+<div class="k-auf"><b>1</b>9 Ω, 15 Ω, 6 Ω → 1/Rges ≈ 0,344 → Rges ≈ <b>2,9 Ω</b><br>10, 20, 30, 40 kΩ → Rges ≈ <b>4,8 kΩ</b></div>
+<div class="k-auf"><b>2</b>U = 220 V, I = 5 A, R1 = 120 Ω<br>→ I1 ≈ <b>1,83 A</b>, I2 ≈ <b>3,17 A</b>, R2 ≈ <b>69,4 Ω</b>, Rges = <b>44 Ω</b></div>
+</div></div>
 
 <h2 id="r7" class="rh">7. Gemischte Schaltungen</h2>
-<div class="mb"><h2><i>1</i><span>So gehst du vor</span></h2>
-<ol class="steps"><li>Schaltung sauber umzeichnen: alle Widerstände waagrecht oder senkrecht</li><li>Einen Teil suchen, der eindeutig in Reihe oder parallel ist</li><li>Durch einen Ersatzwiderstand ersetzen (z. B. R23)</li><li>Neu zeichnen und wiederholen, bis nur Rges übrig ist</li></ol>
-<h2><i>2</i><span>Beispiele (alle R = 1 Ω)</span></h2>
-<table class="qs"><tr><th>R1 + R2</th><td>1 + 1 = <b>2 Ω</b></td></tr><tr><th>R1 ∥ R2</th><td>1 / (1 + 1) = <b>0,5 Ω</b></td></tr><tr><th>R1 + (R2 ∥ R3)</th><td>1 + 0,5 = <b>1,5 Ω</b></td></tr><tr><th>(R1 + R2) ∥ R3</th><td>1 / (1/2 + 1/1) ≈ <b>0,67 Ω</b></td></tr><tr><th>R1 ∥ R2 ∥ R3</th><td>1 / 3 ≈ <b>0,33 Ω</b></td></tr><tr><th>(R1 ∥ R2) + (R3 ∥ R4)</th><td>0,5 + 0,5 = <b>1 Ω</b></td></tr></table>
-<div class="box r" style="margin-top:10px"><b>Merke:</b> Batterie-Symbol: langer Strich = Plus, kurzer Strich = Minus. „Immer von Plus“.</div>
+<div class="mb"><div class="kv" lang="de"><h4>1 · So gehst du vor</h4>
+<div class="k-path">
+<div class="k-st"><div class="k-nr" style="background:#c05621">1</div><div><b>✏️ Sauber umzeichnen</b><div class="k-ex">Alle Widerstände waagrecht oder senkrecht.</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#b7791f">2</div><div><b>🔍 Eindeutigen Teil suchen</b><div class="k-ex">Was ist klar in Reihe oder parallel?</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#2b6cb0">3</div><div><b>🔁 Ersatzwiderstand bilden</b><div class="k-ex">z. B. R2 und R3 werden zu R23.</div></div></div><div class="k-ln"></div>
+<div class="k-st"><div class="k-nr" style="background:#2f855a">4</div><div><b>♻️ Neu zeichnen, wiederholen</b><div class="k-ex">Bis nur noch Rges übrig ist.</div></div></div>
 </div>
+<h4>2 · Beispiele (alle R = 1 Ω)</h4>
+<div class="k-c2">
+<div class="k-cd" style="text-align:center;border-color:#2f855a"><b>R1 + R2</b><small>1 + 1</small><span class="k-big" style="font-size:22px;color:#2f855a;margin:4px 0 0">2 Ω</span></div>
+<div class="k-cd" style="text-align:center;border-color:#6b46c1"><b>R1 ∥ R2</b><small>1 / (1 + 1)</small><span class="k-big" style="font-size:22px;color:#6b46c1;margin:4px 0 0">0,5 Ω</span></div>
+<div class="k-cd" style="text-align:center;border-color:#c05621"><b>R1 + (R2 ∥ R3)</b><small>1 + 0,5</small><span class="k-big" style="font-size:22px;color:#c05621;margin:4px 0 0">1,5 Ω</span></div>
+<div class="k-cd" style="text-align:center;border-color:#c05621"><b>(R1 + R2) ∥ R3</b><small>1 / (1/2 + 1/1)</small><span class="k-big" style="font-size:22px;color:#c05621;margin:4px 0 0">≈ 0,67 Ω</span></div>
+<div class="k-cd" style="text-align:center;border-color:#6b46c1"><b>R1 ∥ R2 ∥ R3</b><small>1 / 3</small><span class="k-big" style="font-size:22px;color:#6b46c1;margin:4px 0 0">≈ 0,33 Ω</span></div>
+<div class="k-cd" style="text-align:center;border-color:#c05621"><b>(R1∥R2) + (R3∥R4)</b><small>0,5 + 0,5</small><span class="k-big" style="font-size:22px;color:#c05621;margin:4px 0 0">1 Ω</span></div>
+</div>
+<div class="k-c2" style="margin-top:8px"><div class="k-tm" style="border-color:#2f855a"><b>+</b><small>in Reihe</small></div><div class="k-tm" style="border-color:#6b46c1"><b>∥</b><small>parallel</small></div></div>
+<div class="k-merk"><b>Merke</b>Batterie-Symbol: kurzer, dicker Strich = Plus, langer, dünner Strich = Minus. „Immer von Plus“.</div>
+</div></div>
 
 <h2 id="r8" class="rh">8. Leistung und Arbeit</h2>
-<div class="mb"><h2><i>1</i><span>Leistung</span></h2>
-<div class="box b" style="text-align:center;font-size:20px"><b>P = U · I</b> in Watt (W)</div>
-<div class="box o" style="margin-top:10px">Wasser-Vergleich: Druck (Spannung) mal Volumenstrom (Strom) = Leistung.<br>5 V · 3 A = <b>15 W</b> · 6 V · 0,4 A = <b>2,4 W</b> · 9 V · 2 A = <b>18 W</b></div>
-<h2><i>2</i><span>Arbeit (Energie)</span></h2>
-<div class="box b" style="text-align:center;font-size:20px"><b>W = P · t</b> in Wh oder kWh (1 kWh = 1000 Wh)</div>
-<div class="box g" style="margin-top:10px">3,5 kW · 8 h = <b>28 kWh</b><br>1000 Wh / 60 W ≈ <b>16,7 h</b> · 1000 Wh / 11 W ≈ <b>90,9 h</b><br>1 l Heizöl ≈ 1 m³ Gas ≈ <b>10 kWh</b></div>
-<h2><i>3</i><span>Akku und Laden</span></h2>
-<div class="box o">Autobatterie: 12 V · 80 Ah = 960 Wh = <b>0,96 kWh</b><br>Steckdose: P = 230 V · 10 A = <b>2,3 kW</b><br>E-Golf mit 32 kWh: t = W / P = 32 kWh / 2,3 kW ≈ <b>14 h</b></div>
-<div class="row"><button class="btn" data-go="quiz">Weiter zum Training →</button></div>
+<div class="mb"><div class="kv" lang="de"><h4>1 · Leistung</h4>
+<div class="k-f">💡 P = U · I<small>in Watt (W)</small></div>
+<div class="k-bub" style="font-size:14px;margin:8px 0 10px">💧 Wasser-Vergleich: Druck (Spannung) mal Volumenstrom (Strom) = Leistung</div>
+<div class="k-c3"><div class="k-cd" style="text-align:center"><small>5 V · 3 A</small><b style="font-size:20px">15 W</b></div><div class="k-cd" style="text-align:center"><small>6 V · 0,4 A</small><b style="font-size:20px">2,4 W</b></div><div class="k-cd" style="text-align:center"><small>9 V · 2 A</small><b style="font-size:20px">18 W</b></div></div>
+<h4>2 · Arbeit (Energie)</h4>
+<div class="k-f" style="border-color:#2f855a;background:light-dark(#e6f4ea,#16301f);color:light-dark(#276749,#9ae6b4)">⏱️ W = P · t<small>in Wh oder kWh · 1 kWh = 1000 Wh</small></div>
+<div class="k-calc" style="margin-top:10px">
+<div>3,5 kW · 8 h = <em>28 kWh</em></div>
+<div>💡 1000 Wh / 60 W ≈ <em>16,7 h</em> · 1000 Wh / 11 W ≈ <em>90,9 h</em></div>
+<div>🛢️ 1 l Heizöl ≈ 1 m³ Gas ≈ <em>10 kWh</em></div>
 </div>
+<h4>3 · Akku und Laden</h4>
+<div class="k-chain"><div style="background:light-dark(#fff6e5,#3a2d14);border:2px solid #e6a23c">🔋 Autobatterie: 12 V · 80 Ah = 960 Wh = 0,96 kWh</div><div class="k-arw">+</div><div style="background:light-dark(#ebf4ff,#1c2a3d);border:2px solid #2b6cb0">🔌 Steckdose: P = 230 V · 10 A = 2,3 kW</div><div class="k-arw">↓ t = W / P</div><div style="background:light-dark(#e6f4ea,#16301f);border:2px solid #2f855a">🚗 E-Golf 32 kWh: 32 / 2,3 ≈ 14 h laden</div></div>
+<div class="row"><button class="btn" data-go="quiz">Weiter zum Training →</button></div>
+</div></div>
 </template>
 <template id="espick"><table class="qs">
 <tr><th>5 Regeln</th><td>Freischalten · gegen Wiedereinschalten sichern · Spannungsfreiheit feststellen (zweipolig) · erden, dann kurzschließen · abdecken/abschranken</td></tr>
@@ -3291,7 +3382,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='48',busy=false;
+(function(){var V='49',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
@@ -3701,7 +3792,7 @@ Spannungsprüfer:'<path d="M4 18Q4 12 10 12H40Q46 12 46 18V42Q46 48 40 48H10Q4 4
  '<rect x="33" y="22" width="9" height="16" rx="2" fill="#2d3748"/><path d="M46 28H54V32H46Z" fill="url(#wzDk)" '+S+'/><path d="M54 29H60V31H54Z" fill="url(#wzMet)" '+S+'/>'+
  '<path d="M26 48Q34 58 60 54Q70 52 72 46" fill="none" stroke="#1a202c" stroke-width="1.8"/><path d="M66 38Q66 34 70 34H88Q92 34 92 38V42Q92 46 88 46H70Q66 46 66 42Z" fill="url(#wzYel)" '+S+'/><path d="M92 38.5H96V41.5H92Z" fill="url(#wzMet)" '+S+'/>'
 };
-var IMG={Seitenschneider:'seitenschneider',Flachrundzange:'flachrundzange',Telefonzange:'flachrundzange',Wasserpumpenzange:'wasserpumpenzange',Schraubendreher:'schraubendreher',Crimpzange:'crimpzange',Abisolierzange:'abisolierzange',Entmantler:'entmantler'};
+var IMG={Seitenschneider:'seitenschneider',Flachrundzange:'flachrundzange',Telefonzange:'flachrundzange',Wasserpumpenzange:'wasserpumpenzange',Schraubendreher:'schraubendreher',Crimpzange:'crimpzange',Abisolierzange:'abisolierzange',Entmantler:'entmantler',Phasenprüfer:'phasenpruefer',Spannungsprüfer:'duspol'};
 if(!document.getElementById('wzdefs')){var dd=document.createElement('div');dd.id='wzdefs';dd.innerHTML=DEFS;document.body.appendChild(dd)}
 function wzSvg(k){if(IMG[k])return '<img src="wz/'+IMG[k]+'.jpg" alt="" draggable="false">';return '<svg viewBox="0 0 100 60" aria-hidden="true">'+WZ2[k]+'</svg>'}
 var css=document.createElement('style');css.textContent='.wzi{display:inline-block;vertical-align:middle;margin:-4px 6px -4px 0;line-height:0}.wzi img{height:38px;width:auto;max-width:96px;border-radius:6px;background:#fff;padding:2px;vertical-align:middle}.wzi svg{width:64px;height:38px}.opt .wzi img{height:52px;max-width:130px}.opt .wzi svg{width:86px;height:52px}';document.head.appendChild(css);
