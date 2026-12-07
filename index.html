@@ -3288,16 +3288,12 @@ function go(x){try{localStorage.setItem('aorg_subj',x);localStorage.setItem('aor
 function set(h){H=h;window.HIDDEN=h;try{localStorage.setItem('aorg_hidden',JSON.stringify(h))}catch(e){}
  if(h.indexOf(cur)>=0){var v=ALL.filter(function(x){return h.indexOf(x)<0});if(v.length){go(v[0]);return}}draw()}
 function toggle(x,hide){var h=H.filter(function(y){return y!==x});if(hide){if(ALL.length-h.length<=1){msg('Mindestens ein Fach muss sichtbar bleiben.');return false}h.push(x)}set(h);return true}
-function msg(t){var m=document.getElementById('smsg');if(m)m.textContent=t}
+function msg(t){var d=document.createElement('div');d.className='hpop';d.innerHTML='<div><p style="padding-top:16px"></p><button type="button">OK</button></div>';d.querySelector('p').textContent=t;d.onclick=function(e){e.stopPropagation();d.remove()};document.body.appendChild(d)}
 var tog=document.createElement('button');tog.type='button';tog.className='hidtog';tog.onclick=function(e){e.stopPropagation();sm.classList.toggle('showhid');draw()};
 function draw(){var bs=[].slice.call(sm.querySelectorAll('button[data-s]'));bs.sort(function(a,b){return ALL.indexOf(a.dataset.s)-ALL.indexOf(b.dataset.s)});
  bs.forEach(function(b){if(H.indexOf(b.dataset.s)<0){b.classList.remove('hid');sm.appendChild(b)}});sm.appendChild(tog);bs.forEach(function(b){if(H.indexOf(b.dataset.s)>=0){b.classList.add('hid');sm.appendChild(b)}});
  tog.hidden=!H.length;tog.textContent=(sm.classList.contains('showhid')?'▾ ':'▸ ')+'Ausgeblendet ('+H.length+')';
- var sf=document.getElementById('sfach');if(sf)[].forEach.call(sf.querySelectorAll('button[data-v]'),function(b){b.style.display=H.indexOf(b.dataset.v)>=0?'none':''});
- [].forEach.call(document.querySelectorAll('.fsw .sw[data-f]'),function(w){w.classList.toggle('on',H.indexOf(w.dataset.f)<0)})}
-/* A: Schalter unter ⚙ */
-var mr=document.getElementById('smathe'),row=mr&&mr.closest('.sr');if(row){var box=document.createElement('div');box.className='fsw';box.innerHTML='<span>Fächer anzeigen<small>Ausgeblendete Fächer behalten deinen Lernstand.</small></span>'+ALL.map(function(x){return '<div class="sr"><span>'+NM[x]+'</span><button type="button" class="sw" data-f="'+x+'" aria-label="'+NM[x]+' ein- oder ausblenden"></button></div>'}).join('');row.parentNode.insertBefore(box,row.nextSibling);
- [].forEach.call(box.querySelectorAll('.sw[data-f]'),function(w){w.onclick=function(e){e.stopPropagation();var x=w.dataset.f,hide=H.indexOf(x)<0;if(toggle(x,hide))msg(NM[x]+(hide?' ist ausgeblendet.':' ist wieder sichtbar.'))}})}
+ var sf=document.getElementById('sfach');if(sf)[].forEach.call(sf.querySelectorAll('button[data-v]'),function(b){b.style.display=H.indexOf(b.dataset.v)>=0?'none':''});}
 /* C: lange drücken im Fach-Menü */
 var tm=null,lpB=null,sx=0,sy=0,eat=false;
 function pop(x){var hid=H.indexOf(x)>=0,d=document.createElement('div');d.className='hpop';d.innerHTML='<div><h5>'+NM[x]+'</h5><p>'+(hid?'Dieses Fach ist ausgeblendet.':'Im Fach-Menü verstecken? Dein Lernstand bleibt.')+'</p><button type="button" class="'+(hid?'':'red')+'" data-a="tog">'+(hid?'Einblenden':'Ausblenden')+'</button><button type="button" class="mute" data-a="x">Abbrechen</button></div>';
