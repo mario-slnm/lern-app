@@ -2028,8 +2028,8 @@ if(BG){document.body.classList.add('s-bieg');const R=document.getElementById('re
  document.getElementById('gtile').innerHTML='Kundin<small><br>Rohr biegen</small>';
  document.getElementById('qintro').innerHTML='Fragen zu den Regeln aus deinen Blättern von Herrn Breuninger. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
 if(IN){document.body.classList.add('s-inst');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('iregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('ispick').innerHTML;
- document.getElementById('gintro').innerHTML='Der Kunde aus deinem Blatt (Haus von 1985, Blei im Wasser) fragt dich. Du wählst die <b>richtige Antwort</b>.';
- document.getElementById('gtile').innerHTML='Kunde<small><br>Blei im Wasser</small>';
+ document.getElementById('gintro').innerHTML='Situationen aus Werkstatt und Baustelle zu deinen Blättern. Meister oder Ausbilder fragen dich, du wählst die <b>richtige Antwort</b>.';
+ document.getElementById('gtile').innerHTML='Fälle<small><br>Schritt für Schritt</small>';
  document.getElementById('qintro').innerHTML='Fragen zu den Regeln aus deinen Blättern von Herrn Steinle. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
 const SK=BG?'bieg_':IN?'inst_':DE?'deutsch_':E?'etech_':M?'mathe_':W?'wiso_':'aorg_';
 const $=s=>document.querySelector(s);
@@ -3240,12 +3240,41 @@ const I_I=[
 ];
 const WHY_I={eig:'Rohrleitungen müssen viele Anforderungen gleichzeitig erfüllen. Die Liste auf deinem Blatt hat 14 Eigenschaften.',leg:'Bei Legierungen helfen die chemischen Zeichen: Cu Kupfer, Zn Zink, Sn Zinn, Pb Blei. Die Zahl dahinter ist Prozent, Kupfer ist der Rest.',cu:'Die Werte von Kupfer stehen in der Eigenschaftstabelle auf deinem Blatt.',dehn:'Rohre werden warm länger. Rechne ΔL = L₀ · α · ΔT und denk an die Folgen beim Verlegen.',wahl:'Für jeden Einsatz zählen andere Gründe: Hygiene beim Trinkwasser, Temperatur und Druck bei der Heizung, gute Bearbeitung bei Armaturen.',blei:'Blei ist giftig, schon in kleinen Mengen, und bleibt im Körper.',rech:'Rechne Schritt für Schritt: Innendurchmesser, Ringfläche, Volumen, Masse.',lbild:'Eine Legierung hat andere Eigenschaften als ihre Bestandteile, aber nicht einfach den Mittelwert.'};
 const D_I=[
-{n:'Kunde mit Blei im Wasser',w:'Kunde',sit:'Einfamilienhaus von 1985. Die Wasseranalyse zeigt zu viel Blei. Der Kunde plant auch eine neue Gasheizung und fragt dich.',st:[
- {q:'„Warum ist Blei in alten Rohren überhaupt ein Problem?“',o:['„Blei löst sich ins Trinkwasser. Schon kleine Mengen schaden dem Nervensystem, dem Blut und den Nieren, und es sammelt sich im Körper an.“','„Das ist eigentlich kein Problem.“','„Blei macht nur das Wasser trüb.“'],e:'Gesundheitsfolgen erklären.'},
- {q:'„Wir haben ein Baby. Ist das schlimm?“',o:['„Ja, Säuglinge und Kleinkinder sind besonders gefährdet, weil sich ihr Gehirn noch entwickelt. Bis zur Sanierung bitte kein Leitungswasser für das Baby.“','„Babys trinken ja kaum Wasser.“','„Einfach Wasser abkochen, dann ist es weg.“'],e:'Besonders gefährdet: Säuglinge, Kleinkinder, Schwangere, Stillende. Abkochen entfernt kein Blei.'},
- {q:'„Woher kommt das Blei denn, das Haus ist doch nicht so alt?“',o:['„Bis etwa 2010 hat man oft Pressmessing mit Blei für Armaturen und Fittings verwendet.“','„Das weiß man nie.“','„Das kommt vom Wasserwerk.“'],e:'Blei machte Messing gut zerspanbar und druckdicht.'},
- {q:'„Welche Rohre nehmen Sie für die neue Installation?“',o:['„Kupfer: korrosionsbeständig, hygienisch, bleifrei und gut für Kalt- und Warmwasser. Für Armaturen bleiarmes, trinkwassergeeignetes Messing.“','„Wieder die gleichen wie vorher.“','„Bleirohre, die halten am längsten.“'],e:'Werkstoff nennen und begründen.'},
- {q:'„Und was ist der Grenzwert?“',o:['„10 Mikrogramm Blei pro Liter laut Trinkwasserverordnung.“','„10 Gramm pro Liter.“','„Es gibt keinen.“'],e:'10 µg/L = 0,01 mg/L.'}]}
+{n:'Heizungsrohr wird warm',w:'Meister',sit:'Ihr verlegt 20 m Kupferrohr für die Heizung. Beim Einbau hat es 10 °C, im Betrieb 70 °C.',st:[
+ {q:'„Wie groß ist der Temperaturunterschied ΔT?“',o:['60 K: 70 °C − 10 °C.','80 K: 70 °C + 10 °C.','343 K: 70 + 273.'],e:'ΔT = T₂ − T₁. Ein Unterschied in °C ist gleich groß wie in K.'},
+ {q:'„Mit welcher Formel rechnest du die Längenänderung?“',o:['ΔL = L₀ · α · ΔT','ΔL = L₀ : (α · ΔT)','ΔL = α · ΔT'],e:'Länge mal Ausdehnungskoeffizient mal Temperaturunterschied.'},
+ {q:'„Wie viel länger wird das Rohr? α von Kupfer ist 16,8 · 10⁻⁶ 1/K.“',o:['Etwa 20 mm: 20 m · 16,8 · 10⁻⁶ 1/K · 60 K ≈ 0,02 m.','Etwa 2 mm.','Etwa 20 cm.'],e:'0,02016 m ≈ 20 mm.'},
+ {q:'„Und wie befestigen wir das Rohr jetzt?“',o:['Mit Abstand zur Wand und Schellen, die die Bewegung zulassen, dazu Bögen oder Kompensatoren.','Ganz fest einbetonieren, dann bewegt es sich nicht.','Egal, 20 mm merkt keiner.'],e:'Sonst gibt es Spannungen, Geräusche oder Risse.'}]},
+{n:'Wie schwer ist das Rohr?',w:'Ausbilder',sit:'Kupferrohr 18 × 1, 5 m lang, ρ = 8,9 g/cm³. Du sollst ausrechnen, wie schwer es mit Wasser gefüllt ist.',st:[
+ {q:'„Wie groß ist der Innendurchmesser?“',o:['16 mm: 18 − 2 · 1.','17 mm: 18 − 1.','20 mm: 18 + 2.'],e:'dᵢ = dₐ − 2 · s. Die Wand ist auf beiden Seiten.'},
+ {q:'„Welche Fläche brauchst du für das Kupfer?“',o:['Den Ring: A = π/4 · (18² − 16²) ≈ 53 mm².','Den vollen Kreis: π/4 · 18².','Den Innenkreis: π/4 · 16².'],e:'Das Kupfer ist nur der Ring, außen minus innen.'},
+ {q:'„Wie schwer ist das leere Rohr?“',o:['Etwa 2,4 kg: 53 mm² · 5000 mm ≈ 267 cm³, mal 8,9 g/cm³.','Etwa 24 kg.','Etwa 0,24 kg.'],e:'267 cm³ · 8,9 g/cm³ ≈ 2376 g ≈ 2,4 kg.'},
+ {q:'„Wie viel Wasser passt hinein?“',o:['Etwa 1 Liter: π/4 · 16² · 5000 mm ≈ 1 000 000 mm³.','Etwa 10 Liter.','Etwa 0,1 Liter.'],e:'Für das Wasser zählt der Innendurchmesser. 1 000 000 mm³ = 1 dm³ = 1 L ≈ 1 kg.'},
+ {q:'„Und wie schwer ist alles zusammen?“',o:['Etwa 3,4 kg: 2,4 kg Rohr + 1 kg Wasser.','Etwa 2,4 kg, Wasser zählt nicht.','Etwa 12 kg.'],e:'Gesamtmasse = Rohr + Wasser.'}]},
+{n:'Material im Lager holen',w:'Meister',sit:'Ihr macht ein Bad neu: Kaltwasser, Warmwasser, Heizung, Ventile und Fittings. Der Meister fragt, was du aus dem Lager holst.',st:[
+ {q:'„Was nimmst du für die Kaltwasserleitung?“',o:['Kupferrohr: korrosionsbeständig, hygienisch und bleifrei.','Bleirohr, das hält ewig.','Rohr aus Pressmessing mit Blei.'],e:'Kupfer wirkt sogar keimhemmend.'},
+ {q:'„Und für die Heizung?“',o:['Kupferrohr: hält Temperatur und Druck aus und ist sauerstoffdicht.','Irgendein Rohr, Hauptsache billig.','Ein Rohr, das Sauerstoff durchlässt.'],e:'Sauerstoff im Heizungswasser lässt Teile der Anlage rosten.'},
+ {q:'„Woraus sind die Ventilgehäuse?“',o:['Aus Messing oder Rotguss: gut zu gießen und zu zerspanen.','Aus reinem Kupfer.','Aus Blei.'],e:'Legierungen lassen sich besser gießen als reines Kupfer.'},
+ {q:'„Und die Fittings und Verschraubungen?“',o:['Rotguss oder Messing, für Trinkwasser bleiarm.','Altes Pressmessing CuZn40Pb2.','Reines Zink.'],e:'Für Trinkwasser nur bleiarmes, trinkwassergeeignetes Material.'},
+ {q:'„Messing oder Rotguss, was ist günstiger?“',o:['Messing.','Rotguss.','Beide kosten gleich viel.'],e:'Messing ist am günstigsten und am besten zu zerspanen.'}]},
+{n:'Kurzzeichen auf der Armatur',w:'Ausbilder',sit:'Auf einer alten Armatur steht CuSn8Zn4Pb4.',st:[
+ {q:'„Welche Metalle sind da drin?“',o:['Kupfer, Zinn, Zink und Blei.','Kupfer, Silber, Zink und Platin.','Nur Kupfer.'],e:'Cu = Kupfer, Sn = Zinn, Zn = Zink, Pb = Blei.'},
+ {q:'„Wie viel Zinn ist drin?“',o:['8 %.','4 %.','84 %.'],e:'Die Zahl hinter dem Zeichen ist der Anteil in Prozent.'},
+ {q:'„Und wie viel Kupfer?“',o:['84 %: 100 − 8 − 4 − 4.','8 %.','100 %.'],e:'Kupfer ist der Rest und bekommt keine Zahl.'},
+ {q:'„Was für eine Legierung ist das?“',o:['Rotguss: Kupfer + Zinn + Zink.','Messing: Kupfer + Zink.','Bronze: Kupfer + Zinn.'],e:'Rotguss hat Zinn und Zink.'},
+ {q:'„Darf die in eine neue Trinkwasserleitung?“',o:['Nein, sie hat 4 % Blei. Für Trinkwasser nur bleiarmes, trinkwassergeeignetes Material.','Ja, Blei ist egal.','Ja, wenn man sie vorher gut spült.'],e:'Pb4 = 4 % Blei.'}]},
+{n:'Wasserprobe mit zu viel Blei',w:'Meister',sit:'Bei einem Haus von 1985 zeigt die Wasserprobe zu viel Blei. Der Meister will wissen, ob du dich auskennst.',st:[
+ {q:'„Warum ist Blei im Wasser ein Problem?“',o:['Es löst sich ins Trinkwasser, schadet Nerven, Blut und Nieren und sammelt sich im Körper an.','Es macht nur das Wasser trüb.','Gar nicht, das ist harmlos.'],e:'Schon kleine Mengen schaden.'},
+ {q:'„Wer ist besonders gefährdet?“',o:['Säuglinge, Kleinkinder, Schwangere und Stillende.','Nur ältere Menschen.','Niemand.'],e:'Bei Kindern entwickelt sich das Gehirn noch.'},
+ {q:'„Woher kommt das Blei in so einem Haus?“',o:['Aus Pressmessing mit Blei in Armaturen und Fittings, das bis etwa 2010 oft verbaut wurde.','Vom Wasserwerk.','Aus den Kupferrohren.'],e:'Blei machte Messing gut zerspanbar und druckdicht.'},
+ {q:'„Wie hoch ist der Grenzwert?“',o:['10 µg/L laut Trinkwasserverordnung.','10 g/L.','Es gibt keinen.'],e:'10 µg/L = 0,01 mg/L.'},
+ {q:'„Was machen wir jetzt?“',o:['Bleihaltige Rohre, Fittings und Armaturen austauschen und nur bleifreie Werkstoffe einbauen.','Einen Filter einbauen, fertig.','Das Wasser abkochen.'],e:'Ein Filter hilft nur als Übergang. Abkochen entfernt kein Blei.'}]},
+{n:'Warum Messing gießen?',w:'Ausbilder',sit:'In der Berufsschule geht es um Legierungen. Der Ausbilder fragt dich zu Schmelzpunkten.',st:[
+ {q:'„Bei wie viel Grad schmilzt Kupfer?“',o:['1083 °C.','419 °C.','Ca. 900 °C.'],e:'Zink schmilzt bei 419 °C, Messing bei ca. 900 °C.'},
+ {q:'„Und Messing?“',o:['Bei ca. 900 °C, näher an Kupfer, weil Messing zum größten Teil Kupfer ist.','Genau in der Mitte, bei ca. 750 °C.','Über 1083 °C.'],e:'Es ist nicht der Mittelwert.'},
+ {q:'„Was bringt der niedrigere Schmelzpunkt beim Gießen?“',o:['Man braucht weniger Energie, das spart Kosten.','Gar nichts.','Das Gießen wird teurer.'],e:'Auch komplizierte Gehäuse lassen sich gut gießen.'},
+ {q:'„Was passiert mit der Härte, wenn man legiert?“',o:['Sie steigt, Messing ist härter als reines Kupfer.','Sie sinkt.','Sie bleibt gleich.'],e:'Härte, Festigkeit und Korrosionsbeständigkeit steigen.'},
+ {q:'„Und mit der elektrischen Leitfähigkeit?“',o:['Sie sinkt.','Sie steigt.','Sie bleibt gleich.'],e:'Reines Kupfer leitet am besten.'}]}
 ];
 const QC_I={all:'#1f4e79',eig:'#0f766e',leg:'#b7791f',cu:'#c05621',dehn:'#c53030',wahl:'#2b6cb0',blei:'#4a5568',rech:'#6b46c1',lbild:'#2f855a'},QI_I={all:'★',eig:'1',leg:'2',cu:'3',dehn:'4',wahl:'5',blei:'6',rech:'7',lbild:'8',rep:'🔁',fill:'✍'},SN_I={eig:'Rohre',leg:'Legierungen',cu:'Kupfer',dehn:'Ausdehnung',wahl:'Auswahl',blei:'Blei',rech:'Rechnen',lbild:'Leg.-Bildung'};
 /* ---------- Rechnen & Biegen (IT bei Herrn Breuninger) ---------- */
