@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="49">
+<meta name="app-version" content="51">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1218,17 +1218,108 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 <tr><th>Fall 3</th><td>ehrlich, entschuldigen, Grund zeigen, realistische Zeit, Kosten offen sagen</td></tr></table></div>
 </section>
 <template id="iregeln"><div id="sabot"></div><div id="jump" class="home"><p class="hint">Wähle ein Thema aus:</p><div class="tiles">
-<button class="tile" data-r="r1" style="--tc:#0f766e"><span class="tn">1</span><span class="tt"><b>Erste Schritte</b><small>Platz für deine Blätter von Herrn Steinle</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r1" style="--tc:#0f766e"><span class="tn">1</span><span class="tt"><b>Eigenschaften von Rohren</b><small>Was muss eine Rohrleitung können?</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r2" style="--tc:#b7791f"><span class="tn">2</span><span class="tt"><b>Kupferlegierungen</b><small>Messing, Rotguss, Bronze, Kurzzeichen</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r3" style="--tc:#c05621"><span class="tn">3</span><span class="tt"><b>Eigenschaften von Kupfer</b><small>Dichte, Schmelzpunkt, Gitter</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r4" style="--tc:#c53030"><span class="tn">4</span><span class="tt"><b>Wärmeausdehnung</b><small>ΔL = L₀ · α · ΔT und die Folgen</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r5" style="--tc:#2b6cb0"><span class="tn">5</span><span class="tt"><b>Werkstoff auswählen</b><small>Kaltwasser, Heizung, Armaturen</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r6" style="--tc:#4a5568"><span class="tn">6</span><span class="tt"><b>Blei im Trinkwasser</b><small>Warum gefährlich, wer, Grenzwert</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r7" style="--tc:#6b46c1"><span class="tn">7</span><span class="tt"><b>Rohr berechnen</b><small>Innendurchmesser, Fläche, Masse</small></span><span class="tgo">›</span></button>
+<button class="tile" data-r="r8" style="--tc:#2f855a"><span class="tn">8</span><span class="tt"><b>Legierungsbildung</b><small>Schmelzpunkt und was sich ändert</small></span><span class="tgo">›</span></button>
 </div></div><div class="rnav" id="rnavTop"><button class="btn ghost" data-home>← Alle Themen</button></div>
 
-<h2 id="r1" class="rh">1. Erste Schritte</h2>
-<div class="mb"><h2><i>1</i><span>Dein Fach</span></h2>
-<div class="box b"><h3>Installation bei Herrn Steinle</h3>Raum <b>W308</b><br>Montag 09:45–11:15 und 12:15–13:45<br>Freitag 14:00–15:30</div>
-<div class="box" style="margin-top:10px">Hier kommen die Regeln aus deinen Blättern rein. Schick ein Foto von deinem Blatt, dann werden daraus Regeln und Übungsfragen.</div></div>
+<h2 id="r1" class="rh">1. Eigenschaften von Rohren</h2>
+<div class="mb"><h2><i>1</i><span>Was muss eine Rohrleitung können?</span></h2>
+<div class="two"><div class="box b"><h3>Temperatur und Druck</h3><ul class="steps"><li>temperaturbeständig</li><li>druckbeständig</li><li>Festigkeit</li><li>Längenänderung bei Temperatur beachten</li></ul></div>
+<div class="box o"><h3>Wasser und Gesundheit</h3><ul class="steps"><li>hygienisch</li><li>korrosionsbeständig</li><li>dicht (<b>sauerstoffdicht</b>)</li></ul></div>
+<div class="box g"><h3>Verarbeitung und Wärme</h3><ul class="steps"><li>verformbar</li><li>Gewicht</li><li>Wärmeleitfähigkeit</li><li>schalldämpfend</li></ul></div>
+<div class="box r"><h3>Umwelt</h3><ul class="steps"><li><b>frostbeständig</b> (eventuell mit Dämmung oder Begleitheizung schützen)</li><li>feuerbeständig</li><li>UV-beständig</li></ul></div></div>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> <b>Sauerstoffdicht</b> heißt: Durch die Rohrwand kommt kein Sauerstoff ins Heizungswasser. Sauerstoff würde Teile der Anlage rosten lassen.</div>
+</div>
+
+<h2 id="r2" class="rh">2. Kupferlegierungen</h2>
+<div class="mb"><h2><i>1</i><span>Was ist eine Legierung?</span></h2>
+<div class="box b">Eine <b>Mischung</b> aus zwei Metallen oder aus Metall und Nichtmetall.<br><b>Ziel:</b> Die Eigenschaften werden insgesamt besser:<ul class="steps"><li>Festigkeit steigt</li><li>Korrosionsbeständigkeit steigt</li><li>Härte steigt</li></ul></div>
+<h2><i>2</i><span>Die wichtigen Kupferlegierungen</span></h2>
+<div class="three"><div class="box o"><h3>Messing</h3>Kupfer + <b>Zink</b><br><small>z. B. Pressmessing für Armaturen und Fittings</small></div><div class="box r"><h3>Rotguss</h3>Kupfer + <b>Zinn + Zink</b><br><small>für Ventile und Verschraubungen</small></div><div class="box g"><h3>Bronze</h3>Kupfer + <b>Zinn</b></div></div>
+<p class="small">Eselsbrücke: <b>Messing</b> → <b>Z</b>in<b>k</b>. <b>Bronze</b> → <b>Z</b>in<b>n</b>. Rotguss hat beides.</p>
+<h2><i>3</i><span>Kurzzeichen lesen</span></h2>
+<table><tr><th>Zeichen</th><td>Cu = Kupfer · Zn = Zink · Sn = Zinn · Pb = Blei</td></tr><tr><th>Zahl</th><td>Prozent des Metalls davor</td></tr><tr><th>Kupfer</th><td>bekommt keine Zahl: Es ist der Grundwerkstoff und der <b>Rest</b> bis 100 %</td></tr></table>
+<div class="two" style="margin-top:10px"><div class="box o"><h3>CuZn40Pb2</h3>40 % Zink, 2 % Blei<br>Kupfer: 100 − 40 − 2 = <b>58 %</b><br>→ <b>Messing</b> (Pressmessing)</div><div class="box r"><h3>CuSn8Zn4Pb4</h3>8 % Zinn, 4 % Zink, 4 % Blei<br>Kupfer: 100 − 8 − 4 − 4 = <b>84 %</b><br>→ <b>Rotguss</b></div></div>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Blei in Trinkwasserleitungen: <b>nein</b>. Für Blei in Armaturen gelten <b>strenge Grenzen</b>.</div>
+</div>
+
+<h2 id="r3" class="rh">3. Eigenschaften von Kupfer</h2>
+<div class="mb"><h2><i>1</i><span>Dichte</span></h2>
+<div class="box b">Dichte = Verhältnis aus <b>Masse</b> und <b>Volumen</b> eines Stoffes.<div style="text-align:center;font-size:24px;font-weight:800;margin:8px 0">ρ = m / V</div><small>ρ (rho) = Dichte · m = Masse in kg · V = Volumen in dm³ oder m³</small></div>
+<h2><i>2</i><span>Die Werte von Kupfer</span></h2>
+<table><tr><th>Dichte (20 °C)</th><td><b>8,9 kg/dm³</b></td></tr><tr><th>Schmelzpunkt</th><td><b>1083 °C</b></td></tr><tr><th>Wärmeausdehnungskoeffizient α</th><td><b>16,8 · 10⁻⁶ 1/K</b></td></tr><tr><th>Spezifische Wärmekapazität</th><td><b>0,39 kJ/(kg·K)</b></td></tr><tr><th>Gitter</th><td><b>kubisch flächenzentriert</b></td></tr></table>
+<div class="box g" style="margin-top:10px"><h3>Warum ist das Gitter wichtig?</h3>Das kubisch flächenzentrierte Gitter macht Kupfer <b>gut verformbar</b>. Darum kann man Kupferrohre gut ziehen und biegen.</div>
+</div>
+
+<h2 id="r4" class="rh">4. Wärmeausdehnung</h2>
+<div class="mb"><h2><i>1</i><span>Formel</span></h2>
+<div class="box b"><div style="text-align:center;font-size:24px;font-weight:800;margin:4px 0">ΔL = L₀ · α · ΔT</div><small>ΔL = Längenänderung · L₀ = Ausgangslänge · α = Wärmeausdehnungskoeffizient · ΔT = Temperaturänderung</small></div>
+<div class="box" style="margin-top:10px"><b>ΔT</b> = T₂ − T₁. Ein Unterschied in °C ist <b>gleich groß</b> wie in K. Nur der Nullpunkt ist anders: 0 °C = 273 K.</div>
+<h2><i>2</i><span>Beispiel von deinem Blatt</span></h2>
+<div class="box o">10 m Kupferrohr, von 20 °C auf 80 °C<ol class="steps"><li>ΔT = 80 °C − 20 °C = <b>60 K</b></li><li>ΔL = 10 m · 16,8 · 10⁻⁶ 1/K · 60 K ≈ <b>0,01 m = 10 mm</b></li><li>Neue Länge = 10 m + 0,01 m = <b>10,01 m</b></li></ol></div>
+<h2><i>3</i><span>Folgen für die Verlegung</span></h2>
+<div class="box r">Das Rohr muss sich <b>bewegen können</b>:<ul class="steps"><li>genug <b>Abstand</b> zu Wänden lassen</li><li><b>Rohrschellen</b>, die die Bewegung zulassen</li><li>Bögen oder Kompensatoren für den Ausgleich</li></ul>Sonst gibt es Spannungen, Geräusche oder Risse.</div>
+</div>
+
+<h2 id="r5" class="rh">5. Werkstoff auswählen</h2>
+<div class="mb"><div class="box" style="margin-top:12px"><i>Kunde: Haus von 1985, zu viel Blei im Wasser, neue Gasheizung geplant. Welche Werkstoffe nimmst du?</i></div>
+<div class="two" style="margin-top:12px"><div class="box b"><h3>Kaltwasserleitungen: Kupfer</h3>korrosionsbeständig · hygienisch · wirkt keimhemmend · kein Blei</div>
+<div class="box r"><h3>Warmwasser und Heizung: Kupfer</h3>hält hohe Temperatur und Druck aus · leitet Wärme gut · sauerstoffdicht · leicht zu verlegen</div>
+<div class="box o"><h3>Armaturen und Ventile: Messing oder Rotguss</h3>gut zu gießen und zu zerspanen · gut für Ventilgehäuse · fest und verschleißarm · Messing ist günstiger als Rotguss</div>
+<div class="box g"><h3>Verschraubungen und Fittings: Rotguss oder Messing</h3>gut gießbar · korrosionsbeständig · für Trinkwasser bleiarm (Kupfer-Fittings gehen auch)</div></div>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Für Trinkwasser nur <b>bleiarmes, trinkwassergeeignetes</b> Messing. Altes Pressmessing mit Blei gehört nicht in eine neue Anlage.</div>
+<h2><i>2</i><span>Vergleichstabelle (Aufgabe 6)</span></h2>
+<div class="scroll"><table><tr><th>Kriterium</th><th>Kupfer (Cu)</th><th>Pressmessing CuZn40Pb2</th><th>Rotguss CuSn8Zn4Pb4</th></tr><tr><th>Kalt- und Warmwasserleitung</th><td>✓✓</td><td>✓</td><td>✗</td></tr><tr><th>Armaturen, Fittings</th><td>✓</td><td>✓✓</td><td>✓✓</td></tr><tr><th>Zerspanbarkeit</th><td>○</td><td>✓✓</td><td>✓</td></tr><tr><th>Korrosionsbeständigkeit</th><td>✓✓</td><td>○</td><td>✓</td></tr><tr><th>Bleigehalt (Sicherheit)</th><td>✓✓ kein Blei</td><td>○ 2 % Blei</td><td>✗ 4 % Blei</td></tr><tr><th>Kosten</th><td>○</td><td>✓✓ günstig</td><td>○</td></tr><tr><th>Schmelzpunkt</th><td>1083 °C</td><td>895 °C</td><td>ca. 850 °C</td></tr></table></div>
+<p class="small">✓✓ sehr gut · ✓ gut · ○ befriedigend · ✗ nicht geeignet. Merke: <b>Messing</b> = am besten zu zerspanen und am günstigsten. <b>Kupfer</b> = am korrosionsbeständigsten und ohne Blei.</p>
+</div>
+
+<h2 id="r6" class="rh">6. Blei im Trinkwasser</h2>
+<div class="mb"><h2><i>1</i><span>Woher kommt das Blei?</span></h2>
+<div class="box b">Alte <b>Bleirohre</b> und <b>Pressmessing</b> mit Blei (z. B. CuZn40Pb2), bis ca. <b>2010</b> oft für Armaturen und Fittings verwendet.<br><b>Warum Blei im Messing?</b> Es macht Messing gut <b>zerspanbar</b> (Späne brechen, Bohren geht schneller), wirkt wie <b>Schmiermittel</b> und schließt kleine <b>Poren</b> → druckdicht.</div>
+<h2><i>2</i><span>Folgen für die Gesundheit</span></h2>
+<div class="three"><div class="box r"><h3>Nerven</h3>Schäden am Nervensystem und Gehirn</div><div class="box r"><h3>Blut</h3>Blutarmut, Blei hemmt die Blutbildung</div><div class="box r"><h3>Nieren</h3>Nierenschäden</div></div>
+<h2><i>3</i><span>Besonders gefährdet</span></h2>
+<table><tr><th>Säuglinge, Kleinkinder</th><td>Das Gehirn entwickelt sich noch.</td></tr><tr><th>Schwangere</th><td>Blei schädigt das Kind über die Plazenta.</td></tr><tr><th>Stillende</th><td>Blei kann in die Muttermilch gehen.</td></tr></table>
+<h2><i>4</i><span>Grenzwert</span></h2>
+<div class="box o">Laut Blatt (Trinkwasserverordnung): <b>10 µg/L</b> = 0,01 mg/L.<br>So niedrig, weil <ul class="steps"><li>schon <b>kleine Mengen</b> schaden,</li><li>Blei sich im Körper <b>ansammelt</b>,</li><li>die Schäden schwer sind und <b>bleiben</b>.</li></ul></div>
+<h2><i>5</i><span>Sichere Werkstoffe heute</span></h2>
+<div class="box g">Edelstahl · bleifreies Messing · Kunststoffrohre (PE, PE-X) · Kupfer</div>
+<h2><i>6</i><span>Maßnahmen bei Bleibelastung</span></h2>
+<ol class="steps"><li>Alte <b>Bleirohre austauschen</b></li><li><b>Bleihaltige Fittings und Armaturen</b> ersetzen</li><li>Nur noch <b>bleifreie Werkstoffe</b> verwenden</li><li>Ein <b>Filter</b> hilft höchstens als Übergang, er ersetzt den Austausch nicht</li></ol>
+</div>
+
+<h2 id="r7" class="rh">7. Rohr berechnen</h2>
+<div class="mb"><div class="box" style="margin-top:12px">Beispiel vom Blatt: Kupferrohr <b>22 × 1</b> (dₐ = 22 mm, s = 1 mm), L = 15 m, ρ = 8,9 g/cm³</div>
+<h2><i>1</i><span>Schritt für Schritt</span></h2>
+<table><tr><th>a) Innendurchmesser</th><td>dᵢ = dₐ − 2 · s = 22 − 2 = <b>20 mm</b></td></tr>
+<tr><th>b) Fläche Kupfer (Ring)</th><td>A = π/4 · (dₐ² − dᵢ²) = π/4 · (484 − 400) ≈ <b>66 mm²</b></td></tr>
+<tr><th>c) Volumen Kupfer</th><td>V = A · L = 66 mm² · 15 000 mm ≈ <b>990 cm³</b></td></tr>
+<tr><th>d) Masse leeres Rohr</th><td>m = ρ · V = 8,9 g/cm³ · 990 cm³ ≈ <b>8,8 kg</b></td></tr>
+<tr><th>e) Wasser im Rohr</th><td>V = π/4 · dᵢ² · L ≈ <b>4,7 dm³</b> = 4,7 Liter</td></tr>
+<tr><th>f) Gesamtmasse</th><td>8,8 kg + 4,7 kg ≈ <b>13,5 kg</b></td></tr></table>
+<div class="box r" style="margin-top:10px"><b>Merke:</b> Für das Kupfer zählt nur der <b>Ring</b> (außen minus innen). Für das Wasser zählt der <b>Innendurchmesser</b>. 1 Liter Wasser ≈ 1 kg.</div>
+</div>
+
+<h2 id="r8" class="rh">8. Legierungsbildung</h2>
+<div class="mb"><h2><i>1</i><span>Schmelzpunkte</span></h2>
+<table><tr><th>Zink (Zn)</th><td>419 °C</td></tr><tr><th>Messing (CuZn)</th><td>ca. 900 °C</td></tr><tr><th>Kupfer (Cu)</th><td>1083 °C</td></tr></table>
+<div class="box b" style="margin-top:10px"><h3>Warum nicht der Mittelwert?</h3>Messing ist zum <b>größten Teil Kupfer</b>, darum liegt der Schmelzpunkt nah bei Kupfer. Außerdem verändern die fremden Atome das <b>Gitter</b>. Der Mittelwert (ca. 751 °C) wäre falsch.</div>
+<h2><i>2</i><span>Vorteil für Armaturen</span></h2>
+<div class="box o">Messing schmilzt bei weniger Temperatur → <b>weniger Energie</b> zum Gießen, spart Kosten. Auch <b>komplizierte Gehäuse</b> lassen sich gut gießen, und die Gussformen halten länger.</div>
+<div class="box" style="margin-top:10px"><b>Druckguss (Aufgabe 1.2 b):</b> Laut Tabelle schmilzt Rotguss (CuSn8Zn4Pb4, ca. 850 °C) niedriger als Pressmessing (895 °C). Darum ist er besser für Druckguss, auch komplizierte Formen lassen sich gießen.</div>
+<h2><i>3</i><span>Was sich noch ändert</span></h2>
+<div class="two"><div class="box g"><h3>steigt</h3>Härte und Festigkeit (Messing ist härter als reines Kupfer) · Korrosionsbeständigkeit</div><div class="box r"><h3>sinkt</h3>elektrische Leitfähigkeit</div></div>
+</div>
 
 <div class="row"><button class="btn" data-go="quiz">Weiter zum Training →</button></div>
 </template>
-<template id="ispick"><table class="qs"><tr><th>Raum</th><td>W308</td></tr><tr><th>Zeiten</th><td>Mo 09:45–11:15 und 12:15–13:45 · Fr 14:00–15:30</td></tr><tr><th>Regeln</th><td>kommen mit deinen Blättern</td></tr></table></template>
+<template id="ispick"><table class="qs"><tr><th>Legierungen</th><td>Messing = Cu + Zink · Rotguss = Cu + Zinn + Zink · Bronze = Cu + Zinn</td></tr><tr><th>Kurzzeichen</th><td>Zahl = %, Kupfer = Rest. CuZn40Pb2 = 58 % Cu</td></tr><tr><th>Kupfer</th><td>ρ = 8,9 kg/dm³ · 1083 °C · α = 16,8 · 10⁻⁶ 1/K · kfz → gut verformbar</td></tr><tr><th>Ausdehnung</th><td>ΔL = L₀ · α · ΔT · 10 m, 60 K → 10 mm · Rohr muss sich bewegen können</td></tr><tr><th>Auswahl</th><td>Leitungen Kupfer · Armaturen Messing/Rotguss, bleiarm</td></tr><tr><th>Blei</th><td>Nerven, Blut, Nieren · Kinder, Schwangere, Stillende · 10 µg/L</td></tr><tr><th>Rohr</th><td>dᵢ = dₐ − 2s · A = π/4 (dₐ² − dᵢ²) · m = ρ · V</td></tr></table></template>
 <template id="bregeln"><div id="sabot"></div><div id="jump" class="home"><p class="hint">Wähle ein Thema aus:</p><div class="tiles">
 <button class="tile" data-r="r1" style="--tc:#2b6cb0"><span class="tn">1</span><span class="tt"><b>Gleichungen umformen</b><small>Nach der gesuchten Größe umstellen</small></span><span class="tgo">›</span></button>
 <button class="tile" data-r="r2" style="--tc:#0f766e"><span class="tn">2</span><span class="tt"><b>Einheiten umrechnen</b><small>Länge 10, Fläche 100, Volumen 1000</small></span><span class="tgo">›</span></button>
@@ -1891,8 +1982,8 @@ if(BG){document.body.classList.add('s-bieg');const R=document.getElementById('re
  document.getElementById('gtile').innerHTML='Kundin<small><br>Rohr biegen</small>';
  document.getElementById('qintro').innerHTML='Fragen zu den Regeln aus deinen Blättern von Herrn Breuninger. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
 if(IN){document.body.classList.add('s-inst');const R=document.getElementById('regeln');R.innerHTML=document.getElementById('iregeln').innerHTML;const sc=document.querySelector('#spickc table.qs');if(sc)sc.outerHTML=document.getElementById('ispick').innerHTML;
- document.getElementById('gintro').innerHTML='Fälle aus deinen Blättern kommen hier rein, sobald du sie schickst.';
- document.getElementById('gtile').innerHTML='Fälle<small><br>kommen mit deinen Blättern</small>';
+ document.getElementById('gintro').innerHTML='Der Kunde aus deinem Blatt (Haus von 1985, Blei im Wasser) fragt dich. Du wählst die <b>richtige Antwort</b>.';
+ document.getElementById('gtile').innerHTML='Kunde<small><br>Blei im Wasser</small>';
  document.getElementById('qintro').innerHTML='Fragen zu den Regeln aus deinen Blättern von Herrn Steinle. Wenn du etwas falsch hast, bekommst du eine Erklärung und danach <b>2 Extra-Aufgaben</b> zum selben Thema.';}
 const SK=BG?'bieg_':IN?'inst_':DE?'deutsch_':E?'etech_':M?'mathe_':W?'wiso_':'aorg_';
 const $=s=>document.querySelector(s);
@@ -3010,13 +3101,107 @@ const D_DE=[
 ];
 const QC_DE={all:'#1f4e79',komp:'#b83280',modell:'#2b6cb0',schw:'#0987a0',sym:'#4c51bf',quad:'#2f855a',ohr:'#6b46c1',hoef:'#c05621',vorl:'#b7791f'},QI_DE={all:'★',komp:'1',modell:'2',schw:'3',sym:'4',quad:'5',ohr:'6',hoef:'7',vorl:'8',rep:'🔁',fill:'✍'},SN_DE={komp:'Kompetenz',modell:'Modell',schw:'Schwierigk.',sym:'Sym./Kompl.',quad:'Quadrat',ohr:'Vier Ohren',hoef:'Höflich',vorl:'Vorleser'};
 /* ---------- Installation (IT bei Herrn Steinle) ---------- */
-const TOP_I={start:{n:'Erste Schritte',r:'r1',s:'Installation bei Herrn Steinle: Raum W308, Mo 09:45–11:15 und 12:15–13:45, Fr 14:00–15:30.\nDie Regeln kommen mit deinen Blättern.',f:'Noch keine Regeln da.'}};
+const TOP_I={
+ eig:{n:'Eigenschaften von Rohren',r:'r1',s:'Temperaturbeständig, gute Wärmeleitfähigkeit, korrosionsbeständig, druckbeständig, hygienisch, dicht (sauerstoffdicht), verformbar, schalldämpfend, fest, Gewicht, Längenänderung bei Temperatur, frostbeständig (Dämmung oder Begleitheizung), feuerbeständig, UV-beständig.',f:'Sauerstoffdicht mit wasserdicht verwechseln. Sauerstoffdicht heißt: kein Sauerstoff von außen kommt ins Heizungswasser.'},
+ leg:{n:'Kupferlegierungen',r:'r2',s:'Legierung = Mischung aus zwei Metallen oder aus Metall und Nichtmetall. Ziel: Festigkeit, Korrosionsbeständigkeit und Härte steigen.\nMessing = Kupfer + Zink. Rotguss = Kupfer + Zinn + Zink. Bronze = Kupfer + Zinn.\nKurzzeichen: Zahl = Prozent, Kupfer ist der Rest. CuZn40Pb2 = 40 % Zink, 2 % Blei, 58 % Kupfer.',f:'Bronze und Messing verwechseln. Messing hat Zink, Bronze hat Zinn.'},
+ cu:{n:'Eigenschaften von Kupfer',r:'r3',s:'Dichte ρ = m / V = 8,9 kg/dm³. Schmelzpunkt 1083 °C. Wärmeausdehnungskoeffizient α = 16,8 · 10⁻⁶ 1/K. Spezifische Wärmekapazität 0,39 kJ/(kg·K).\nGitter kubisch flächenzentriert → gut verformbar (biegen, ziehen).',f:'Dichte als „Gewicht“ verstehen. Dichte ist Masse geteilt durch Volumen.'},
+ dehn:{n:'Wärmeausdehnung',r:'r4',s:'ΔT = T₂ − T₁ (in K, gleich groß wie in °C).\nΔL = L₀ · α · ΔT.\n10 m Kupferrohr von 20 °C auf 80 °C: ΔL ≈ 0,01 m = 10 mm.\nFolge: Rohr muss sich bewegen können: Abstand zur Wand, Schellen, die Bewegung zulassen, Bögen oder Kompensatoren.',f:'Die neue Länge mit der Längenänderung verwechseln. Neue Länge = L₀ + ΔL.'},
+ wahl:{n:'Werkstoff auswählen',r:'r5',s:'Kaltwasser: Kupfer (korrosionsbeständig, hygienisch, keimhemmend, bleifrei).\nWarmwasser/Heizung: Kupfer (hält Temperatur und Druck aus, leitet Wärme gut, sauerstoffdicht, leicht zu verlegen).\nArmaturen und Ventile: Messing oder Rotguss (gut gießbar und zerspanbar), für Trinkwasser bleiarm.\nVerschraubungen und Fittings: Rotguss oder Messing (bleiarm).\nVergleich: Messing am besten zu zerspanen und am günstigsten. Kupfer am korrosionsbeständigsten und ohne Blei. Schmelzpunkte: Kupfer 1083 °C, Pressmessing 895 °C, Rotguss ca. 850 °C.',f:'Altes Pressmessing mit Blei für neues Trinkwasser nehmen. Heute nur bleiarm und trinkwassergeeignet.'},
+ blei:{n:'Blei im Trinkwasser',r:'r6',s:'Früher in Pressmessing (bis ca. 2010): Blei macht Messing gut zerspanbar, wirkt wie Schmiermittel und schließt Poren (druckdicht).\nFolgen: Nervensystem und Gehirn, Blutarmut, Nieren.\nBesonders gefährdet: Säuglinge, Kleinkinder, Schwangere, Stillende.\nGrenzwert laut Blatt: 10 µg/L = 0,01 mg/L. So niedrig, weil schon kleine Mengen schaden, Blei sich im Körper sammelt und Schäden bleiben.\nBleifrei: Edelstahl, bleifreies Messing, Kunststoff (PE, PE-X).\nSanierung: Bleirohre austauschen, bleihaltige Fittings und Armaturen ersetzen, nur bleifreie Werkstoffe, Filter nur als Übergang.',f:'Denken, Blei sei nur in Bleirohren. Auch altes Pressmessing in Armaturen und Fittings enthält Blei.'},
+ rech:{n:'Rohr berechnen',r:'r7',s:'dᵢ = dₐ − 2 · s.\nRingfläche A = π/4 · (dₐ² − dᵢ²).\nVolumen Kupfer V = A · L. Masse m = ρ · V.\nWasser im Rohr: V = π/4 · dᵢ² · L, 1 dm³ Wasser = 1 kg.\nRohr 22 × 1, 15 m: dᵢ = 20 mm, A ≈ 66 mm², m ≈ 8,8 kg, Wasser ≈ 4,7 kg.',f:'Für die Kupfer-Fläche den vollen Kreis nehmen. Gesucht ist nur der Ring (außen minus innen).'},
+ lbild:{n:'Legierungsbildung',r:'r8',s:'Zink 419 °C, Kupfer 1083 °C, Messing ca. 900 °C.\nMessing ist meistens Kupfer, darum liegt der Schmelzpunkt näher bei Kupfer. Kein einfacher Mittelwert, weil die fremden Atome das Gitter verändern.\nVorteil: weniger Energie zum Gießen, komplizierte Armaturengehäuse lassen sich gut gießen.\nDurch Legieren: Härte und Festigkeit steigen, elektrische Leitfähigkeit sinkt.',f:'Den Mittelwert ausrechnen ((419 + 1083) : 2 = 751 °C). Der echte Wert liegt höher, nahe bei Kupfer.'}
+};
 const I_I=[
-{k:'start',t:'mc',q:'In welchem Raum hast du Installation bei Herrn Steinle?',o:['W308','W208','W318','W380'],e:'Installation ist in Raum W308.'},
-{k:'start',t:'tf',q:'Installation bei Herrn Steinle hast du am Freitag von 14:00 bis 15:30.',a:true,e:'Freitag 14:00–15:30, dazu Montag 09:45–11:15 und 12:15–13:45.'},
-{k:'start',t:'mc',q:'Wann hast du am Montag Installation?',o:['09:45–11:15 und 12:15–13:45','Nur 08:00–09:30','Nur 14:00–15:30','Am Montag gar nicht'],e:'Montag zwei Blöcke: 09:45–11:15 und 12:15–13:45.'}
+// ---- Eigenschaften von Rohren
+{k:'eig',t:'mc',q:'Was bedeutet „sauerstoffdicht“ bei einer Heizungsleitung?',o:['Durch die Rohrwand kommt kein Sauerstoff ins Heizungswasser.','Das Rohr ist innen nicht nass.','Das Rohr rostet von außen nicht.','Das Rohr hält hohen Druck aus.'],e:'Sauerstoff im Heizungswasser lässt Teile der Anlage rosten. Darum soll eine Heizungsleitung sauerstoffdicht sein.'},
+{k:'eig',t:'mc',q:'Wie schützt man eine Leitung, die frieren könnte?',o:['Mit Dämmung oder einer Begleitheizung','Mit einem dickeren Rohr','Mit mehr Rohrschellen','Gar nicht, Kupfer friert nicht'],e:'Steht so auf deinem Blatt: frostbeständig, eventuell mit Dämmung oder Begleitheizung schützen.'},
+{k:'eig',t:'tf',q:'Rohre ändern ihre Länge, wenn sich die Temperatur ändert.',a:true,e:'Längenänderung bei unterschiedlichen Temperaturen ist eine Eigenschaft von Rohrleitungen. Mehr dazu bei der Wärmeausdehnung.'},
+{k:'eig',t:'tf',q:'Bei Rohren im Freien spielt UV-Beständigkeit keine Rolle.',a:false,e:'UV-Beständigkeit steht auf der Liste. Vor allem Kunststoffrohre werden durch Sonnenlicht spröde.'},
+{k:'eig',t:'pyr',cols:1,ln:['steht auf der Liste','steht nicht drauf'],q:'Welche Eigenschaften von Rohrleitungen stehen auf deinem Blatt?',lv:[['Hygiene','Druckbeständigkeit','Schalldämpfend','Feuerbeständig','Verformbarkeit'],['Farbe','Magnetisch','Geruch','Glanz']],e:'Die Liste hat 14 Punkte: Temperatur, Wärmeleitung, Korrosion, Druck, Hygiene, Dichtheit, Verformbarkeit, Schall, Festigkeit, Gewicht, Längenänderung, Frost, Feuer, UV.'},
+{k:'eig',t:'recall',q:'Schreib so viele Eigenschaften von Rohrleitungen auf, wie dir einfallen (mindestens 8).',l:[['Temperaturbeständig',['temperatur']],['Wärmeleitfähigkeit',['waermeleit','waerme']],['Korrosionsbeständig',['korros']],['Druckbeständig',['druck']],['Hygiene',['hygien']],['Dicht / sauerstoffdicht',['dicht','sauerstoff']],['Verformbar',['verform','biegsam']],['Schalldämpfend',['schall']],['Festigkeit',['fest']],['Gewicht',['gewicht','leicht','schwer']],['Längenänderung',['laenge','ausdehn']],['Frostbeständig',['frost']],['Feuerbeständig',['feuer','brand']],['UV-beständig',['uv']]],e:'Es sind 14 Punkte. 80 % davon zählen als geschafft.'},
+// ---- Kupferlegierungen
+{k:'leg',t:'mc',q:'Was ist eine Legierung?',o:['Eine Mischung aus zwei Metallen oder aus Metall und Nichtmetall','Ein reines Metall','Eine Beschichtung auf dem Rohr','Ein Kunststoff mit Metallpulver'],e:'Legierung = Mischung zweier Metalle oder aus Metall und Nichtmetall.'},
+{k:'leg',t:'mc',q:'Warum legiert man Kupfer?',o:['Festigkeit, Korrosionsbeständigkeit und Härte werden besser.','Damit es billiger aussieht.','Damit es leichter schmilzt und sonst nichts.','Damit es Strom besser leitet.'],e:'Ziel: Die Eigenschaften werden insgesamt verbessert. Die elektrische Leitfähigkeit sinkt sogar.'},
+{k:'leg',t:'match',q:'Ordne jeder Legierung ihre Bestandteile zu.',p:[['Messing','Kupfer + Zink'],['Rotguss','Kupfer + Zinn + Zink'],['Bronze','Kupfer + Zinn']],e:'Merke: Messing hat Zink, Bronze hat Zinn, Rotguss hat beides.'},
+{k:'leg',t:'mc',q:'Welche Metalle stecken in CuZn40Pb2?',o:['Kupfer, Zink und Blei','Kupfer, Zinn und Blei','Kupfer und Zinn','Kupfer, Zink und Phosphor'],e:'Cu = Kupfer, Zn = Zink, Pb = Blei. Achtung: Sn wäre Zinn.'},
+{k:'leg',t:'fill',q:'CuZn40Pb2 hat ___ % Zink, ___ % Blei und ___ % Kupfer.',a:[['40'],['2'],['58']],num:1,e:'Die Zahlen hinter den Zeichen sind Prozent. Kupfer ist der Rest: 100 − 40 − 2 = 58.'},
+{k:'leg',t:'mc',q:'Welche Legierungsart ist CuZn40Pb2?',o:['Messing','Bronze','Rotguss','Reines Kupfer'],e:'Kupfer + Zink = Messing. Es heißt Pressmessing und wird für Armaturen und Fittings verwendet.'},
+{k:'leg',t:'mc',q:'Wie viel Prozent Kupfer hat CuSn8Zn4Pb4?',o:['84 %','8 %','92 %','76 %'],e:'100 − 8 (Zinn) − 4 (Zink) − 4 (Blei) = 84 % Kupfer.'},
+{k:'leg',t:'tfr',q:'CuSn8Zn4Pb4 (Rotguss) hat mehr Kupfer als CuZn40Pb2 (Messing).',a:true,r:['Rotguss hat 84 % Kupfer, Messing nur 58 %, weil die anderen Anteile beim Rotguss kleiner sind.','Weil Rotguss rot ist.','Weil im Namen „Cu“ zuerst steht.'],e:'Immer 100 minus die anderen Zahlen rechnen.'},
+{k:'leg',t:'mc',q:'Warum steht bei reinem Kupfer (Cu) keine Prozentzahl?',o:['Es ist zu 100 % Kupfer. Bei Legierungen ist Kupfer der Grundwerkstoff und ergibt sich als Rest.','Weil man es nicht messen kann.','Weil es keine Norm dafür gibt.','Weil Kupfer immer 50 % hat.'],e:'Kupfer ist das Grundmetall. Nur die zugesetzten Metalle bekommen eine Zahl.'},
+{k:'leg',t:'tf',q:'Blei ist in Trinkwasserleitungen erlaubt.',a:false,e:'Blei in Trinkwasserleitungen: nicht. Für Blei in Armaturen gelten strenge Grenzen.'},
+{k:'leg',t:'err',q:'Finde die Fehler im Merkzettel und tippe sie an.',p:['Messing = ',['Kupfer + Zink',0],'. Bronze = ',['Kupfer + Zink',1,'Kupfer + Zinn'],'. Rotguss = ',['Kupfer + Zinn + Zink',0],'. In CuZn40Pb2 steht Pb für ',['Zinn',1,'Blei'],'.'],e:'Sn = Zinn, Zn = Zink, Pb = Blei.'},
+// ---- Eigenschaften von Kupfer
+{k:'cu',t:'mc',q:'Was versteht man unter Dichte?',o:['Das Verhältnis aus Masse und Volumen eines Stoffes','Wie dicht ein Rohr ist','Das Gewicht eines Rohres','Wie hart ein Stoff ist'],e:'ρ = m / V. Masse in kg, Volumen in m³ oder dm³.'},
+{k:'cu',t:'mc',q:'Welche Formel gilt für die Dichte?',o:['ρ = m / V','ρ = V / m','ρ = m · V','ρ = m − V'],e:'ρ (rho) = Masse geteilt durch Volumen.'},
+{k:'cu',t:'mc',q:'Wie groß ist die Dichte von Kupfer?',o:['8,9 kg/dm³','1 kg/dm³','2,7 kg/dm³','19,3 kg/dm³'],e:'Kupfer: 8,9 kg/dm³. Wasser hat 1 kg/dm³.'},
+{k:'cu',t:'mc',q:'Bei welcher Temperatur schmilzt Kupfer?',o:['1083 °C','419 °C','900 °C','1538 °C'],e:'Kupfer 1083 °C. Zink 419 °C, Messing ca. 900 °C.'},
+{k:'cu',t:'match',q:'Ordne die Werte von Kupfer zu.',p:[['Dichte','8,9 kg/dm³'],['Schmelzpunkt','1083 °C'],['Wärmeausdehnungskoeffizient','16,8 · 10⁻⁶ 1/K'],['Spezifische Wärmekapazität','0,39 kJ/(kg·K)']],e:'Aus der Eigenschaftstabelle auf deinem Blatt.'},
+{k:'cu',t:'mc',q:'Welches Gitter hat Kupfer, und was bringt das?',o:['Kubisch flächenzentriert, darum gut verformbar','Kubisch raumzentriert, darum sehr hart','Hexagonal, darum spröde','Gar keins, Kupfer ist flüssig'],e:'Das kubisch flächenzentrierte Gitter macht Kupfer gut verformbar. Darum lassen sich Rohre gut ziehen und biegen.'},
+{k:'cu',t:'fill',q:'Ein Kupferstück hat ein Volumen von 2 dm³. Seine Masse ist ___ kg.',a:[['17,8','17.8']],num:1,e:'m = ρ · V = 8,9 kg/dm³ · 2 dm³ = 17,8 kg.'},
+// ---- Wärmeausdehnung
+{k:'dehn',t:'mc',q:'Mit welcher Formel berechnest du die Längenänderung?',o:['ΔL = L₀ · α · ΔT','ΔL = L₀ + α + ΔT','ΔL = L₀ / (α · ΔT)','ΔL = α / ΔT'],e:'Längenänderung = Ausgangslänge mal Wärmeausdehnungskoeffizient mal Temperaturänderung.'},
+{k:'dehn',t:'fill',q:'Ein Rohr wird von 20 °C auf 80 °C erwärmt. ΔT = ___ K.',a:[['60']],num:1,e:'ΔT = 80 °C − 20 °C = 60 K. Ein Unterschied in °C ist gleich groß wie in K.'},
+{k:'dehn',t:'tf',q:'Eine Temperaturdifferenz von 60 °C ist genauso groß wie 60 K.',a:true,e:'Kelvin und Celsius haben gleich große Schritte. Nur der Nullpunkt ist anders: 0 °C = 273 K.'},
+{k:'dehn',t:'mc',q:'10 m Kupferrohr wird um 60 K wärmer (α = 16,8 · 10⁻⁶ 1/K). Wie stark dehnt es sich?',o:['Etwa 10 mm','Etwa 1 mm','Etwa 10 cm','Etwa 1 m'],e:'ΔL = 10 m · 16,8 · 10⁻⁶ 1/K · 60 K ≈ 0,01 m = 10 mm.'},
+{k:'dehn',t:'mc',q:'Das 10-m-Rohr ist um 0,01 m länger geworden. Wie lang ist es jetzt?',o:['10,01 m','10,1 m','0,01 m','11 m'],e:'Neue Länge = L₀ + ΔL = 10 m + 0,01 m = 10,01 m.'},
+{k:'dehn',t:'mc',q:'Was folgt aus der Wärmeausdehnung für die Verlegung?',o:['Das Rohr muss sich bewegen können: Abstand zur Wand, passende Schellen, Bögen oder Kompensatoren.','Man muss das Rohr überall fest einbetonieren.','Nichts, 10 mm sind egal.','Man darf nur Kaltwasser durch Kupfer leiten.'],e:'Sonst entstehen Spannungen, Geräusche oder sogar Risse.'},
+{k:'dehn',t:'case',sit:'Ein Kollege verlegt eine lange Warmwasserleitung aus Kupfer direkt an der Wand und zieht alle Schellen ganz fest an.',q:'Was sagst du?',o:['„Lass Abstand zur Wand und nimm Schellen, die das Rohr gleiten lassen. Das Rohr wird beim Erwärmen länger.“','„Passt so, je fester, desto besser.“','„Nimm lieber noch mehr Schellen.“','„Kupfer dehnt sich nicht aus.“'],e:'Die Wärmeausdehnung muss aufgenommen werden können.'},
+{k:'dehn',t:'order',q:'Bring die Rechenschritte in die richtige Reihenfolge.',s:['ΔT ausrechnen (T₂ − T₁)','ΔL = L₀ · α · ΔT ausrechnen','ΔL in mm umrechnen','Neue Länge = L₀ + ΔL'],e:'So bist du auf deinem Blatt vorgegangen.'},
+// ---- Werkstoff auswählen
+{k:'wahl',t:'mc',q:'Welcher Werkstoff passt für neue Kaltwasserleitungen im Haus des Kunden?',o:['Kupfer','Blei','Pressmessing mit Blei','Verzinkter Stahl ohne Prüfung'],e:'Kupfer: korrosionsbeständig, hygienisch, keimhemmend, ohne Blei.'},
+{k:'wahl',t:'mc',q:'Welcher Grund spricht für Kupfer bei Warmwasser und Heizung?',o:['Hält hohe Temperatur und Druck aus und ist sauerstoffdicht','Es ist das leichteste Material','Es leitet keine Wärme','Es ist magnetisch'],e:'Dazu: leitet Wärme gut und lässt sich leicht verlegen.'},
+{k:'wahl',t:'mc',q:'Woraus macht man Armaturen und Ventilgehäuse meistens?',o:['Messing oder Rotguss','Reinem Kupferrohr','Blei','Glas'],e:'Messing und Rotguss lassen sich gut gießen und zerspanen. Für Trinkwasser müssen sie bleiarm sein.'},
+{k:'wahl',t:'tf',q:'Kupfer wirkt keimhemmend.',a:true,e:'Steht bei deinen Gründen für Kaltwasserleitungen.'},
+{k:'wahl',t:'pyr',cols:1,ln:['Kaltwasser','Armaturen und Ventile'],q:'Ordne die Gründe zu.',lv:[['korrosionsbeständig und hygienisch','keimhemmend','bleifrei'],['gut zu gießen','gut zu zerspanen','fest und verschleißarm']],e:'Kupfer für die Leitung, Messing oder Rotguss für Armaturen.'},
+{k:'wahl',t:'explain',q:'Der Kunde fragt: „Welche Werkstoffe nehmen Sie für unsere neue Installation, und warum?“ Erkläre es ihm.',m:'Für die Kalt- und Warmwasserleitungen nehmen wir Kupfer. Es ist korrosionsbeständig, hygienisch, wirkt keimhemmend und enthält kein Blei. Es hält hohe Temperaturen und Druck aus, ist sauerstoffdicht und lässt sich gut verlegen. Für Armaturen und Fittings nehmen wir bleiarmes, trinkwassergeeignetes Messing. Es lässt sich gut verarbeiten und ist günstig.',e:'Werkstoff nennen und mindestens zwei Gründe.'},
+// ---- Blei
+{k:'blei',t:'mc',q:'Warum hat man früher Blei in Pressmessing gegeben?',o:['Es macht Messing gut zerspanbar, wirkt wie Schmiermittel und schließt kleine Poren.','Damit das Wasser besser schmeckt.','Damit das Messing leichter wird.','Damit es rot aussieht.'],e:'Die Späne brechen, Bohren geht schneller, und das Teil wird druckdicht.'},
+{k:'blei',t:'mc',q:'Bis wann wurde Pressmessing mit Blei häufig verwendet?',o:['Bis ca. 2010','Bis ca. 1950','Bis heute ohne Grenzen','Nie'],e:'Darum kann auch in nicht so alten Häusern noch Blei in Armaturen stecken.'},
+{k:'blei',t:'recall',q:'Nenne die Gesundheitsfolgen von Blei im Trinkwasser.',l:[['Nervensystem und Gehirn',['nerv','gehirn']],['Blutarmut (hemmt die Blutbildung)',['blut']],['Nierenschäden',['niere']]],e:'Drei Folgen stehen auf deinem Blatt.'},
+{k:'blei',t:'pyr',cols:1,ln:['besonders gefährdet','nicht besonders gefährdet'],q:'Wer ist durch Blei im Trinkwasser besonders gefährdet?',lv:[['Säuglinge','Kleinkinder','Schwangere','Stillende'],['gesunde Erwachsene','Rentner ohne Vorerkrankung']],e:'Kinder: Gehirn entwickelt sich noch. Schwangere: Blei geht über die Plazenta. Stillende: Blei geht in die Muttermilch.'},
+{k:'blei',t:'mc',q:'Warum sind Schwangere besonders gefährdet?',o:['Blei schädigt das Kind über die Plazenta.','Weil sie mehr Wasser trinken als alle anderen.','Weil Blei nur Frauen schadet.','Sie sind nicht gefährdet.'],e:'Das ungeborene Kind entwickelt sich noch.'},
+{k:'blei',t:'mc',q:'Wie hoch ist der Grenzwert für Blei laut deinem Blatt?',o:['10 µg/L','10 mg/L','1 g/L','100 µg/L'],e:'10 Mikrogramm pro Liter = 0,01 mg/L (Trinkwasserverordnung).'},
+{k:'blei',t:'mc',q:'Warum ist der Grenzwert für Blei so niedrig?',o:['Schon kleine Mengen schaden, Blei sammelt sich im Körper an, und die Schäden bleiben.','Weil Blei schlecht schmeckt.','Weil Blei teuer ist.','Weil Blei das Rohr verstopft.'],e:'Langzeitfolgen sind schwer und nicht heilbar.'},
+{k:'blei',t:'tf',q:'Edelstahl, bleifreies Messing und Kunststoffrohre (PE, PE-X) sind bleifrei.',a:true,e:'Das sind die modernen, sicheren Werkstoffe aus deinem Blatt.'},
+{k:'blei',t:'tfr',q:'Blei findet man nur in alten Bleirohren.',a:false,r:['Auch altes Pressmessing in Armaturen und Fittings enthält Blei.','Blei ist nie in Trinkwasser.','Bleirohre gibt es nicht.'],e:'Darum werden bei einer Sanierung auch alte Armaturen geprüft.'},
+{k:'blei',t:'case',sit:'Haus von 1985, die Wasseranalyse zeigt zu viel Blei. Die Familie hat ein Baby.',q:'Was ist richtig?',o:['Die belastete Installation erneuern und bleifreie Werkstoffe nehmen. Bis dahin kein Wasser für das Baby aus der Leitung.','Abwarten, 1985 ist nicht so alt.','Nur den Wasserhahn putzen.','Heißes Wasser nehmen, dann ist das Blei weg.'],e:'Säuglinge sind besonders gefährdet. Der Arzt hat die Erneuerung empfohlen.'},
+// ---- Rohr berechnen
+{k:'rech',t:'fill',q:'Rohr 22 × 1: Außendurchmesser 22 mm, Wand 1 mm. Innendurchmesser dᵢ = ___ mm.',a:[['20']],num:1,e:'dᵢ = dₐ − 2 · s = 22 mm − 2 mm = 20 mm. Die Wand ist auf beiden Seiten.'},
+{k:'rech',t:'mc',q:'Mit welcher Formel berechnest du die Fläche des Kupfers (ohne Wasser)?',o:['A = π/4 · (dₐ² − dᵢ²)','A = π/4 · dₐ²','A = π · dₐ · s · L','A = dₐ − dᵢ'],e:'Gesucht ist nur der Ring: großer Kreis minus kleiner Kreis.'},
+{k:'rech',t:'mc',q:'Wie berechnest du die Masse des leeren Rohrs?',o:['m = ρ · V (V = Ringfläche · Länge)','m = V / ρ','m = ρ + V','m = A · ρ ohne Länge'],e:'Erst Volumen = Fläche mal Länge, dann mal Dichte 8,9 g/cm³.'},
+{k:'rech',t:'tf',q:'1 Liter Wasser wiegt etwa 1 kg.',a:true,e:'Wasser: 1 kg/dm³ und 1 dm³ = 1 Liter.'},
+{k:'rech',t:'mc',q:'Rohr 22 × 1, 15 m lang: Wie schwer ist ungefähr das Wasser darin?',o:['ca. 4,7 kg','ca. 47 kg','ca. 0,5 kg','ca. 15 kg'],e:'V = π/4 · (0,2 dm)² · 150 dm ≈ 4,7 dm³. 4,7 Liter Wasser wiegen 4,7 kg.'},
+{k:'rech',t:'order',q:'Bring die Rechenschritte für die Gesamtmasse des gefüllten Rohrs in die Reihenfolge.',s:['Innendurchmesser berechnen','Ringfläche des Kupfers berechnen','Volumen des Kupfers berechnen','Masse des leeren Rohrs berechnen','Wasservolumen berechnen','Masse Rohr + Masse Wasser'],e:'Genau die Reihenfolge a) bis f) auf deinem Blatt.'},
+// ---- Legierungsbildung
+{k:'lbild',t:'mc',q:'Warum liegt der Schmelzpunkt von Messing (ca. 900 °C) näher bei Kupfer als bei Zink?',o:['Messing besteht zum größten Teil aus Kupfer.','Weil Zink schneller schmilzt.','Weil man den Mittelwert nimmt.','Weil Messing Blei enthält.'],e:'Dazu verändern die fremden Atome das Gitter, darum ist es kein einfacher Mittelwert.'},
+{k:'lbild',t:'tf',q:'Der Schmelzpunkt von Messing ist genau der Mittelwert von Kupfer und Zink.',a:false,e:'Der Mittelwert wäre ca. 751 °C. Messing schmilzt bei ca. 900 °C.'},
+{k:'lbild',t:'mc',q:'Welchen Vorteil hat der niedrigere Schmelzpunkt von Messing bei Armaturen?',o:['Weniger Energie beim Gießen, und komplizierte Gehäuse lassen sich gut gießen.','Die Armatur wird weicher als Kupfer.','Die Armatur leitet Strom besser.','Es gibt keinen Vorteil.'],e:'Spart Kosten, und die Gussformen halten länger.'},
+{k:'lbild',t:'match',q:'Was passiert durch Legieren? Ordne zu.',p:[['Härte','steigt'],['Festigkeit','steigt auch'],['Elektrische Leitfähigkeit','sinkt'],['Schmelzpunkt (Messing)','sinkt gegenüber Kupfer']],e:'Messing ist härter als reines Kupfer, leitet aber Strom schlechter.'},
+{k:'wahl',t:'mc',q:'Welcher Werkstoff lässt sich laut Vergleichstabelle am besten zerspanen?',o:['Pressmessing (CuZn40Pb2)','Reines Kupfer','Rotguss','Alle gleich'],e:'Pressmessing ✓✓. Das Blei macht es gut zerspanbar.'},
+{k:'wahl',t:'mc',q:'Welcher Werkstoff ist am günstigsten?',o:['Pressmessing','Reines Kupfer','Rotguss','Edelstahl'],e:'Messing ist günstiger als Rotguss und Kupfer.'},
+{k:'wahl',t:'mc',q:'Welcher der drei Werkstoffe enthält kein Blei?',o:['Reines Kupfer (Cu)','Pressmessing CuZn40Pb2','Rotguss CuSn8Zn4Pb4','Alle drei'],e:'Pb steht für Blei. Bei Cu steht kein Pb.'},
+{k:'wahl',t:'mc',q:'Woraus sind laut Blatt Ventile und Verschraubungen?',o:['Rotguss','Reines Kupferrohr','Blei','Kunststoff'],e:'Tabelle Aufgabe 1: Rotguss für Ventile und Verschraubungen. Pressmessing für Armaturen und Fittings.'},
+{k:'wahl',t:'match',q:'Ordne die Schmelzpunkte aus der Vergleichstabelle zu.',p:[['Reines Kupfer','1083 °C'],['Pressmessing CuZn40Pb2','895 °C'],['Rotguss CuSn8Zn4Pb4','ca. 850 °C']],e:'Je mehr andere Metalle, desto niedriger hier der Schmelzpunkt.'},
+{k:'wahl',t:'pyr',cols:1,ln:['Kupfer ist besser','Pressmessing ist besser'],q:'Wer gewinnt in der Vergleichstabelle?',lv:[['Korrosionsbeständigkeit','Bleigehalt (Sicherheit)','Kalt- und Warmwasserleitung'],['Zerspanbarkeit','Kosten','Armaturen und Fittings']],e:'Kupfer für Leitungen, Messing für Armaturen.'},
+{k:'blei',t:'recall',q:'Nenne Maßnahmen zur Sanierung einer bleibelasteten Installation.',l:[['Bleirohre austauschen',['bleirohr','rohre aus']],['Bleihaltige Fittings und Armaturen ersetzen',['fitting','armatur']],['Bleifreie Werkstoffe verwenden',['bleifrei']]],e:'Drei Maßnahmen reichen. Ein Filter ist nur eine Notlösung.'},
+{k:'blei',t:'tf',q:'Ein Wasserfilter reicht, man muss die Bleirohre nicht austauschen.',a:false,e:'Ein Filter hilft höchstens als Übergang. Bleirohre und bleihaltige Teile müssen raus.'},
+{k:'blei',t:'tf',q:'Bei einer Sanierung müssen auch bleihaltige Fittings und Armaturen ersetzt werden.',a:true,e:'Altes Pressmessing enthält Blei.'},
+{k:'rech',t:'fill',q:'Leeres Rohr 8,8 kg, Wasser 4,71 kg. Gesamtmasse = ___ kg.',a:[['13,51','13.51','13,5','13.5']],num:1,e:'m gesamt = m Rohr + m Wasser = 8,8 kg + 4,71 kg = 13,51 kg.'},
+{k:'lbild',t:'mc',q:'Welche Legierung ist laut Tabelle besser für Druckguss, und warum?',o:['CuSn8Zn4Pb4 (Rotguss), weil der Schmelzpunkt niedriger ist (ca. 850 °C)','CuZn40Pb2, weil es mehr Kupfer hat','Reines Kupfer, weil es am heißesten schmilzt','Keine, Kupfer kann man nicht gießen'],e:'Niedriger Schmelzpunkt → weniger Energie, auch komplizierte Formen.'},
+{k:'lbild',t:'tf',q:'Durch Legieren kann die Korrosionsbeständigkeit steigen.',a:true,e:'Ziel einer Legierung: Festigkeit, Härte und Korrosionsbeständigkeit steigen.'},
+{k:'lbild',t:'match',q:'Ordne die Schmelzpunkte zu.',p:[['Zink','419 °C'],['Messing','ca. 900 °C'],['Kupfer','1083 °C']],e:'Messing liegt dazwischen, aber nah bei Kupfer.'}
 ];
-const WHY_I={start:'Das steht in deinem Stundenplan.'},D_I=[],QC_I={all:'#1f4e79',start:'#0f766e'},QI_I={all:'★',start:'1',rep:'🔁',fill:'✍'},SN_I={start:'Erste Schritte'};
+const WHY_I={eig:'Rohrleitungen müssen viele Anforderungen gleichzeitig erfüllen. Die Liste auf deinem Blatt hat 14 Eigenschaften.',leg:'Bei Legierungen helfen die chemischen Zeichen: Cu Kupfer, Zn Zink, Sn Zinn, Pb Blei. Die Zahl dahinter ist Prozent, Kupfer ist der Rest.',cu:'Die Werte von Kupfer stehen in der Eigenschaftstabelle auf deinem Blatt.',dehn:'Rohre werden warm länger. Rechne ΔL = L₀ · α · ΔT und denk an die Folgen beim Verlegen.',wahl:'Für jeden Einsatz zählen andere Gründe: Hygiene beim Trinkwasser, Temperatur und Druck bei der Heizung, gute Bearbeitung bei Armaturen.',blei:'Blei ist giftig, schon in kleinen Mengen, und bleibt im Körper.',rech:'Rechne Schritt für Schritt: Innendurchmesser, Ringfläche, Volumen, Masse.',lbild:'Eine Legierung hat andere Eigenschaften als ihre Bestandteile, aber nicht einfach den Mittelwert.'};
+const D_I=[
+{n:'Kunde mit Blei im Wasser',w:'Kunde',sit:'Einfamilienhaus von 1985. Die Wasseranalyse zeigt zu viel Blei. Der Kunde plant auch eine neue Gasheizung und fragt dich.',st:[
+ {q:'„Warum ist Blei in alten Rohren überhaupt ein Problem?“',o:['„Blei löst sich ins Trinkwasser. Schon kleine Mengen schaden dem Nervensystem, dem Blut und den Nieren, und es sammelt sich im Körper an.“','„Das ist eigentlich kein Problem.“','„Blei macht nur das Wasser trüb.“'],e:'Gesundheitsfolgen erklären.'},
+ {q:'„Wir haben ein Baby. Ist das schlimm?“',o:['„Ja, Säuglinge und Kleinkinder sind besonders gefährdet, weil sich ihr Gehirn noch entwickelt. Bis zur Sanierung bitte kein Leitungswasser für das Baby.“','„Babys trinken ja kaum Wasser.“','„Einfach Wasser abkochen, dann ist es weg.“'],e:'Besonders gefährdet: Säuglinge, Kleinkinder, Schwangere, Stillende. Abkochen entfernt kein Blei.'},
+ {q:'„Woher kommt das Blei denn, das Haus ist doch nicht so alt?“',o:['„Bis etwa 2010 hat man oft Pressmessing mit Blei für Armaturen und Fittings verwendet.“','„Das weiß man nie.“','„Das kommt vom Wasserwerk.“'],e:'Blei machte Messing gut zerspanbar und druckdicht.'},
+ {q:'„Welche Rohre nehmen Sie für die neue Installation?“',o:['„Kupfer: korrosionsbeständig, hygienisch, bleifrei und gut für Kalt- und Warmwasser. Für Armaturen bleiarmes, trinkwassergeeignetes Messing.“','„Wieder die gleichen wie vorher.“','„Bleirohre, die halten am längsten.“'],e:'Werkstoff nennen und begründen.'},
+ {q:'„Und was ist der Grenzwert?“',o:['„10 Mikrogramm Blei pro Liter laut Trinkwasserverordnung.“','„10 Gramm pro Liter.“','„Es gibt keinen.“'],e:'10 µg/L = 0,01 mg/L.'}]}
+];
+const QC_I={all:'#1f4e79',eig:'#0f766e',leg:'#b7791f',cu:'#c05621',dehn:'#c53030',wahl:'#2b6cb0',blei:'#4a5568',rech:'#6b46c1',lbild:'#2f855a'},QI_I={all:'★',eig:'1',leg:'2',cu:'3',dehn:'4',wahl:'5',blei:'6',rech:'7',lbild:'8',rep:'🔁',fill:'✍'},SN_I={eig:'Rohre',leg:'Legierungen',cu:'Kupfer',dehn:'Ausdehnung',wahl:'Auswahl',blei:'Blei',rech:'Rechnen',lbild:'Leg.-Bildung'};
 /* ---------- Rechnen & Biegen (IT bei Herrn Breuninger) ---------- */
 const TOP_B={
  umf:{n:'Gleichungen umformen',r:'r1',s:'Was die gesuchte Größe stört, kommt mit der Gegenrechnung auf die andere Seite, und zwar auf beiden Seiten.\n+ ↔ −, · ↔ :, ² ↔ √.\nv = s / t → s = v · t → t = s / v.\nF = F₁ − F₂ → F₁ = F + F₂.\nV = π · d² / 4 · h → d = √(4 · V / (π · h)).',f:'Nur eine Seite umrechnen oder am Ende bei d² die Wurzel vergessen.'},
@@ -3133,7 +3318,7 @@ const D_B=[
 ];
 const QC_B={all:'#1f4e79',umf:'#2b6cb0',einh:'#0f766e',zeit:'#c05621',zoll:'#6b46c1',drei:'#2f855a',kupf:'#b7791f',radius:'#c53030',laenge:'#4a5568',geraet:'#0987a0'},QI_B={all:'★',umf:'1',einh:'2',zeit:'3',zoll:'4',drei:'5',kupf:'6',radius:'7',laenge:'8',geraet:'9',rep:'🔁',fill:'✍'},SN_B={umf:'Umformen',einh:'Einheiten',zeit:'Zeit',zoll:'Zoll',drei:'Dreisatz',kupf:'Rohrwahl',radius:'Radius',laenge:'Biegelänge',geraet:'Biegegerät'};
 /* ---------- Blöcke: jedes Fach hat Blöcke, jeder Block ein eigenes Thema mit eigenem Test ---------- */
-const BLK={aorg:[{n:'Kunden und Betrieb',d:'2026-12-02',k:Object.keys(TOP_A)}],wiso:[{n:'Ausbildung',d:'2026-12-02',k:Object.keys(TOP_W)}],mathe:[{n:'Funktionen',d:'2026-12-04',k:Object.keys(TOP_M)}],etech:[{n:'Grundlagen und Schaltungen',d:'2026-12-10',k:Object.keys(TOP_E)}],deutsch:[{n:'Kommunikation',d:'2026-12-17',k:Object.keys(TOP_DE)}],inst:[{n:'Start',d:'',k:Object.keys(TOP_I)}],bieg:[{n:'Technische Berechnungen',d:'',k:['umf','einh','zeit','zoll','drei']},{n:'Kupferrohr biegen',d:'',k:['kupf','radius','laenge','geraet']}]};
+const BLK={aorg:[{n:'Kunden und Betrieb',d:'2026-12-02',k:Object.keys(TOP_A)}],wiso:[{n:'Ausbildung',d:'2026-12-02',k:Object.keys(TOP_W)}],mathe:[{n:'Funktionen',d:'2026-12-04',k:Object.keys(TOP_M)}],etech:[{n:'Grundlagen und Schaltungen',d:'2026-12-10',k:Object.keys(TOP_E)}],deutsch:[{n:'Kommunikation',d:'2026-12-17',k:Object.keys(TOP_DE)}],inst:[{n:'Kupfer und Rohrleitungen',d:'',k:Object.keys(TOP_I)}],bieg:[{n:'Technische Berechnungen',d:'',k:['umf','einh','zeit','zoll','drei']},{n:'Kupferrohr biegen',d:'',k:['kupf','radius','laenge','geraet']}]};
 const BL=BLK[SUB]||[];let BI=+(localStorage.getItem('aorg_block_'+SUB)||(BL.length-1));if(!(BI>=0&&BI<BL.length))BI=Math.max(0,BL.length-1);const CB=BL[BI];
 const TOP0=BG?TOP_B:IN?TOP_I:DE?TOP_DE:E?TOP_E:M?TOP_M:W?TOP_W:TOP_A,I0=BG?I_B:IN?I_I:DE?I_DE:E?I_E:M?I_M:W?I_W:I_A;
 const TOP=CB?Object.fromEntries(Object.entries(TOP0).filter(([k])=>CB.k.includes(k))):TOP0,I=CB?I0.filter(x=>!(x.k in TOP0)||x.k in TOP):I0,WHY=BG?WHY_B:IN?WHY_I:DE?WHY_DE:E?WHY_E:M?WHY_M:W?WHY_W:WHY_A;
@@ -3579,7 +3764,7 @@ const ids=Object.keys(secs);
 const bot=document.createElement('div');bot.className='rnav';bot.id='rnavBot';
 bot.innerHTML='<button class="btn ghost" data-home>← Alle Themen</button><button class="btn" id="rnext">Nächstes Thema →</button>';
 const row=R.querySelector(':scope>.row');(row?row:R.lastChild).before(bot);
-const TK=window.BIEG?{r1:['umf','Gleichungen umformen'],r2:['einh','Einheiten umrechnen'],r3:['zeit','Zeiteinheiten'],r4:['zoll','Zoll in mm'],r5:['drei','Dreisatz'],r6:['kupf','Rohr auswählen'],r7:['radius','Biegeradius'],r8:['laenge','Biegelänge und Zuschnitt'],r9:['geraet','Biegegerät']}:window.INST?{r1:['start','Erste Schritte']}:window.DEUTSCH?{r1:['komp','Kommunikationskompetenz'],r2:['modell','Sender-Empfänger-Modell'],r3:['schw','Schwierigkeiten beim Kommunizieren'],r4:['sym','Symmetrisch und komplementär'],r5:['quad','Kommunikationsquadrat'],r6:['ohr','Mit vier Ohren hören'],r7:['hoef','Höflich kommunizieren'],r8:['vorl','Textauszug „Der Vorleser“']}:window.ETECH?{r1:['sich','Sicherheit'],r2:['werk','Werkzeug'],r3:['mess','Messgeräte'],r4:['grund','Ohmsches Gesetz'],r5:['reihe','Reihenschaltung'],r6:['para','Parallelschaltung'],r7:['gem','Gemischte Schaltungen'],r8:['leist','Leistung und Arbeit']}:window.MATHE?{r1:['sw','Funktionen und Schreibweise'],r2:['dw','Definitions- und Wertemenge'],r3:['koo','Koordinatensystem'],r4:['pot','Potenzfunktionen'],r5:['poly','Polynomfunktionen'],r6:['sym','Symmetrie'],r7:['basis','Terme und Gleichungen']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
+const TK=window.BIEG?{r1:['umf','Gleichungen umformen'],r2:['einh','Einheiten umrechnen'],r3:['zeit','Zeiteinheiten'],r4:['zoll','Zoll in mm'],r5:['drei','Dreisatz'],r6:['kupf','Rohr auswählen'],r7:['radius','Biegeradius'],r8:['laenge','Biegelänge und Zuschnitt'],r9:['geraet','Biegegerät']}:window.INST?{r1:['eig','Eigenschaften von Rohren'],r2:['leg','Kupferlegierungen'],r3:['cu','Eigenschaften von Kupfer'],r4:['dehn','Wärmeausdehnung'],r5:['wahl','Werkstoff auswählen'],r6:['blei','Blei im Trinkwasser'],r7:['rech','Rohr berechnen'],r8:['lbild','Legierungsbildung']}:window.DEUTSCH?{r1:['komp','Kommunikationskompetenz'],r2:['modell','Sender-Empfänger-Modell'],r3:['schw','Schwierigkeiten beim Kommunizieren'],r4:['sym','Symmetrisch und komplementär'],r5:['quad','Kommunikationsquadrat'],r6:['ohr','Mit vier Ohren hören'],r7:['hoef','Höflich kommunizieren'],r8:['vorl','Textauszug „Der Vorleser“']}:window.ETECH?{r1:['sich','Sicherheit'],r2:['werk','Werkzeug'],r3:['mess','Messgeräte'],r4:['grund','Ohmsches Gesetz'],r5:['reihe','Reihenschaltung'],r6:['para','Parallelschaltung'],r7:['gem','Gemischte Schaltungen'],r8:['leist','Leistung und Arbeit']}:window.MATHE?{r1:['sw','Funktionen und Schreibweise'],r2:['dw','Definitions- und Wertemenge'],r3:['koo','Koordinatensystem'],r4:['pot','Potenzfunktionen'],r5:['poly','Polynomfunktionen'],r6:['sym','Symmetrie'],r7:['basis','Terme und Gleichungen']}:window.WISO?{r1:['dual','Duale Ausbildung'],r2:['doku','Die 4 Dokumente'],r3:['sam','Sams Fehler'],r4:['bet','Beteiligte'],r5:['vert','Ausbildungsvertrag'],r6:['rp','Rechte und Pflichten'],r7:['end','Beendigung']}:{r1:['org','Organisation'],r2:['eind','Erster Eindruck'],r3:['umg','Umgang mit Kunden'],r4:['arb','Gute Arbeit'],r5:['geld','Geld wert'],r6:['arg','Verkaufsargumente'],r7:['fall','Fall 3']};
 const GB=R.querySelector(':scope>.row [data-go="quiz"]');
 function setTrain(id){if(!GB)return;const t=TK[id];GB.textContent=t?'Übungen zu '+t[1]+' →':'Weiter zum Training →';GB.dataset.k=t?t[0]:'all'}
 if(GB)GB.addEventListener('click',()=>{const k=GB.dataset.k||'all';const c=document.querySelector('#qtopics .chip[data-k="'+k+'"]');if(c){c.click();const q=c.parentElement;q.scrollLeft=c.offsetLeft-q.offsetLeft-12}window.scrollTo({top:0,behavior:'instant'})});
@@ -3621,7 +3806,7 @@ document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='49',busy=false;
+(function(){var V='51',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
