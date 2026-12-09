@@ -933,6 +933,14 @@ body.s-inst{--cu:light-dark(#0f766e,#5eead4);--cuS:light-dark(#dff5f1,#12302c)}
 body.s-inst .subj i{background:#0f766e!important;color:#fff!important}
 .swp.inst{background:#0f766e}
 .subjmenu button[data-s=inst] b{color:light-dark(#0f766e,#5eead4)}.subjmenu button[data-s=inst].on{background:light-dark(#dff5f1,#12302c)}
+/* Installation: Kurzüberblick */
+.kv .k-f{border:2px solid #2b6cb0;background:light-dark(#ebf4ff,#1c2a3d);border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:22px;color:light-dark(#2c5282,#90cdf4)}
+.kv .k-f small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.kv .k-calc{border:2px solid #2f855a;border-radius:14px;background:light-dark(#f0fff4,#183024);padding:8px 12px;font-size:15px}
+.kv .k-calc div{padding:3px 0;border-bottom:1px dashed light-dark(#c6e6d1,#2d4a38)}
+.kv .k-calc div:last-child{border-bottom:0}
+.kv .k-calc em{font-style:normal;font-weight:800;color:light-dark(#276749,#9ae6b4)}
+.kv .k-chain>.k-cd{text-align:center}
 </style></head><body data-tab="start"><script>(function(){try{var x=localStorage.getItem('aorg_swipe');if(!x)return;localStorage.removeItem('aorg_swipe');var o=JSON.parse(x);if(Date.now()-o.t>8000)return;var d=document.createElement('div');d.className='swp out '+o.s;d.id='swpo';d.style.setProperty('--x',(o.x||25)+'%');d.style.setProperty('--y',(o.y||5)+'%');d.innerHTML=({wiso:'WiSo',mathe:'Mathe',etech:'E-Technik',deutsch:'Deutsch',inst:'Installation',bieg:'Rechnen & Biegen'}[o.s]||'AOrg');document.body.appendChild(d);
 var ok=window.CSS&&CSS.registerProperty!==undefined||(CSS.supports&&CSS.supports('mask','radial-gradient(red,blue)'));
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(!(window.CSS&&CSS.supports&&CSS.supports('(--r:1px)'))){d.style.transition='opacity .3s'}d.classList.add('go');setTimeout(function(){d.remove()},650)})})}
@@ -1229,7 +1237,11 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div></div><div class="rnav" id="rnavTop"><button class="btn ghost" data-home>← Alle Themen</button></div>
 
 <h2 id="r1" class="rh">1. Eigenschaften von Rohren</h2>
-<div class="mb"><h2><i>1</i><span>Was muss eine Rohrleitung können?</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Was muss ein Rohr können?</h4>
+<div class="k-c2"><div class="k-cd" style="border-color:#c53030"><span class="k-big">🔥</span><b>Temperatur und Druck</b><small>temperaturbeständig, druckbeständig, fest</small></div><div class="k-cd" style="border-color:#2b6cb0"><span class="k-big">💧</span><b>Wasser und Gesundheit</b><small>hygienisch, korrosionsbeständig, sauerstoffdicht</small></div><div class="k-cd" style="border-color:#2f855a"><span class="k-big">🔧</span><b>Verarbeitung</b><small>verformbar, leicht, leitet Wärme, schalldämpfend</small></div><div class="k-cd" style="border-color:#6b46c1"><span class="k-big">❄️</span><b>Umwelt</b><small>frostbeständig, feuerbeständig, UV-beständig</small></div></div>
+<div class="k-merk"><b>Merksatz</b><b>Sauerstoffdicht</b> heißt: Kein Sauerstoff kommt durch die Rohrwand ins Heizungswasser. Sonst rostet die Anlage.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Was muss eine Rohrleitung können?</span></h2>
 <div class="two"><div class="box b"><h3>Temperatur und Druck</h3><ul class="steps"><li>temperaturbeständig</li><li>druckbeständig</li><li>Festigkeit</li><li>Längenänderung bei Temperatur beachten</li></ul></div>
 <div class="box o"><h3>Wasser und Gesundheit</h3><ul class="steps"><li>hygienisch</li><li>korrosionsbeständig</li><li>dicht (<b>sauerstoffdicht</b>)</li></ul></div>
 <div class="box g"><h3>Verarbeitung und Wärme</h3><ul class="steps"><li>verformbar</li><li>Gewicht</li><li>Wärmeleitfähigkeit</li><li>schalldämpfend</li></ul></div>
@@ -1238,7 +1250,12 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r2" class="rh">2. Kupferlegierungen</h2>
-<div class="mb"><h2><i>1</i><span>Was ist eine Legierung?</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Die 3 Kupferlegierungen</h4>
+<div class="k-c3"><div class="k-cd" style="border-color:#e6a23c"><span class="k-big">🟡</span><b>Messing</b><small>Kupfer + Zink</small></div><div class="k-cd" style="border-color:#c53030"><span class="k-big">🔴</span><b>Rotguss</b><small>Kupfer + Zinn + Zink</small></div><div class="k-cd" style="border-color:#2f855a"><span class="k-big">🟤</span><b>Bronze</b><small>Kupfer + Zinn</small></div></div>
+<h4>Kurzzeichen lesen</h4><div class="k-f">CuZn40Pb2<small>40 % Zink · 2 % Blei · Rest Kupfer = 58 %</small></div>
+<div class="k-merk"><b>Eselsbrücke</b><b>Messing</b> → Zin<b>k</b>. <b>Bronze</b> → Zin<b>n</b>. <b>Rotguss</b> hat beides.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Was ist eine Legierung?</span></h2>
 <div class="box b">Eine <b>Mischung</b> aus zwei Metallen oder aus Metall und Nichtmetall.<br><b>Ziel:</b> Die Eigenschaften werden insgesamt besser:<ul class="steps"><li>Festigkeit steigt</li><li>Korrosionsbeständigkeit steigt</li><li>Härte steigt</li></ul></div>
 <h2><i>2</i><span>Die wichtigen Kupferlegierungen</span></h2>
 <div class="three"><div class="box o"><h3>Messing</h3>Kupfer + <b>Zink</b><br><small>z. B. Pressmessing für Armaturen und Fittings</small></div><div class="box r"><h3>Rotguss</h3>Kupfer + <b>Zinn + Zink</b><br><small>für Ventile und Verschraubungen</small></div><div class="box g"><h3>Bronze</h3>Kupfer + <b>Zinn</b></div></div>
@@ -1250,7 +1267,12 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r3" class="rh">3. Eigenschaften von Kupfer</h2>
-<div class="mb"><h2><i>1</i><span>Dichte</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Kupfer in 3 Zahlen</h4>
+<div class="k-c3"><div class="k-cd" style="border-color:#2b6cb0"><span class="k-big">⚖️</span><b>8,9 kg/dm³</b><small>Dichte</small></div><div class="k-cd" style="border-color:#c53030"><span class="k-big">🔥</span><b>1083 °C</b><small>Schmelzpunkt</small></div><div class="k-cd" style="border-color:#2f855a"><span class="k-big">↔️</span><b>16,8 · 10⁻⁶ 1/K</b><small>Wärmeausdehnung α</small></div></div>
+<h4>Dichte</h4><div class="k-f">ρ = m / V<small>Masse geteilt durch Volumen</small></div>
+<div class="k-merk"><b>Merksatz</b>Kupfer hat ein <b>kubisch flächenzentriertes Gitter</b>. Darum ist es gut verformbar und lässt sich gut biegen.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Dichte</span></h2>
 <div class="box b">Dichte = Verhältnis aus <b>Masse</b> und <b>Volumen</b> eines Stoffes.<div style="text-align:center;font-size:24px;font-weight:800;margin:8px 0">ρ = m / V</div><small>ρ (rho) = Dichte · m = Masse in kg · V = Volumen in dm³ oder m³</small></div>
 <h2><i>2</i><span>Die Werte von Kupfer</span></h2>
 <table><tr><th>Dichte (20 °C)</th><td><b>8,9 kg/dm³</b></td></tr><tr><th>Schmelzpunkt</th><td><b>1083 °C</b></td></tr><tr><th>Wärmeausdehnungskoeffizient α</th><td><b>16,8 · 10⁻⁶ 1/K</b></td></tr><tr><th>Spezifische Wärmekapazität</th><td><b>0,39 kJ/(kg·K)</b></td></tr><tr><th>Gitter</th><td><b>kubisch flächenzentriert</b></td></tr></table>
@@ -1258,7 +1280,12 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r4" class="rh">4. Wärmeausdehnung</h2>
-<div class="mb"><h2><i>1</i><span>Formel</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Rohre werden warm länger</h4>
+<div class="k-f">ΔL = L₀ · α · ΔT<small>Längenänderung = Länge · α · Temperaturunterschied</small></div>
+<h4>Beispiel: 10 m Kupferrohr, 20 °C → 80 °C</h4><div class="k-calc"><div>ΔT = 80 °C − 20 °C = <em>60 K</em></div><div>ΔL = 10 m · 16,8 · 10⁻⁶ 1/K · 60 K ≈ <em>10 mm</em></div></div>
+<div class="k-merk"><b>Merksatz</b>Das Rohr muss sich <b>bewegen können</b>: Abstand zur Wand, passende Rohrschellen, Bögen oder Kompensatoren. Sonst gibt es Spannungen, Geräusche oder Risse.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Formel</span></h2>
 <div class="box b"><div style="text-align:center;font-size:24px;font-weight:800;margin:4px 0">ΔL = L₀ · α · ΔT</div><small>ΔL = Längenänderung · L₀ = Ausgangslänge · α = Wärmeausdehnungskoeffizient · ΔT = Temperaturänderung</small></div>
 <div class="box" style="margin-top:10px"><b>ΔT</b> = T₂ − T₁. Ein Unterschied in °C ist <b>gleich groß</b> wie in K. Nur der Nullpunkt ist anders: 0 °C = 273 K.</div>
 <h2><i>2</i><span>Beispiel von deinem Blatt</span></h2>
@@ -1268,7 +1295,11 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r5" class="rh">5. Werkstoff auswählen</h2>
-<div class="mb"><div class="box" style="margin-top:12px"><i>Kunde: Haus von 1985, zu viel Blei im Wasser, neue Gasheizung geplant. Welche Werkstoffe nimmst du?</i></div>
+<div class="mb"><div class="kv" lang="de"><h4>Welcher Werkstoff wofür?</h4>
+<div class="k-c2"><div class="k-cd" style="border-color:#2b6cb0"><span class="k-big">🚰</span><b>Kaltwasser</b><small>Kupfer</small></div><div class="k-cd" style="border-color:#c53030"><span class="k-big">♨️</span><b>Warmwasser und Heizung</b><small>Kupfer</small></div><div class="k-cd" style="border-color:#e6a23c"><span class="k-big">🚿</span><b>Armaturen und Ventile</b><small>Messing oder Rotguss</small></div><div class="k-cd" style="border-color:#2f855a"><span class="k-big">🔩</span><b>Verschraubungen und Fittings</b><small>Rotguss oder Messing</small></div></div>
+<div class="k-merk"><b>Merksatz</b>Für Trinkwasser nur <b>bleiarmes, trinkwassergeeignetes</b> Material. Messing ist am günstigsten, Kupfer am korrosionsbeständigsten.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<div class="box" style="margin-top:12px"><i>Kunde: Haus von 1985, zu viel Blei im Wasser, neue Gasheizung geplant. Welche Werkstoffe nimmst du?</i></div>
 <div class="two" style="margin-top:12px"><div class="box b"><h3>Kaltwasserleitungen: Kupfer</h3>korrosionsbeständig · hygienisch · wirkt keimhemmend · kein Blei</div>
 <div class="box r"><h3>Warmwasser und Heizung: Kupfer</h3>hält hohe Temperatur und Druck aus · leitet Wärme gut · sauerstoffdicht · leicht zu verlegen</div>
 <div class="box o"><h3>Armaturen und Ventile: Messing oder Rotguss</h3>gut zu gießen und zu zerspanen · gut für Ventilgehäuse · fest und verschleißarm · Messing ist günstiger als Rotguss</div>
@@ -1280,7 +1311,13 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r6" class="rh">6. Blei im Trinkwasser</h2>
-<div class="mb"><h2><i>1</i><span>Woher kommt das Blei?</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Blei im Trinkwasser</h4>
+<div class="k-c3"><div class="k-cd" style="border-color:#6b46c1"><span class="k-big">🏚️</span><b>Woher?</b><small>alte Bleirohre, Pressmessing mit Blei bis ca. 2010</small></div><div class="k-cd" style="border-color:#c53030"><span class="k-big">⚠️</span><b>Folgen</b><small>Nerven, Blut, Nieren</small></div><div class="k-cd" style="border-color:#e6a23c"><span class="k-big">👶</span><b>Gefährdet</b><small>Säuglinge, Kleinkinder, Schwangere, Stillende</small></div></div>
+<h4>Grenzwert</h4><div class="k-f">10 µg/L<small>= 0,01 mg/L (Trinkwasserverordnung)</small></div>
+<h4>Was tun?</h4><div class="k-chain"><div class="k-cd" style="border-color:#2f855a">1. Bleirohre austauschen</div><div class="k-arw">↓</div><div class="k-cd" style="border-color:#2f855a">2. bleihaltige Fittings und Armaturen ersetzen</div><div class="k-arw">↓</div><div class="k-cd" style="border-color:#2f855a">3. nur bleifreie Werkstoffe</div></div>
+<div class="k-merk"><b>Merksatz</b>Ein <b>Filter</b> hilft nur als Übergang. Die Lösung ist der Austausch.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Woher kommt das Blei?</span></h2>
 <div class="box b">Alte <b>Bleirohre</b> und <b>Pressmessing</b> mit Blei (z. B. CuZn40Pb2), bis ca. <b>2010</b> oft für Armaturen und Fittings verwendet.<br><b>Warum Blei im Messing?</b> Es macht Messing gut <b>zerspanbar</b> (Späne brechen, Bohren geht schneller), wirkt wie <b>Schmiermittel</b> und schließt kleine <b>Poren</b> → druckdicht.</div>
 <h2><i>2</i><span>Folgen für die Gesundheit</span></h2>
 <div class="three"><div class="box r"><h3>Nerven</h3>Schäden am Nervensystem und Gehirn</div><div class="box r"><h3>Blut</h3>Blutarmut, Blei hemmt die Blutbildung</div><div class="box r"><h3>Nieren</h3>Nierenschäden</div></div>
@@ -1295,7 +1332,11 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r7" class="rh">7. Rohr berechnen</h2>
-<div class="mb"><div class="box" style="margin-top:12px">Beispiel vom Blatt: Kupferrohr <b>22 × 1</b> (dₐ = 22 mm, s = 1 mm), L = 15 m, ρ = 8,9 g/cm³</div>
+<div class="mb"><div class="kv" lang="de"><h4>Kupferrohr 22 × 1, 15 m lang</h4>
+<div class="k-calc"><div>Innen: dᵢ = 22 − 2 · 1 = <em>20 mm</em></div><div>Ring: A = π/4 · (22² − 20²) ≈ <em>66 mm²</em></div><div>Kupfer: V = 66 mm² · 15 000 mm ≈ <em>990 cm³</em></div><div>Masse Rohr: 8,9 g/cm³ · 990 cm³ ≈ <em>8,8 kg</em></div><div>Wasser: π/4 · 20² · 15 000 mm ≈ <em>4,7 L ≈ 4,7 kg</em></div><div>Gesamt: 8,8 + 4,7 ≈ <em>13,5 kg</em></div></div>
+<div class="k-merk"><b>Merksatz</b>Für das Kupfer zählt nur der <b>Ring</b> (außen minus innen). Für das Wasser zählt der <b>Innendurchmesser</b>. 1 Liter Wasser ≈ 1 kg.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<div class="box" style="margin-top:12px">Beispiel vom Blatt: Kupferrohr <b>22 × 1</b> (dₐ = 22 mm, s = 1 mm), L = 15 m, ρ = 8,9 g/cm³</div>
 <h2><i>1</i><span>Schritt für Schritt</span></h2>
 <table><tr><th>a) Innendurchmesser</th><td>dᵢ = dₐ − 2 · s = 22 − 2 = <b>20 mm</b></td></tr>
 <tr><th>b) Fläche Kupfer (Ring)</th><td>A = π/4 · (dₐ² − dᵢ²) = π/4 · (484 − 400) ≈ <b>66 mm²</b></td></tr>
@@ -1307,7 +1348,12 @@ if(document.readyState==='complete')go();else addEventListener('load',function()
 </div>
 
 <h2 id="r8" class="rh">8. Legierungsbildung</h2>
-<div class="mb"><h2><i>1</i><span>Schmelzpunkte</span></h2>
+<div class="mb"><div class="kv" lang="de"><h4>Mischen senkt den Schmelzpunkt</h4>
+<div class="k-c3"><div class="k-cd" style="border-color:#2b6cb0"><span class="k-big">🌡️</span><b>419 °C</b><small>Zink</small></div><div class="k-cd" style="border-color:#e6a23c"><span class="k-big">🌡️</span><b>ca. 900 °C</b><small>Messing</small></div><div class="k-cd" style="border-color:#c53030"><span class="k-big">🌡️</span><b>1083 °C</b><small>Kupfer</small></div></div>
+<div class="k-c2" style="margin-top:8px"><div class="k-cd" style="border-color:#2f855a"><span class="k-big">⬆️</span><b>steigt</b><small>Härte, Festigkeit, Korrosionsbeständigkeit</small></div><div class="k-cd" style="border-color:#c53030"><span class="k-big">⬇️</span><b>sinkt</b><small>elektrische Leitfähigkeit</small></div></div>
+<div class="k-merk"><b>Merksatz</b>Niedriger Schmelzpunkt = <b>weniger Energie</b> beim Gießen. Rotguss (ca. 850 °C) ist darum gut für Druckguss.</div></div>
+<h4 class="k-det">Alles im Detail</h4>
+<h2><i>1</i><span>Schmelzpunkte</span></h2>
 <table><tr><th>Zink (Zn)</th><td>419 °C</td></tr><tr><th>Messing (CuZn)</th><td>ca. 900 °C</td></tr><tr><th>Kupfer (Cu)</th><td>1083 °C</td></tr></table>
 <div class="box b" style="margin-top:10px"><h3>Warum nicht der Mittelwert?</h3>Messing ist zum <b>größten Teil Kupfer</b>, darum liegt der Schmelzpunkt nah bei Kupfer. Außerdem verändern die fremden Atome das <b>Gitter</b>. Der Mittelwert (ca. 751 °C) wäre falsch.</div>
 <h2><i>2</i><span>Vorteil für Armaturen</span></h2>
